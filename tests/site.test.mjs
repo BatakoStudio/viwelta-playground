@@ -1,0 +1,217 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync, existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {stripTypeScriptTypes} from 'node:module';
+import {JSDOM} from 'jsdom';
+import {entryLanguage} from '../src/scripts/language.mjs';
+import {courses} from '../src/data/courses.ts';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dist=join(root,'dist');
+function files(dir) {return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]);}
+function page(path, beforeParse) {return new JSDOM(readFileSync(join(dist,path),'utf8'),{url:`https://practice.example/${path.replace(/index.html$/,'')}`,runScripts:'outside-only',beforeParse});}
+const source=stripTypeScriptTypes(readFileSync(join(root,'src/scripts/tutorial.ts'),'utf8'));
+
+test('language negotiation respects explicit choices and browser preference order',()=>{
+ assert.equal(entryLanguage(null,['ja-JP','en-US']),'ja');
+ assert.equal(entryLanguage(null,['en-US','ja-JP']),'en');
+ assert.equal(entryLanguage(null,['fr-FR','ja']),'ja');
+ assert.equal(entryLanguage(null,['fr-FR']),'en');
+ assert.equal(entryLanguage('en',['ja-JP']),'en');
+ assert.equal(entryLanguage('ja',['en-US']),'ja');
+ assert.equal(entryLanguage('invalid',[]),'en');
+});
+test('all built internal links and script/style assets exist, and fragments resolve',()=>{
+ const pages=files(dist).filter(f=>f.endsWith('.html'));
+ assert.equal(pages.length,32);
+ for(const file of pages){
+  const dom=new JSDOM(readFileSync(file,'utf8'));
+  for(const link of dom.window.document.querySelectorAll('a[href^="https://viwelta.batako.net/"]')) {
+   assert.equal(link.target,'_blank',`${file}: documentation must open in another tab`);
+   assert.ok(link.relList.contains('noopener'));
+   const url=new URL(link.href);
+   const slug=url.pathname.split('/').filter(Boolean).at(-1);
+   assert.ok(existsSync(join(root,'../site/versioned_docs/version-1.0',`${slug}.md`)),`Missing documentation: ${link.href}`);
+  }
+  for(const el of dom.window.document.querySelectorAll('a[href],script[src],link[href]')){
+   const ref=el.getAttribute('href')??el.getAttribute('src');
+   if(!ref || !ref.startsWith('/') && !ref.startsWith('#'))continue;
+   const url=new URL(ref,'https://practice.example/'+file.slice(dist.length+1).replace(/index.html$/,''));
+   let target=join(dist,url.pathname);
+   if(url.pathname.endsWith('/'))target=join(target,'index.html');
+   assert.ok(existsSync(target),`${file}: missing ${ref}`);
+   if(url.hash && target.endsWith('.html')){
+    const targetDom=new JSDOM(readFileSync(target,'utf8'));
+    assert.ok(targetDom.window.document.getElementById(url.hash.slice(1)),`${file}: missing fragment ${ref}`);
+    targetDom.window.close();
+   }
+  }
+  dom.window.close();
+ }
+});
+test('each language has setup from installation and independent practice courses',()=>{
+ for(const lang of ['en','ja']){
+  const home=page(`${lang}/index.html`);
+  const links=[...home.window.document.querySelectorAll('.course-card')];
+  assert.equal(links.length,10);
+  for(const link of links){
+   const path=link.getAttribute('href').slice(1);
+   const dom=page(`${path}index.html`);
+   const d=dom.window.document;
+   assert.equal(d.documentElement.lang,lang);
+   const course=courses.find(c=>path.includes(`/courses/${c.id}/`));
+   assert.equal(d.querySelectorAll('[data-step]').length,course.steps.length);
+   for(const instructions of d.querySelectorAll('.instructions')) assert.ok(instructions.children.length>=2);
+   for(const step of d.querySelectorAll('.guide-step')) {
+    const reference=step.querySelector('.step-reference a');
+    assert.equal(reference.target,'_blank');
+    assert.ok(reference.href.includes(lang==='ja' ? '/ja/docs/' : '/docs/'));
+   }
+   assert.ok(d.querySelector('.more-help a').getAttribute('href').endsWith(`/docs/${course.doc}`));
+   if(course.id==='basics'){
+    assert.ok(d.querySelector('.setup-explainer'));
+    assert.equal(d.querySelector('.practice-area'),null);
+    assert.match(d.querySelector('[data-step="0"]').textContent,lang === 'ja' ? /拡張機能/ : /extension/);
+    assert.match(d.querySelector('[data-step="0"]').textContent,lang === 'ja' ? /機能拡張を管理/ : /Manage Extensions/);
+    dom.window.close();
+    continue;
+   }
+   const reading=['scroll','speech','favorites','chain'].includes(course.id);
+   const paginated=['favorites','chain'].includes(course.id);
+   assert.equal(Boolean(d.querySelector('#practice-banner')),course.id==='hide');
+   assert.equal(Boolean(d.querySelector('#practice-toggle')),course.id==='shortcuts');
+   assert.equal(Boolean(d.querySelector('#practice-reading')),reading);
+   assert.equal(Boolean(d.querySelector('.chapter-list')),paginated);
+   assert.equal(Boolean(d.querySelector('.story-pagination')),paginated);
+   assert.equal(Boolean(d.querySelector('.practice-area')),['hide','shortcuts','scroll','speech','favorites','chain'].includes(course.id));
+   if(reading) assert.ok(d.querySelector('#practice-reading').textContent.length>400);
+   if(paginated){
+    assert.ok(d.querySelector('#practice-next[rel="next"]'));
+    const last=page(`${path.replace(/1\/$/,'3/')}index.html`);
+    assert.equal(last.window.document.querySelector('#practice-next'),null);
+    assert.ok(last.window.document.querySelector('.story-end'));
+    last.window.close();
+   }
+   dom.window.close();
+  }
+  home.window.close();
+ }
+});
+test('steps resume across chapter and language changes, with independent course progress',()=>{
+ const dom=page('en/courses/favorites/1/index.html');
+ dom.window.eval(source);
+ const d=dom.window.document;
+ assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+ d.querySelector('[data-step="0"] [data-next]').click();
+ assert.equal(d.querySelector('[data-step="1"]').hidden,false);
+ assert.equal(dom.window.localStorage.getItem('viwelta-playground-step:v3:favorites'),'1');
+ const restored=page('ja/courses/favorites/2/index.html',w=>w.localStorage.setItem('viwelta-playground-step:v3:favorites','1'));
+ restored.window.eval(source);
+ assert.equal(restored.window.document.querySelector('[data-step="1"]').hidden,false);
+ const other=page('en/courses/hide/1/index.html',w=>w.localStorage.setItem('viwelta-playground-step:v3:favorites','1'));
+ other.window.eval(source);
+ assert.equal(other.window.document.querySelector('[data-step="0"]').hidden,false);
+ d.querySelector('[data-step="1"] [data-next]').click();
+ for(let index=2; index<d.querySelectorAll('[data-step]').length; index++) d.querySelector(`[data-step="${index}"] [data-next]`).click();
+ assert.equal(d.querySelector('.completion').hidden,false);
+ d.querySelector('[data-restart]').click();
+ assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+ for(const instance of [dom,restored,other])instance.window.close();
+});
+test('tutorial works without storage and practice control remains a real operable button',()=>{
+ const dom=page('ja/courses/shortcuts/1/index.html',w=>Object.defineProperty(w,'localStorage',{get(){throw new Error('disabled');}}));
+ dom.window.eval(source);
+ const d=dom.window.document;
+ d.querySelector('[data-step="0"] [data-next]').click();
+ assert.equal(d.querySelector('[data-step="1"]').hidden,false);
+ d.querySelector('#practice-toggle').click();
+ assert.equal(d.querySelector('#practice-note').hidden,false);
+ assert.equal(d.querySelector('#practice-toggle').getAttribute('aria-expanded'),'true');
+ d.querySelector('#practice-toggle').click();
+ assert.equal(d.querySelector('#practice-note').hidden,true);
+ dom.window.close();
+});
+
+test('extra hide practice appears after finishing, survives reload, and hides when restarting',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/hide/1/index.html`);
+  dom.window.eval(source);
+  const d=dom.window.document;
+  const extra=d.querySelector('[data-free-practice]');
+  assert.equal(extra.hidden,true);
+  for(let i=0;i<d.querySelectorAll('[data-step]').length;i++){
+   assert.equal(extra.hidden,true);
+   d.querySelector(`[data-step="${i}"] [data-next]`).click();
+  }
+  assert.equal(extra.hidden,false);
+  assert.equal(extra.querySelectorAll('.hide-example').length,3);
+  const ids=[...extra.querySelectorAll('.hide-example')].map(el=>el.id);
+  assert.equal(new Set(ids).size,3);
+  assert.equal(d.querySelector('.extra-practice-link').hash,'#free-practice');
+  const saved=dom.window.localStorage.getItem('viwelta-playground-step:v3:hide');
+  const restored=page(`${lang}/courses/hide/1/index.html`,w=>w.localStorage.setItem('viwelta-playground-step:v3:hide',saved));
+  restored.window.eval(source);
+  assert.equal(restored.window.document.querySelector('[data-free-practice]').hidden,false);
+  d.querySelector('[data-restart]').click();
+  assert.equal(extra.hidden,true);
+  dom.window.close();restored.window.close();
+ }
+});
+
+test('every other course reveals its own two practice tasks only after completion',()=>{
+ for(const lang of ['en','ja']) for(const course of courses.filter(c=>c.id!=='hide')){
+  const dom=page(`${lang}/courses/${course.id}/1/index.html`);
+  dom.window.eval(source);
+  const d=dom.window.document;
+  const practice=d.querySelector('[data-free-practice]');
+  assert.equal(practice.hidden,true);
+  for(let i=0;i<course.steps.length;i++)d.querySelector(`[data-step="${i}"] [data-next]`).click();
+  assert.equal(practice.hidden,false);
+  assert.equal(practice.querySelectorAll('.exercise-card').length,2);
+  for(const exercise of practice.querySelectorAll('.exercise-card')){
+   assert.equal(exercise.querySelectorAll('details').length,2);
+   assert.ok([...exercise.querySelectorAll('details')].every(detail=>!detail.open));
+  }
+  if(course.id==='shortcuts'){
+   d.querySelector('#practice-extra-toggle').click();
+   assert.equal(d.querySelector('#practice-extra-note').hidden,false);
+   assert.equal(d.querySelector('#practice-note').hidden,true);
+   d.querySelector('#practice-extra-toggle').click();
+   assert.equal(d.querySelector('#practice-extra-note').hidden,true);
+  } else assert.equal(d.querySelector('#practice-extra-toggle'),null);
+  d.querySelector('[data-restart]').click();
+  assert.equal(practice.hidden,true);
+  dom.window.close();
+ }
+});
+
+test('sitemap lists both languages, correct alternates and an origin shared with robots.txt',()=>{
+ const robots=readFileSync(join(dist,'robots.txt'),'utf8');
+ const indexURL=new URL(/^Sitemap: (.+)$/m.exec(robots)[1]);
+ const index=new JSDOM(readFileSync(join(dist,'sitemap-index.xml'),'utf8'),{contentType:'application/xml'});
+ const locations=[...index.window.document.getElementsByTagName('loc')].map(el=>new URL(el.textContent));
+ assert.equal(locations.length,1);
+ for(const location of locations){
+  assert.equal(location.origin,indexURL.origin);
+  const sitemap=new JSDOM(readFileSync(join(dist,location.pathname),'utf8'),{contentType:'application/xml'});
+  const urls=[...sitemap.window.document.getElementsByTagName('url')];
+  assert.equal(urls.length,30);
+  for(const entry of urls){
+   const url=new URL(entry.getElementsByTagName('loc')[0].textContent);
+   assert.equal(url.origin,indexURL.origin);
+   assert.match(url.pathname,/^\/(en|ja)\//);
+   assert.ok(existsSync(join(dist,url.pathname,'index.html')));
+   const alternates=[...entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml','link')];
+   assert.deepEqual(alternates.map(el=>el.getAttribute('hreflang')).sort(),['en','ja']);
+   for(const alternate of alternates){
+    const target=new URL(alternate.getAttribute('href'));
+    assert.equal(target.origin,indexURL.origin);
+    assert.ok(existsSync(join(dist,target.pathname,'index.html')));
+    assert.equal(target.pathname.replace(/^\/(en|ja)\//,'/'),url.pathname.replace(/^\/(en|ja)\//,'/'));
+   }
+  }
+  sitemap.window.close();
+ }
+ index.window.close();
+});

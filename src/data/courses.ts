@@ -1,0 +1,1647 @@
+export type Locale = 'en' | 'ja';
+export const locales: Locale[] = ['en', 'ja'];
+export const text = (lang: Locale, en: string, ja: string) => lang === 'ja' ? ja : en;
+type Pair = [string, string];
+type Step = {context: Pair; title: Pair; instructions: Pair[]; result: Pair; help: Pair; reference: {doc: string; label: Pair}; target?: {id: string; label: Pair}};
+type Course = {id: string; icon: string; title: Pair; description: Pair; minutes: number; buttons: Pair; doc: string; steps: Step[]};
+export const courses: Course[] = [
+  {
+    "id": "basics",
+    "icon": "◎",
+    "title": [
+      "Start using Viwelta",
+      "はじめての Viwelta"
+    ],
+    "description": [
+      "Enable Viwelta in Safari, then open it on this page.",
+      "Safari で Viwelta を有効にし、このページで開いてみましょう。"
+    ],
+    "minutes": 5,
+    "buttons": [
+      "Enable Viwelta and practice opening and closing it",
+      "Viwelta の有効化と、開く・閉じる操作を試します"
+    ],
+    "doc": "getting-started",
+    "steps": [
+      {
+        "title": [
+          "Turn on Viwelta",
+          "Viwelta を有効にする"
+        ],
+        "instructions": [
+          [
+            "Viwelta works as an extension: an extra tool used on the Safari page you are viewing. Start by turning it on in Safari.",
+            "Viwelta は、今見ている Safari のページ上で使う追加機能です。このような機能を「拡張機能」と呼びます。まず Safari で Viwelta を有効にしましょう。"
+          ],
+          [
+            "Find the address field on this screen, then tap the Page Menu button beside it.",
+            "今の画面で、サイトのアドレスが表示されている欄を探し、その横のページメニューボタンをタップします。"
+          ],
+          [
+            "Open Manage Extensions and turn on Viwelta. If it is already on, leave it on.",
+            "「機能拡張を管理」を開き、Viwelta をオンにします。すでにオンなら、変更する必要はありません。"
+          ],
+          [
+            "Close the Safari menu to return to these instructions.",
+            "設定できたら Safari のメニューを閉じ、この案内に戻ります。"
+          ]
+        ],
+        "result": [
+          "Viwelta is on, and you are back at this tutorial.",
+          "Viwelta がオンになり、この案内に戻れたら次へ進みます。"
+        ],
+        "help": [
+          "Menu names and icons vary by OS version. You can also open Settings → Apps → Safari → Extensions → Viwelta and enable it there. On older versions, Safari is directly under Settings.",
+          "OS によっては「拡張機能を管理」と表示されます。見つからない場合は「設定」アプリ →「アプリ」→「Safari」→「機能拡張」または「拡張機能」→「Viwelta」から有効にできます。以前の OS では「設定」の直下に「Safari」があります。"
+        ],
+        "reference": {
+          "doc": "getting-started",
+          "label": [
+            "Enabling Viwelta in Safari",
+            "Safari で有効にする方法"
+          ]
+        },
+        "context": [
+          "You are on this tutorial page; Viwelta is installed.",
+          "Viwelta のインストールが済み、この案内を見ているところから始めます。"
+        ]
+      },
+      {
+        "title": [
+          "Open Viwelta on this page",
+          "このページで Viwelta を開く"
+        ],
+        "instructions": [
+          [
+            "Open the Page Menu beside the address field again and tap Viwelta.",
+            "アドレス欄の横のページメニューをもう一度開き、「Viwelta」をタップします。"
+          ],
+          [
+            "If Safari asks for website access, allow Viwelta to work on this website. If it has already been allowed, continue without changing permissions.",
+            "このサイトへのアクセスを確認する画面が出たら、使用を許可します。すでに許可済みの場合は、そのまま進めます。"
+          ],
+          [
+            "When Viwelta’s feature chooser appears over the page, tap Shortcut. The small window that opens is called a panel.",
+            "ページの上に Viwelta の機能を選ぶ画面が出たら、「ショートカット」をタップします。開いた小さなウィンドウを「パネル」と呼びます。"
+          ],
+          [
+            "Check that the panel is visible, then tap its upper-left × to close it and return to this guide.",
+            "パネルが表示されたことを確認し、左上の「×」で閉じて、この案内に戻ります。"
+          ]
+        ],
+        "result": [
+          "You opened Viwelta’s panel on this page and closed it again.",
+          "このページで Viwelta のパネルを開き、閉じるところまでできたら次へ進みます。"
+        ],
+        "help": [
+          "If no chooser appears, close Safari’s menu, reload this page, and try Page Menu → Viwelta again. If access was denied, check the website permission in Safari’s extension settings.",
+          "何も表示されない場合は Safari のメニューを閉じ、このページを再読み込みしてから、ページメニュー →「Viwelta」を試してください。以前に許可しなかった場合は、Safari の拡張機能設定でアクセス許可を確認します。"
+        ],
+        "reference": {
+          "doc": "troubleshooting",
+          "label": [
+            "When Viwelta does not open",
+            "Viwelta が開かないとき"
+          ]
+        },
+        "context": [
+          "Viwelta is enabled; you are back on this page.",
+          "Viwelta を有効にして、この案内に戻ったところです。"
+        ]
+      },
+      {
+        "title": [
+          "Choose another feature",
+          "別の機能も開いてみる"
+        ],
+        "instructions": [
+          [
+            "From this guide, open the Page Menu → Viwelta again.",
+            "この案内を見ている状態で、もう一度ページメニュー →「Viwelta」を開きます。"
+          ],
+          [
+            "This time choose Hide elements. This is the tool for selecting parts of a page to hide.",
+            "今度は「要素を非表示」を選びます。ページの一部を選んで隠すための機能です。"
+          ],
+          [
+            "Do not select anything yet. Tap × in Viwelta’s panel to close without making changes.",
+            "今回は何も選ばず、Viwelta のパネルの「×」で閉じます。ページは変更しません。"
+          ],
+          [
+            "You can now choose a course from the course list. Whenever you need a feature, open Viwelta from the same Page Menu.",
+            "ここまでできたら、コース一覧から試したい機能を選べます。使うときは、同じページメニューから Viwelta を開きます。"
+          ]
+        ],
+        "result": [
+          "You know where to open Viwelta and how to choose a feature.",
+          "Viwelta の開く場所と、機能の選び方を確認できれば完了です。"
+        ],
+        "help": [
+          "If you selected something by accident, close with × to discard the unsaved selection. You do not need to save anything in this setup course.",
+          "間違えてページの一部を選んでも、「×」で閉じれば未保存の変更を取り消せます。このコースでは何も保存する必要はありません。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "What shortcut buttons can do",
+            "ショートカットでできること"
+          ]
+        },
+        "context": [
+          "You have closed the Shortcut panel and returned to the guide.",
+          "ショートカットのパネルを閉じ、この案内に戻ったところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hide",
+    "icon": "◌",
+    "title": [
+      "Hide part of a page",
+      "不要な部分を隠す"
+    ],
+    "description": [
+      "Hide the practice banner, then bring it back.",
+      "練習用のバナーを隠して、元に戻してみましょう。"
+    ],
+    "minutes": 4,
+    "buttons": [
+      "No shortcut needed",
+      "ショートカットは使いません"
+    ],
+    "doc": "hide-elements",
+    "steps": [
+      {
+        "title": [
+          "Find the practice banner",
+          "隠すバナーを見つける"
+        ],
+        "instructions": [
+          [
+            "Look for the yellow Practice banner in the practice area beside or below this guide.",
+            "この案内の横、または下にある練習用のページを見ます。黄色い「練習用バナー」を探してください。"
+          ],
+          [
+            "Keep this banner in mind. It is the part of the page you will hide in this exercise.",
+            "この練習では、その黄色いバナーだけを隠します。バナーの場所を確認できたら、次へ進みましょう。"
+          ]
+        ],
+        "result": [
+          "You can see the yellow banner on this page.",
+          "黄色い「練習用バナー」が見つかれば完了です。"
+        ],
+        "help": [
+          "If the banner was hidden in an earlier attempt, open Viwelta → Hide elements, show all hidden elements, and save before starting again.",
+          "前の練習で隠した場合は、Viwelta の「要素を非表示」で「すべての項目を表示する」を選び、変更を保存してから始めてください。"
+        ],
+        "reference": {
+          "doc": "hide-elements",
+          "label": [
+            "What hiding a page element does",
+            "ページの一部を隠す機能について"
+          ]
+        },
+        "target": {
+          "id": "practice-banner",
+          "label": [
+            "Find the yellow banner on this page",
+            "このページの黄色いバナーを見る"
+          ]
+        },
+        "context": [
+          "Start from this page with the practice area visible.",
+          "このページにある黄色いバナーを使って練習します。"
+        ]
+      },
+      {
+        "title": [
+          "Select, hide, and save",
+          "バナーを選んで隠す"
+        ],
+        "instructions": [
+          [
+            "Open Safari’s Page Menu, tap Viwelta, then choose Hide elements.",
+            "Safari のページメニューから「Viwelta」を開き、「要素を非表示」をタップします。"
+          ],
+          [
+            "Tap the yellow Practice banner on the page. A frame shows the selected part.",
+            "ページ上の黄色い「練習用バナー」をタップします。選んだ部分に枠が表示されます。"
+          ],
+          [
+            "If the frame includes too much, tap the magnifying-glass − control to shrink it. If it includes only text, tap the magnifying-glass + control to expand it until the yellow banner is surrounded.",
+            "枠が記事全体まで囲んでいる場合は、虫眼鏡に「−」が付いたボタンで範囲を小さくします。文字だけを囲んでいる場合は、虫眼鏡に「＋」が付いたボタンで範囲を広げ、黄色いバナー全体を選びます。"
+          ],
+          [
+            "Tap the crossed-out eye icon beside the selection to hide the framed banner.",
+            "選択した部分の近くにある、目に斜線の入ったボタンをタップします。枠で囲んだバナーが隠れます。"
+          ],
+          [
+            "Tap the ✓ control, Save changes and close, to keep the change.",
+            "「✓」（変更を保存して閉じる）をタップし、変更を保存します。"
+          ],
+          [
+            "Once Viwelta closes, return to this guide and choose Got it, next.",
+            "Viwelta の画面が閉じてから、この案内の「できた・次へ」を押します。"
+          ]
+        ],
+        "result": [
+          "The yellow banner is hidden, and the change has been saved with ✓.",
+          "黄色いバナーが隠れ、「✓」で保存して Viwelta の画面を閉じたら次へ進みます。"
+        ],
+        "help": [
+          "Read the instructions before selecting. While selecting, page taps are used to choose elements. Hide the banner and save with ✓ before using the tutorial buttons again.",
+          "先に手順を読んでから操作してください。選択中は、ページをタップすると非表示の対象を選びます。バナーを隠し、「✓」で保存してから案内のボタンを操作してください。"
+        ],
+        "reference": {
+          "doc": "hide-elements",
+          "label": [
+            "Adjusting the selected area",
+            "選択範囲の調整方法"
+          ]
+        },
+        "context": [
+          "You have found the yellow banner; it is still visible.",
+          "黄色いバナーが表示されている状態から操作します。"
+        ]
+      },
+      {
+        "title": [
+          "Check that it stays hidden",
+          "保存できたか確認する"
+        ],
+        "instructions": [
+          [
+            "With Viwelta closed, tap Safari’s reload button to reload this page.",
+            "Viwelta の画面を閉じた状態で、Safari の再読み込みボタンをタップして、このページを読み直します。"
+          ],
+          [
+            "Look where the yellow banner was. Only the banner should be hidden; this guide should remain visible.",
+            "黄色いバナーがあった場所を確認します。バナーだけが隠れ、この案内はそのまま表示されているはずです。"
+          ],
+          [
+            "If the tutorial shows a different step, select Check that it stays hidden from the step list.",
+            "案内が別の手順になっていたら、ステップ一覧の「保存できたか確認する」を選んで戻れます。"
+          ]
+        ],
+        "result": [
+          "The banner stays hidden after reloading.",
+          "再読み込みした後も、バナーが表示されなければ完了です。"
+        ],
+        "help": [
+          "If the banner returns, repeat Select, hide, and save. If you hid the guide too, restore hidden elements in the next step and try selecting only the yellow banner.",
+          "バナーが戻る場合は「バナーを選んで隠す」をもう一度試してください。案内まで隠した場合は、次の手順で元に戻してから、黄色いバナーだけを選び直します。"
+        ],
+        "reference": {
+          "doc": "hide-elements",
+          "label": [
+            "Saving or discarding a change",
+            "変更の保存と取り消し"
+          ]
+        },
+        "context": [
+          "The banner has been hidden and saved, and Viwelta is closed.",
+          "バナーを隠して保存し、Viwelta の画面を閉じたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Show the banner again",
+          "バナーを元に戻す"
+        ],
+        "instructions": [
+          [
+            "Open Safari’s Page Menu → Viwelta → Hide elements again.",
+            "Safari のページメニュー →「Viwelta」→「要素を非表示」をもう一度開きます。"
+          ],
+          [
+            "Tap the eye icon, Show all hidden elements, then tap ✓ to save and close.",
+            "目の形のボタン（すべての項目を表示する）をタップし、「✓」で変更を保存して閉じます。"
+          ],
+          [
+            "Look at the practice area again.",
+            "練習用のページに戻り、黄色いバナーが表示されているか確認します。"
+          ]
+        ],
+        "result": [
+          "The banner is visible again. Finish the guide to reveal more elements you can practice hiding.",
+          "バナーが再び表示されれば、基本の操作は完了です。「できた・完了」を押すと、ほかの要素を隠す練習へ進めます。"
+        ],
+        "help": [
+          "Show all hidden elements also restores other parts you hid on this practice site.",
+          "この操作では、この練習サイトでほかに隠した部分も表示されます。"
+        ],
+        "reference": {
+          "doc": "hide-elements",
+          "label": [
+            "Restoring hidden elements",
+            "隠した部分を元に戻す方法"
+          ]
+        },
+        "context": [
+          "The banner is hidden; you are viewing this page normally.",
+          "バナーが隠れたこのページで、表示を元に戻します。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "icon": "↗",
+    "title": [
+      "Use a shortcut",
+      "ショートカットを使う"
+    ],
+    "description": [
+      "Open a page’s note from a button in Viwelta.",
+      "ページ内のボタンを、Viwelta から操作してみましょう。"
+    ],
+    "minutes": 4,
+    "buttons": [
+      "Show note",
+      "メモを開く"
+    ],
+    "doc": "shortcuts",
+    "steps": [
+      {
+        "title": [
+          "Try the page button",
+          "ページのボタンを押してみる"
+        ],
+        "instructions": [
+          [
+            "If Viwelta’s panel covers the practice area, close it with its upper-left ×. You will first use the website button directly.",
+            "Viwelta のパネルが練習用のページに重なっていたら、左上の「×」で閉じます。まず Web ページ側のボタンを直接押します。"
+          ],
+          [
+            "Find the “Try a page button” box in the practice area.",
+            "練習用のページにある「ボタンの操作を試す」という欄を探します。"
+          ],
+          [
+            "Tap Show note inside that box. Read the message that appears.",
+            "その中の「メモを開く」をタップし、下にメッセージが表示されることを確認します。"
+          ],
+          [
+            "Tap the same button again to close the note.",
+            "同じボタンをもう一度タップして、メモを閉じておきます。"
+          ]
+        ],
+        "result": [
+          "The page button opens and closes a note.",
+          "「メモを開く」を押すとメモが表示され、もう一度押すと閉じれば完了です。"
+        ],
+        "help": [
+          "This button belongs to the website. Next you will operate the same button through Viwelta.",
+          "今押したのは Web ページ側のボタンです。次は、同じボタンを Viwelta から操作します。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "How page-element shortcuts work",
+            "ページ要素のショートカットについて"
+          ]
+        },
+        "target": {
+          "id": "practice-toggle",
+          "label": [
+            "Find the Show note button",
+            "ページの「メモを開く」ボタンを見る"
+          ]
+        },
+        "context": [
+          "Start with the website button, before operating Viwelta.",
+          "まず、このページに置いてあるボタンの動作を確認します。"
+        ]
+      },
+      {
+        "title": [
+          "Find the sample shortcut",
+          "Viwelta のボタンを見つける"
+        ],
+        "instructions": [
+          [
+            "If the Shortcut panel is already open, keep it open. Otherwise, open the Page Menu → Viwelta → Shortcut.",
+            "ショートカットのパネルがすでに開いていれば、そのまま使います。閉じていたら、ページメニュー →「Viwelta」→「ショートカット」を開きます。"
+          ],
+          [
+            "Look for the sample button named Show note. In Viwelta, a shortcut is a button that performs a saved action.",
+            "パネルの中から、サンプルの「メモを開く」を探します。Viwelta では、このように登録した操作を実行するボタンを「ショートカット」と呼びます。"
+          ]
+        ],
+        "result": [
+          "You can find Show note inside Viwelta’s panel.",
+          "Viwelta のパネルで「メモを開く」が見つかれば完了です。"
+        ],
+        "help": [
+          "If Show note is missing, the Adding a shortcut button link below explains how to register this page’s note button.",
+          "「メモを開く」がない場合は、下の「ショートカットの追加方法」から、このページのボタンを登録する方法を確認できます。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "Adding a shortcut button",
+            "ショートカットの追加方法"
+          ]
+        },
+        "context": [
+          "The note is closed. Next use Viwelta’s panel.",
+          "ページのメモを閉じたところです。次は Viwelta を使います。"
+        ]
+      },
+      {
+        "title": [
+          "Run the shortcut",
+          "ショートカットを押してみる"
+        ],
+        "instructions": [
+          [
+            "Tap Show note in Viwelta’s panel, rather than the button inside the page.",
+            "Web ページ側ではなく、Viwelta のパネルにある「メモを開く」をタップします。"
+          ],
+          [
+            "Look at the note area on the practice page.",
+            "練習用のページにメモが表示されるか確認します。"
+          ],
+          [
+            "Tap the same shortcut once more to close the note.",
+            "同じショートカットをもう一度押して、メモを閉じます。"
+          ]
+        ],
+        "result": [
+          "The shortcut performs the same action as the original page button.",
+          "元のボタンを直接押さなくても、同じメモを開いたり閉じたりできれば完了です。"
+        ],
+        "help": [
+          "If the button is unavailable, its saved page target may need to be selected again. The user guide explains how to reselect it.",
+          "ボタンが押せない場合は、登録されている操作対象を選び直す必要があります。手順は「詳しい使い方」で確認できます。"
+        ],
+        "reference": {
+          "doc": "troubleshooting",
+          "label": [
+            "When a shortcut does not respond",
+            "ショートカットが反応しないとき"
+          ]
+        },
+        "context": [
+          "The Shortcut panel is open and Show note is visible.",
+          "Viwelta のパネルで「メモを開く」を見つけたところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scroll",
+    "icon": "↓",
+    "title": [
+      "Scroll with a button",
+      "スクロールする"
+    ],
+    "description": [
+      "Move down one screen and try automatic scrolling.",
+      "ボタンでページを移動し、自動スクロールも試しましょう。"
+    ],
+    "minutes": 4,
+    "buttons": [
+      "One screen down / Auto scroll",
+      "1画面下へ / 自動スクロール"
+    ],
+    "doc": "scrolling",
+    "steps": [
+      {
+        "title": [
+          "Open the scroll buttons",
+          "スクロール用のボタンを探す"
+        ],
+        "instructions": [
+          [
+            "Keep the Shortcut panel open if it is already visible. Otherwise, open the Page Menu → Viwelta → Shortcut.",
+            "ショートカットのパネルが開いていれば、そのまま使います。閉じていたら、ページメニュー →「Viwelta」→「ショートカット」を開きます。"
+          ],
+          [
+            "Find One screen down and Auto scroll in the sample buttons.",
+            "サンプルの「1画面下へ」と「自動スクロール」を探します。"
+          ],
+          [
+            "Check that this page has a long article below the guide. You will use it to see how the page moves.",
+            "案内の下、または横には長い記事があります。この記事を使って、ページの動きを確認します。"
+          ]
+        ],
+        "result": [
+          "The two sample scroll buttons are visible in Viwelta.",
+          "Viwelta で2つのスクロール用ボタンが見つかれば完了です。"
+        ],
+        "help": [
+          "If a button is missing, check the registered samples. You can learn how to create a Scroll shortcut in the user guide.",
+          "ボタンがない場合は、登録されているサンプルを確認してください。スクロール用ボタンの作り方は「詳しい使い方」にあります。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Creating scroll buttons",
+            "スクロール用ボタンの作り方"
+          ]
+        },
+        "target": {
+          "id": "practice-reading",
+          "label": [
+            "Find the practice article",
+            "練習に使う記事を見る"
+          ]
+        },
+        "context": [
+          "Use the long article on this page to practice scrolling.",
+          "このページの長い記事を使って、移動のしかたを試します。"
+        ]
+      },
+      {
+        "title": [
+          "Move down one screen",
+          "ボタンで1画面分進む"
+        ],
+        "instructions": [
+          [
+            "Use Back to the guide if you are near the bottom of the article. With the Shortcut panel open, tap One screen down once.",
+            "記事の末尾付近にいる場合は、先に「手順へ戻る」で上へ戻ります。ショートカットのパネルで「1画面下へ」を1回押します。"
+          ],
+          [
+            "Watch how far the article moves.",
+            "記事がどのくらい移動したか確認します。"
+          ],
+          [
+            "After checking the movement, tap Back to the guide to continue these instructions.",
+            "移動量を確認したら「手順へ戻る」でこの案内へ戻り、次へ進みます。"
+          ]
+        ],
+        "result": [
+          "The page moves down by about the height of the visible screen.",
+          "今見えている画面の高さ、およそ1つ分だけ下へ移動すれば完了です。"
+        ],
+        "help": [
+          "If you are at the bottom, there is no space left to scroll. Move toward the top and try again.",
+          "ページの末尾では、それ以上下へ進めません。上へ戻ってから、もう一度押してください。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Adjusting the scroll distance",
+            "スクロール量の変え方"
+          ]
+        },
+        "context": [
+          "The Shortcut panel is open.",
+          "ショートカットのパネルを開いた状態で続けます。"
+        ]
+      },
+      {
+        "title": [
+          "Start automatic scrolling",
+          "自動でスクロールする"
+        ],
+        "instructions": [
+          [
+            "Tap Auto scroll once, then leave the page untouched for a moment.",
+            "「自動スクロール」を1回押し、少しの間、画面を触らずに待ちます。"
+          ],
+          [
+            "Watch the article move continuously.",
+            "記事が少しずつ下へ動き続けることを確認します。"
+          ],
+          [
+            "Tap Auto scroll again to stop it. Return with Back to the guide before finishing the course.",
+            "同じ「自動スクロール」をもう一度押して止めます。「手順へ戻る」で案内に戻ってから、コースを完了します。"
+          ]
+        ],
+        "result": [
+          "You can start and stop scrolling with the same button.",
+          "同じボタンで、自動スクロールの開始と停止ができれば完了です。"
+        ],
+        "help": [
+          "Moving the page with your finger can also stop automatic scrolling. Start it again to try once more.",
+          "指でページを動かすと自動スクロールが止まることもあります。もう一度試すときは、ボタンを押して開始してください。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Changing auto-scroll speed",
+            "自動スクロールの速度を変える方法"
+          ]
+        },
+        "context": [
+          "You have returned to the guide after the one-screen move.",
+          "1画面分の移動を試し、案内に戻ったところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speech",
+    "icon": "♫",
+    "title": [
+      "Listen to an article",
+      "本文を読み上げる"
+    ],
+    "description": [
+      "Listen to the practice article and pause the reading.",
+      "記事を音声で聴き、一時停止と再開を試しましょう。"
+    ],
+    "minutes": 5,
+    "buttons": [
+      "Read article",
+      "本文を読む"
+    ],
+    "doc": "read-aloud",
+    "steps": [
+      {
+        "title": [
+          "Choose the text to read",
+          "読む本文を確認する"
+        ],
+        "instructions": [
+          [
+            "Find the practice story, A walk by the sea, beside or below the guide.",
+            "案内の横、または下にある記事「海辺の散歩」を探します。"
+          ],
+          [
+            "Keep the Shortcut panel open if it is already visible. Otherwise, open the Page Menu → Viwelta → Shortcut. Find Read article.",
+            "ショートカットのパネルが開いていれば、そのまま使います。閉じていたら、ページメニュー →「Viwelta」→「ショートカット」を開き、「本文を読む」を探します。"
+          ],
+          [
+            "The reading area is the part of a page Viwelta reads. The sample uses the article body, not this guide.",
+            "Viwelta が読む部分を「読み上げ領域」と呼びます。このサンプルでは、案内文ではなく記事の本文を読みます。"
+          ]
+        ],
+        "result": [
+          "You can find the article and the Read article button.",
+          "記事と「本文を読む」ボタンが見つかれば完了です。"
+        ],
+        "help": [
+          "If a reading-area setting is requested, open the adjustment icon at the top of the shortcut panel → Settings → Site → Reading area. Select the article body, review the preview, and save.",
+          "領域の設定を求められた場合は、パネル上部の調整アイコン →「設定」→「サイト」→「読み上げ領域」を開きます。記事の本文を選び、プレビューを確認して保存してください。"
+        ],
+        "reference": {
+          "doc": "read-aloud",
+          "label": [
+            "Selecting the reading area",
+            "読み上げ領域の選び方"
+          ]
+        },
+        "target": {
+          "id": "practice-reading",
+          "label": [
+            "Find the article body",
+            "読み上げる本文を見る"
+          ]
+        },
+        "context": [
+          "This page contains the article used for reading practice.",
+          "このページの記事「海辺の散歩」を読み上げます。"
+        ]
+      },
+      {
+        "title": [
+          "Start listening",
+          "読み上げを始める"
+        ],
+        "instructions": [
+          [
+            "Set your device volume to a comfortable level using its volume buttons.",
+            "端末の音量ボタンで、聞き取りやすい大きさに調整します。"
+          ],
+          [
+            "Tap Read article once in Viwelta.",
+            "Viwelta の「本文を読む」を1回タップします。"
+          ],
+          [
+            "Listen for the voice and look for the highlighted text. The page may scroll to the text being read; you can return with Back to the guide.",
+            "音声が聞こえ、記事の読まれている部分が強調表示されるか確認します。読み上げ位置に合わせてページが動いた場合は、「手順へ戻る」で案内に戻れます。"
+          ]
+        ],
+        "result": [
+          "The article is read aloud, with the current text highlighted.",
+          "音声が流れ、読まれている部分が強調表示されれば完了です。"
+        ],
+        "help": [
+          "If nothing is heard, check the volume and whether the reading area is saved. If Safari asks for another tap to play, tap the displayed playback control.",
+          "聞こえない場合は、音量と読み上げ領域の設定を確認してください。再生のための操作を求められたら、表示されている再生ボタンをタップします。"
+        ],
+        "reference": {
+          "doc": "troubleshooting",
+          "label": [
+            "When reading does not start",
+            "読み上げが始まらないとき"
+          ]
+        },
+        "context": [
+          "Read article is visible in the Shortcut panel.",
+          "ショートカットのパネルで「本文を読む」を見つけたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Pause and continue",
+          "一時停止して続きを聴く"
+        ],
+        "instructions": [
+          [
+            "In Viwelta’s reading controls, tap the pause button.",
+            "Viwelta の読み上げ操作にある、一時停止のボタンをタップします。"
+          ],
+          [
+            "Wait a moment, then tap Resume.",
+            "少し待ってから「再開」をタップします。"
+          ],
+          [
+            "Listen for the reading to continue from where it paused.",
+            "止めた位置の続きから、読み上げが再開することを確認します。"
+          ]
+        ],
+        "result": [
+          "You can pause without losing your place and resume reading.",
+          "一時停止と、その位置からの再開ができれば完了です。"
+        ],
+        "help": [
+          "Tapping Read article itself again stops the session. Use Pause in the playback controls when you want to resume from the same place.",
+          "「本文を読む」をもう一度押すと、読み上げ自体が停止します。同じ位置から再開したいときは、読み上げ操作の「一時停止」を使ってください。"
+        ],
+        "reference": {
+          "doc": "read-aloud",
+          "label": [
+            "Using reading controls",
+            "読み上げ操作の使い方"
+          ]
+        },
+        "context": [
+          "The article is being read aloud.",
+          "記事の読み上げが始まったところです。"
+        ]
+      },
+      {
+        "title": [
+          "Stop reading",
+          "読み上げを終える"
+        ],
+        "instructions": [
+          [
+            "Tap the Read article shortcut again to stop.",
+            "「本文を読む」のショートカットをもう一度タップし、読み上げを停止します。"
+          ],
+          [
+            "Check that the voice has stopped. You can try the button again whenever you want to read the article.",
+            "音声が止まったことを確認します。もう一度聴きたいときは、同じボタンで開始できます。"
+          ]
+        ],
+        "result": [
+          "You know how to start, pause, resume, and stop reading.",
+          "開始・一時停止・再開・停止をひととおり試せれば完了です。"
+        ],
+        "help": [
+          "Voice and reading-speed settings are explained in the user guide if you want to adjust them later.",
+          "声や速度を変えたいときは、下の「詳しい使い方」で確認できます。"
+        ],
+        "reference": {
+          "doc": "read-aloud",
+          "label": [
+            "Changing voice and speed",
+            "音声と読み上げ速度の変え方"
+          ]
+        },
+        "context": [
+          "You have resumed reading after a pause.",
+          "一時停止から再開し、読み上げが続いているところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "favorites",
+    "icon": "☆",
+    "title": [
+      "Save your reading position",
+      "お気に入りを使う"
+    ],
+    "description": [
+      "Save the next chapter and return to it later.",
+      "読んだところを保存して、続きから開いてみましょう。"
+    ],
+    "minutes": 5,
+    "buttons": [
+      "Save this page / Open favorites",
+      "このページを保存 / お気に入りを開く"
+    ],
+    "doc": "favorites",
+    "steps": [
+      {
+        "title": [
+          "Save Chapter 1",
+          "まず第1話を保存する"
+        ],
+        "instructions": [
+          [
+            "Look at the chapter heading on this page. If it already says Chapter 1, stay here. Otherwise, use the chapter list to open Chapter 1.",
+            "このページの記事が「第1話」になっていることを確認します。第1話なら移動は不要です。別の話を表示していたら、話数一覧で「第1話」を選びます。"
+          ],
+          [
+            "Open the Page Menu → Viwelta → Shortcut, then tap Save this page. This saves a reading position in Viwelta’s favorites.",
+            "ページメニュー →「Viwelta」→「ショートカット」を開き、「このページを保存」を押します。Viwelta のお気に入りに、今のページを保存する操作です。"
+          ],
+          [
+            "If asked which favorite to update, choose A walk by the sea. If a save form appears, check the title and save. An existing match may update immediately.",
+            "更新するお気に入りを選ぶ画面が出たら「海辺の散歩」を選びます。保存画面が出た場合は、名前を確認して保存します。一致する項目があれば、そのまま更新されることもあります。"
+          ],
+          [
+            "Tap Open favorites and check the saved page under A walk by the sea. Use the ← control to return to the shortcut buttons.",
+            "「お気に入りを開く」を押し、「海辺の散歩」の保存ページが第1話になっているか確認します。確認したら「←」でショートカットのボタンに戻ります。"
+          ]
+        ],
+        "result": [
+          "A walk by the sea is saved at Chapter 1.",
+          "「海辺の散歩」の第1話を保存できたら次へ進みます。"
+        ],
+        "help": [
+          "This resets only this sample’s reading position to Chapter 1, so the exercise works even if you saved a later chapter before. These are Viwelta favorites, not Safari bookmarks.",
+          "以前に第2話以降を保存していても、まず第1話を保存し直すことで同じ手順を試せます。ここで使うのは Safari のブックマークではなく、Viwelta のお気に入りです。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Saving a page to favorites",
+            "お気に入りにページを保存する方法"
+          ]
+        },
+        "target": {
+          "id": "story-title",
+          "label": [
+            "Check the current chapter",
+            "記事の話数を確認する"
+          ]
+        },
+        "context": [
+          "Start by saving a known position, even if you have tried this course before.",
+          "初めてでも繰り返しでも同じように試せるよう、まず第1話を保存します。"
+        ]
+      },
+      {
+        "title": [
+          "Go to the next chapter",
+          "第2話へ進む"
+        ],
+        "instructions": [
+          [
+            "Find the chapter list near the article heading.",
+            "記事の見出しの近くにある話数一覧を探します。"
+          ],
+          [
+            "If Viwelta’s panel covers the chapter list, close it with its upper-left ×. Tap Chapter 2 in the article’s chapter list.",
+            "パネルが話数一覧に重なっていたら、左上の「×」で閉じます。記事の話数一覧で「第2話」をタップします。"
+          ],
+          [
+            "Check that the article heading now shows Chapter 2.",
+            "記事の見出しに「第2話」と表示されていることを確認します。"
+          ]
+        ],
+        "result": [
+          "You are viewing Chapter 2.",
+          "第2話のページを表示できれば完了です。"
+        ],
+        "help": [
+          "The Next chapter link at the bottom of Chapter 1 also opens Chapter 2. The guide remembers your step when you change pages.",
+          "第1話の末尾にある「次の話」からも進めます。ページが変わっても、案内の続きはこのブラウザー内に記憶されます。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "How saved reading positions work",
+            "お気に入りに保存する位置について"
+          ]
+        },
+        "target": {
+          "id": "story-title",
+          "label": [
+            "Find the chapter list",
+            "記事の話数一覧を見る"
+          ]
+        },
+        "context": [
+          "Chapter 1 has been saved in Viwelta.",
+          "第1話をお気に入りに保存したところです。"
+        ]
+      },
+      {
+        "title": [
+          "Save your place",
+          "続きの位置を保存する"
+        ],
+        "instructions": [
+          [
+            "On Chapter 2, open Viwelta’s Shortcut panel again if it is closed.",
+            "第2話で、Viwelta のパネルが閉じていたら、もう一度「ショートカット」を開きます。"
+          ],
+          [
+            "Tap the sample Save this page button.",
+            "サンプルの「このページを保存」をタップします。"
+          ],
+          [
+            "If asked which favorite to update, choose the existing A walk by the sea item and save. Then tap Open favorites to check its saved page. Return with ← after checking.",
+            "更新先を選ぶ画面が出たら、既存の「海辺の散歩」を選んで保存します。その後「お気に入りを開く」で保存ページを確認し、「←」でボタンの画面に戻ります。"
+          ]
+        ],
+        "result": [
+          "The favorite now remembers Chapter 2 instead of Chapter 1.",
+          "「海辺の散歩」の保存ページが第2話になれば完了です。"
+        ],
+        "help": [
+          "A matching favorite may update immediately without a chooser. To keep a single reading position, update the existing favorite rather than adding another one.",
+          "一致するお気に入りがあると、選択画面を出さずに更新される場合があります。続きを保存するときは、新規登録ではなく既存のお気に入りを更新します。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Saving to an existing favorite",
+            "既存のお気に入りを更新する方法"
+          ]
+        },
+        "context": [
+          "You are viewing Chapter 2; its position has not been saved yet.",
+          "第2話を表示しています。次は、この位置を保存します。"
+        ]
+      },
+      {
+        "title": [
+          "Return to the saved chapter",
+          "保存した続きに戻る"
+        ],
+        "instructions": [
+          [
+            "Close Viwelta with × if it covers the chapter list. Tap Chapter 1 in the article’s chapter list to return there temporarily.",
+            "話数一覧にパネルが重なっていたら「×」で閉じます。記事の話数一覧で、いったん「第1話」に戻ります。"
+          ],
+          [
+            "Reopen Page Menu → Viwelta → Shortcut, tap Open favorites, then tap A walk by the sea.",
+            "ページメニュー →「Viwelta」→「ショートカット」を開き直し、「お気に入りを開く」から「海辺の散歩」をタップします。"
+          ],
+          [
+            "Check the chapter heading on the page that opens.",
+            "開いたページの話数を確認します。"
+          ]
+        ],
+        "result": [
+          "Chapter 2 opens. The favorite takes you back to where you saved.",
+          "第2話が開けば完了です。お気に入りから、保存した続きに戻れました。"
+        ],
+        "help": [
+          "If Chapter 1 opens, return to Chapter 2 and repeat the save step.",
+          "第1話が開く場合は、第2話へ進み、ひとつ前の保存手順をもう一度試してください。"
+        ],
+        "reference": {
+          "doc": "favorite-settings",
+          "label": [
+            "Settings for saving pages",
+            "ページを保存するときの設定"
+          ]
+        },
+        "context": [
+          "The favorite’s saved page is now Chapter 2.",
+          "お気に入りの保存ページを第2話に更新したところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tags",
+    "icon": "#",
+    "title": [
+      "Find favorites with tags",
+      "タグで整理する"
+    ],
+    "description": [
+      "Use a label to find a saved story more easily.",
+      "お気に入りに付いたタグを使って、作品を探しましょう。"
+    ],
+    "minutes": 4,
+    "buttons": [
+      "Open favorites",
+      "お気に入りを開く"
+    ],
+    "doc": "favorites",
+    "steps": [
+      {
+        "title": [
+          "Look at a favorite’s tags",
+          "お気に入りのタグを見る"
+        ],
+        "instructions": [
+          [
+            "Open the Page Menu → Viwelta → Shortcut and tap Open favorites. If you already see the favorites list, stay there.",
+            "ページメニュー →「Viwelta」→「ショートカット」から「お気に入りを開く」を押します。すでにお気に入り一覧を表示していれば、そのままで大丈夫です。"
+          ],
+          [
+            "In the A walk by the sea row, tap the downward arrow beside the favorite to open its details.",
+            "「海辺の散歩」の行にある下向きの矢印をタップして、詳細を開きます。"
+          ],
+          [
+            "Look for Practice beside the favorite name. Tags are labels for grouping favorites. After checking, tap the same downward arrow to close the details.",
+            "作品名のそばにある「練習」タグを確認します。タグは、お気に入りをまとめて探すための目印です。確認したら、同じ下向きの矢印で詳細を閉じます。"
+          ]
+        ],
+        "result": [
+          "You can see the Practice tag on a sample favorite.",
+          "サンプルのお気に入りに「練習」タグが付いていることを確認できれば完了です。"
+        ],
+        "help": [
+          "If the tag is missing, tap the pencil icon in the favorite’s details to edit it, add a Practice tag, and save.",
+          "タグがなければ、詳細の鉛筆アイコンから編集画面を開き、「練習」というタグを付けて保存してください。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Adding and editing tags",
+            "タグの追加と編集"
+          ]
+        },
+        "context": [
+          "Work in Viwelta’s favorites list, without leaving this page.",
+          "このページを開いたまま、Viwelta のお気に入り一覧で操作します。"
+        ]
+      },
+      {
+        "title": [
+          "Search for the story",
+          "名前で作品を探す"
+        ],
+        "instructions": [
+          [
+            "Stay in the favorites list. If details are still expanded, close them with the same downward arrow.",
+            "お気に入りの一覧で操作を続けます。詳細が開いたままなら、同じ下向きの矢印で閉じます。"
+          ],
+          [
+            "Tap the magnifying-glass search button and type part of the story name, such as sea.",
+            "虫眼鏡の検索ボタンをタップし、作品名の一部、たとえば「海辺」と入力します。"
+          ],
+          [
+            "Look at the remaining items, then clear the search text.",
+            "一致する作品が表示されることを確認し、入力した文字を消します。"
+          ]
+        ],
+        "result": [
+          "Searching makes it easier to find the sample favorite.",
+          "名前の一部を入力して、サンプルを探せれば完了です。"
+        ],
+        "help": [
+          "The search only looks within the currently selected tab. Start from this site’s list if needed.",
+          "検索は現在開いているタブの中が対象です。見つからない場合は、このサイトのお気に入り一覧に戻って試してください。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Searching favorites",
+            "お気に入りの検索方法"
+          ]
+        },
+        "context": [
+          "You have checked the favorite’s tag and closed its details.",
+          "タグを確認し、お気に入りの詳細を閉じたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Filter by a tag",
+          "タグで絞り込む"
+        ],
+        "instructions": [
+          [
+            "With the search field still open and empty, tap the tag-shaped filter button, then choose Practice. If Practice is already a pinned tab, open that tab instead.",
+            "検索欄を開いたまま、文字が消えていることを確認します。タグの形の絞り込みボタンから「練習」を選びます。すでに「練習」タブがある場合は、そのタブを開きます。"
+          ],
+          [
+            "Check that favorites carrying that tag are shown.",
+            "そのタグが付いたお気に入りが表示されることを確認します。"
+          ],
+          [
+            "Tap × on the selected Practice filter to remove it. If you used the Practice tab, select the house tab to return to this site’s list.",
+            "選んだ「練習」の条件に付いている「×」で絞り込みを外します。「練習」タブを使った場合は、家のアイコンのタブでこのサイトの一覧へ戻ります。"
+          ]
+        ],
+        "result": [
+          "You can narrow the list by tag and clear the filter again.",
+          "タグで絞り込み、元の一覧へ戻せれば完了です。"
+        ],
+        "help": [
+          "A pinned tag may appear as its own tab. In that case, open the Practice tab instead.",
+          "ピン留め済みのタグは、専用のタブになっている場合があります。その場合は「練習」タブを開いてください。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Filtering and pinning tags",
+            "タグによる絞り込みとピン留め"
+          ]
+        },
+        "context": [
+          "The search field is open and its text has been cleared.",
+          "検索欄を開き、入力した文字を消したところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layout",
+    "icon": "▦",
+    "title": [
+      "Change button appearance",
+      "見た目・配置を変える"
+    ],
+    "description": [
+      "Change a sample button’s color and position.",
+      "ボタンの色や並びを、自分の使いやすい形に変えましょう。"
+    ],
+    "minutes": 5,
+    "buttons": [
+      "Use the sample shortcuts on this site",
+      "このサイトに登録済みのサンプルボタン"
+    ],
+    "doc": "layouts-templates",
+    "steps": [
+      {
+        "title": [
+          "Open button settings",
+          "ボタンの設定を開く"
+        ],
+        "instructions": [
+          [
+            "If the Shortcut panel is not open, open the Page Menu → Viwelta → Shortcut.",
+            "ショートカットのパネルが閉じていたら、ページメニュー →「Viwelta」→「ショートカット」を開きます。"
+          ],
+          [
+            "Tap the adjustment icon at the top of Viwelta’s panel, then choose Settings.",
+            "パネル上部の調整アイコンをタップし、表示されたメニューから「設定」を選びます。"
+          ],
+          [
+            "Open the Buttons tab. Find the sample Show note button in the list.",
+            "「ボタン」タブを開き、一覧からサンプルの「メモを開く」を探します。"
+          ]
+        ],
+        "result": [
+          "The sample button appears in the settings list.",
+          "設定の一覧に「メモを開く」が表示されれば完了です。"
+        ],
+        "help": [
+          "The adjustment icon opens the management menu. You can close the panel and reopen Viwelta if you lose your place.",
+          "調整アイコンは、ショートカットを管理するメニューを開くボタンです。迷ったらパネルを閉じ、Viwelta を開き直して構いません。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "Editing a shortcut button",
+            "ショートカットの編集方法"
+          ]
+        },
+        "context": [
+          "Change a sample button registered for this practice site.",
+          "この練習サイトに登録されたサンプルの見た目を変えます。"
+        ]
+      },
+      {
+        "title": [
+          "Change the button color",
+          "ボタンの色を変える"
+        ],
+        "instructions": [
+          [
+            "Tap ⋯ beside the sample Show note button, then choose Edit.",
+            "サンプルの「メモを開く」の横にある「⋯」をタップし、「編集」を選びます。"
+          ],
+          [
+            "In the background-color setting, choose a custom color and select a color you like. Tap Save.",
+            "背景色の設定でカスタムの色を選び、好みの色に変更します。その後「保存」をタップします。"
+          ],
+          [
+            "Saving returns to the button list. Tap the ← control to return to the running shortcut panel and check Show note.",
+            "保存するとボタン一覧に戻ります。「←」で通常のショートカットのパネルへ戻り、「メモを開く」の色を確認します。"
+          ]
+        ],
+        "result": [
+          "The button uses the color you selected.",
+          "選んだ色でボタンが表示されれば完了です。"
+        ],
+        "help": [
+          "Choose the sample button on this site so you can practice without changing buttons you use elsewhere.",
+          "ほかのサイトで使っているボタンを変更しないよう、このサイトのサンプルを選んで練習してください。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "Changing icons and colors",
+            "アイコンと色の変え方"
+          ]
+        },
+        "context": [
+          "The Buttons tab shows the sample button list.",
+          "設定の「ボタン」タブで、サンプルを見つけたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Arrange the buttons",
+          "ボタンの並びを変える"
+        ],
+        "instructions": [
+          [
+            "Open the adjustment icon → Settings again, then choose the Layout tab.",
+            "もう一度、調整アイコン →「設定」を開き、「配置」タブを選びます。"
+          ],
+          [
+            "Try a grid layout. Keep your finger on a sample button, drag it to another cell, then release.",
+            "グリッド形式を試します。サンプルのボタンを指で押さえたまま別のマスへ動かし、指を離します。"
+          ],
+          [
+            "Save the layout with ✓. From the button list, tap ← to return to the shortcut panel and check the arrangement.",
+            "「✓」で配置を保存します。ボタン一覧に戻ったら「←」で通常のパネルへ戻り、並びを確認します。"
+          ]
+        ],
+        "result": [
+          "The buttons appear in the arrangement you saved.",
+          "保存した並びでボタンが表示されれば完了です。"
+        ],
+        "help": [
+          "Try a small grid first. The user guide explains adding rows and other layout controls.",
+          "最初は小さなグリッドで試してください。行を増やすなどの詳しい操作は、下の「詳しい使い方」で確認できます。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "Arranging buttons in a grid",
+            "グリッドでボタンを並べる方法"
+          ]
+        },
+        "context": [
+          "You have saved the color and returned to the running panel.",
+          "色を保存し、通常のショートカットのパネルに戻ったところです。"
+        ]
+      },
+      {
+        "title": [
+          "Move the panel",
+          "パネルを別の隅へ動かす"
+        ],
+        "instructions": [
+          [
+            "In the running shortcut panel, find the drag handle in the title area at the top.",
+            "通常のショートカットのパネルで、上部のタイトル部分にある移動ハンドルを探します。"
+          ],
+          [
+            "Keep your finger on it, drag toward another corner, and release.",
+            "ハンドルを指で押さえたまま別の隅の近くへ動かし、指を離します。"
+          ],
+          [
+            "Check that the panel is easier to use in its new corner.",
+            "パネルの位置が変わったことを確認します。"
+          ]
+        ],
+        "result": [
+          "The panel moves to one of the four screen corners.",
+          "画面の四隅のいずれかにパネルを移動できれば完了です。"
+        ],
+        "help": [
+          "Choose another corner if the panel covers the part of the page you want to see.",
+          "見たい部分にパネルが重なっている場合は、別の隅へ動かしてみてください。"
+        ],
+        "reference": {
+          "doc": "getting-started",
+          "label": [
+            "Moving the panel",
+            "パネルの位置を変える方法"
+          ]
+        },
+        "context": [
+          "You have saved the layout and returned to the running panel.",
+          "配置を保存し、通常のパネルに戻ったところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "templates",
+    "icon": "▤",
+    "title": [
+      "Save a button template",
+      "テンプレートに保存する"
+    ],
+    "description": [
+      "Save this site’s button set and inspect the saved copy.",
+      "今のボタン構成を保存して、保存した内容を確認しましょう。"
+    ],
+    "minutes": 4,
+    "buttons": [
+      "Use the sample shortcuts on this site",
+      "このサイトに登録済みのサンプルボタン"
+    ],
+    "doc": "layouts-templates",
+    "steps": [
+      {
+        "title": [
+          "Open templates",
+          "テンプレートの画面を開く"
+        ],
+        "instructions": [
+          [
+            "A template is a saved set of buttons. It helps you reuse a layout and actions later.",
+            "テンプレートは、ボタンの組み合わせを保存したものです。配置や操作をまとめて再利用したいときに使います。"
+          ],
+          [
+            "Open Safari’s Page Menu → Viwelta → Shortcut.",
+            "Safari のページメニュー →「Viwelta」→「ショートカット」を開きます。"
+          ],
+          [
+            "Tap the adjustment icon at the top of the panel, then choose Templates.",
+            "パネル上部の調整アイコンをタップし、「テンプレート」を選びます。"
+          ]
+        ],
+        "result": [
+          "The Templates screen is open.",
+          "テンプレートの画面が開けば完了です。"
+        ],
+        "help": [
+          "You do not need an existing template. You will create one from this site’s sample buttons.",
+          "テンプレートがまだなくても大丈夫です。このサイトのサンプルボタンを使って、ひとつ作成します。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "What a template saves",
+            "テンプレートに保存される内容"
+          ]
+        },
+        "context": [
+          "Save the current button set without changing the site’s active buttons.",
+          "このサイトで使っているボタン構成を、テンプレートとして保存します。"
+        ]
+      },
+      {
+        "title": [
+          "Save this set of buttons",
+          "今のボタンを保存する"
+        ],
+        "instructions": [
+          [
+            "If Practice template is already in the list, use that item in the next step. Otherwise choose Create template and follow the remaining instructions here.",
+            "一覧に「練習用テンプレート」がすでにあれば、その項目を使って次のステップへ進めます。なければ「テンプレートを作成」を押し、この後の手順で保存します。"
+          ],
+          [
+            "For Create from, choose this site’s configuration rather than an empty template.",
+            "作成元には、空のテンプレートではなく、このサイトの構成を選びます。"
+          ],
+          [
+            "Name it Practice template and tap ✓ to save.",
+            "名前を「練習用テンプレート」にして、「✓」で保存します。"
+          ]
+        ],
+        "result": [
+          "Practice template appears in the template list.",
+          "一覧に「練習用テンプレート」が表示されれば完了です。"
+        ],
+        "help": [
+          "The saved template is a copy. Editing it later does not automatically change the buttons already on this site.",
+          "保存したテンプレートはコピーです。後からテンプレートを編集しても、このサイトの既存ボタンが自動で変更されることはありません。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "Creating a template",
+            "テンプレートの作り方"
+          ]
+        },
+        "context": [
+          "The Templates screen is open.",
+          "テンプレートの画面を開いたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Inspect the saved template",
+          "保存した内容を確認する"
+        ],
+        "instructions": [
+          [
+            "In the Practice template row, tap the pencil-shaped Edit button.",
+            "一覧の「練習用テンプレート」の行で、鉛筆の形の編集ボタンをタップします。"
+          ],
+          [
+            "Check that the sample buttons are listed. This is the saved template, rather than the live buttons for this page. Do not change any settings yet.",
+            "サンプルのボタンが一覧に入っていることを確認します。ここで表示しているのは、このページで使用中のボタンではなく、保存したテンプレートの内容です。今回は設定を変更しません。"
+          ],
+          [
+            "Tap ← to return to the template list, then ← again to return to the shortcut panel.",
+            "「←」でテンプレート一覧に戻り、もう一度「←」で通常のショートカットのパネルへ戻ります。"
+          ],
+          [
+            "The saved template stays in the list for later use. The user guide explains how to load it when you need it.",
+            "保存したテンプレートは一覧に残ります。後で使うときの読み込み方法は、下の補足リンクから確認できます。"
+          ]
+        ],
+        "result": [
+          "Your button set is saved, and you can find the saved template again.",
+          "ボタン構成を保存し、その内容を確認できれば完了です。"
+        ],
+        "help": [
+          "If you are still viewing a template, use ← to return to the template list. You do not need to add or replace any site buttons in this course.",
+          "テンプレートの編集画面にいる場合は「←」で一覧へ戻れます。このコースでは、サイトのボタンを追加したり置き換えたりする必要はありません。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "Loading a saved template",
+            "保存したテンプレートを読み込む方法"
+          ]
+        },
+        "context": [
+          "Practice template is listed after saving.",
+          "保存した「練習用テンプレート」が一覧に表示されているところです。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chain",
+    "icon": "→",
+    "title": [
+      "Go to the next page automatically",
+      "操作をつなげる"
+    ],
+    "description": [
+      "Open the next chapter after automatic scrolling finishes.",
+      "自動スクロールが終わったら、次の話へ進むようにしてみましょう。"
+    ],
+    "minutes": 6,
+    "buttons": [
+      "Auto scroll / Next chapter",
+      "自動スクロール / 次の話"
+    ],
+    "doc": "scrolling",
+    "steps": [
+      {
+        "title": [
+          "Try the next-chapter button",
+          "次の話へ進むボタンを試す"
+        ],
+        "instructions": [
+          [
+            "Check the article heading. If it already says Chapter 1, stay on this page; otherwise choose Chapter 1 in the chapter list.",
+            "記事が第1話になっているか確認します。第1話なら、そのままで大丈夫です。別の話なら、話数一覧の「第1話」を選びます。"
+          ],
+          [
+            "Open Safari’s Page Menu → Viwelta → Shortcut, then tap Next chapter.",
+            "Safari のページメニュー →「Viwelta」→「ショートカット」を開き、サンプルの「次の話」を押します。"
+          ],
+          [
+            "Check that Chapter 2 opens, then use the chapter list to return to Chapter 1. The panel may close when you move between pages.",
+            "第2話が開くことを確認し、話数一覧から第1話へ戻ります。ページを移動すると、Viwelta のパネルが閉じることがあります。"
+          ]
+        ],
+        "result": [
+          "The Next chapter shortcut can open Chapter 2.",
+          "「次の話」ボタンで第2話へ移動できれば完了です。"
+        ],
+        "help": [
+          "Try this button on its own before connecting it to auto scroll. If it does not work, check its page-element target in the user guide.",
+          "自動スクロールとつなぐ前に、このボタン単独で動くことを確認します。動かない場合は、「詳しい使い方」で対象の選び直しを確認してください。"
+        ],
+        "reference": {
+          "doc": "shortcuts",
+          "label": [
+            "Selecting a next-page link",
+            "次のページへ進むリンクの選び方"
+          ]
+        },
+        "target": {
+          "id": "story-title",
+          "label": [
+            "Find the chapter list",
+            "記事の話数一覧を見る"
+          ]
+        },
+        "context": [
+          "Begin on Chapter 1 of this course’s practice article.",
+          "このコースの練習記事で、第1話から試します。"
+        ]
+      },
+      {
+        "title": [
+          "Open auto-scroll settings",
+          "自動スクロールの設定を開く"
+        ],
+        "instructions": [
+          [
+            "Back on Chapter 1, open the Page Menu → Viwelta → Shortcut again if needed. Tap the adjustment icon → Settings → Buttons.",
+            "第1話へ戻ったら、必要に応じてページメニュー →「Viwelta」→「ショートカット」を開き直します。調整アイコン →「設定」→「ボタン」を開きます。"
+          ],
+          [
+            "Find Auto scroll, tap ⋯ beside it, then choose Edit.",
+            "「自動スクロール」の横にある「⋯」をタップし、「編集」を選びます。"
+          ],
+          [
+            "Look for the setting that chooses what happens after scrolling.",
+            "スクロールが終わった後の動作を選ぶ設定を探します。"
+          ]
+        ],
+        "result": [
+          "You have opened the completion-action setting for Auto scroll.",
+          "「自動スクロール」の完了後の動作を設定する場所が見つかれば完了です。"
+        ],
+        "help": [
+          "Choose the automatic-scrolling sample, not the One screen down button.",
+          "「1画面下へ」ではなく、自動スクロール用のサンプルを選んでください。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Auto-scroll settings",
+            "自動スクロールの設定"
+          ]
+        },
+        "context": [
+          "You have tested Next chapter and returned to Chapter 1.",
+          "次の話へ進むボタンを試し、第1話に戻ったところです。"
+        ]
+      },
+      {
+        "title": [
+          "Choose the next action",
+          "次に実行する操作を選ぶ"
+        ],
+        "instructions": [
+          [
+            "Choose to run a shortcut after scrolling, and select Next chapter.",
+            "スクロール後にショートカットを実行する設定を選び、実行するボタンに「次の話」を指定します。"
+          ],
+          [
+            "Set a short wait, such as three seconds. Leave repeat off for this first try.",
+            "待ち時間を、たとえば3秒にします。初回は繰り返しをオフにしておきます。"
+          ],
+          [
+            "Tap Save. From the button list, use ← to return to the running shortcut panel.",
+            "「保存」をタップします。ボタン一覧に戻ったら「←」で通常のショートカットのパネルへ戻ります。"
+          ]
+        ],
+        "result": [
+          "Auto scroll is set to run Next chapter when it finishes.",
+          "自動スクロールの後に「次の話」を実行する設定が保存できれば完了です。"
+        ],
+        "help": [
+          "If Next chapter is not available, first check that its shortcut is registered and its target is selected.",
+          "「次の話」を選べない場合は、ボタンが登録され、操作対象が設定されているか確認してください。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Configuring the next action",
+            "完了後の動作の設定方法"
+          ]
+        },
+        "context": [
+          "The Auto scroll edit screen is open.",
+          "「自動スクロール」の編集画面を開いたところです。"
+        ]
+      },
+      {
+        "title": [
+          "Try the connected actions",
+          "つなげた操作を試す"
+        ],
+        "instructions": [
+          [
+            "On Chapter 1, tap Auto scroll and leave the screen untouched.",
+            "第1話で「自動スクロール」を押し、画面を触らずに待ちます。"
+          ],
+          [
+            "Wait until the page reaches the bottom and the short countdown finishes.",
+            "ページの末尾まで進み、設定した待ち時間が終わるのを待ちます。"
+          ],
+          [
+            "Check that Chapter 2 opens. The next-page action is complete even if the panel closes. Return to this guide with Back to the guide.",
+            "第2話が開けば、次の話へ進む操作は完了です。パネルが閉じても問題ありません。「手順へ戻る」で、この案内に戻ります。"
+          ]
+        ],
+        "result": [
+          "Scrolling finishes, then the next chapter opens automatically.",
+          "スクロールが終わった後に、自動で第2話へ進めれば完了です。"
+        ],
+        "help": [
+          "Touching the page or switching tabs can stop the sequence. To stop deliberately, press the auto-scroll button again.",
+          "途中でページを触ったり、別のタブを開いたりすると停止します。自分で止めたいときは、自動スクロールのボタンをもう一度押してください。"
+        ],
+        "reference": {
+          "doc": "scrolling",
+          "label": [
+            "Stopping and repeating a sequence",
+            "連続した操作の停止と繰り返し"
+          ]
+        },
+        "context": [
+          "The settings are saved and the running panel is open on Chapter 1.",
+          "設定を保存し、第1話で通常のパネルに戻ったところです。"
+        ]
+      }
+    ]
+  }
+];
+export const pick = (pair: Pair, lang: Locale) => pair[lang === 'ja' ? 1 : 0];

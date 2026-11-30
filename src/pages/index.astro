@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="en" title="Choose a language" alternate="/ja/">
+  <section class="hero"><p class="eyebrow">VIWELTA PLAYGROUND</p><h1>A little practice.<br />A better browsing day.</h1><p>Choose your language to explore the tutorials.</p><div class="actions"><a class="button" href="/en/" data-language="en">English →</a><a class="button secondary" href="/ja/" data-language="ja">日本語 →</a></div></section>
+  <script>
+    import {entryLanguage} from '../scripts/language.mjs';
+    let saved = null;
+    try { saved = localStorage.getItem('viwelta-playground-language'); } catch {}
+    location.replace(`/${entryLanguage(saved, navigator.languages?.length ? navigator.languages : [navigator.language])}/${location.search}${location.hash}`);
+  </script>
+</Base>

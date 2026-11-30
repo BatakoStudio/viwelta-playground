@@ -1,0 +1,52 @@
+const lesson = document.querySelector<HTMLElement>('[data-course]');
+if (lesson) {
+  const steps = [...lesson.querySelectorAll<HTMLElement>('[data-step]')];
+  const links = [...lesson.querySelectorAll<HTMLAnchorElement>('[data-step-link]')];
+  const completion = lesson.querySelector<HTMLElement>('.completion')!;
+  const extraPractice = lesson.querySelector<HTMLElement>('[data-free-practice]');
+  const counter = lesson.querySelector<HTMLElement>('.step-counter')!;
+  const key = `viwelta-playground-step:v3:${lesson.dataset.course}`;
+  let index = 0;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isInteger(saved) && saved >= 0 && saved <= steps.length) index = saved;
+  } catch {}
+  const hashStep = /^#step-([1-9]\d*)$/.exec(location.hash);
+  if (hashStep && Number(hashStep[1]) <= steps.length) index = Number(hashStep[1]) - 1;
+  function render(focus = false) {
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    links.forEach((link,i) => {
+      if (i === index) link.setAttribute('aria-current','step');
+      else link.removeAttribute('aria-current');
+    });
+    completion.hidden = index !== steps.length;
+    if (extraPractice) extraPractice.hidden = index !== steps.length;
+    counter.textContent = index === steps.length ? (lesson!.dataset.lang === 'ja' ? '完了' : 'Complete') : `${index+1} / ${steps.length}`;
+    try { localStorage.setItem(key, String(index)); } catch {}
+    if (focus) {
+      const current = index === steps.length ? completion : steps[index];
+      current.focus({preventScroll:true});
+      current.scrollIntoView?.({block:'start', behavior:'instant'});
+    }
+  }
+  function change(next: number) {
+    index = Math.max(0,Math.min(steps.length,next));
+    history.replaceState(null,'',`${location.pathname}${location.search}${index < steps.length ? `#step-${index+1}` : ''}`);
+    render(true);
+  }
+  lesson.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>el.hidden=false);
+  lesson.querySelectorAll('[data-next]').forEach(el=>el.addEventListener('click',()=>change(index+1)));
+  lesson.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click',()=>change(index-1)));
+  lesson.querySelector('[data-restart]')?.addEventListener('click',()=>change(0));
+  links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault(); change(i);}));
+  render();
+}
+for (const [buttonId,noteId] of [['practice-toggle','practice-note'],['practice-extra-toggle','practice-extra-note']]) {
+  const toggle = document.getElementById(buttonId) as HTMLButtonElement | null;
+  const note = document.getElementById(noteId);
+  toggle?.addEventListener('click',()=>{
+    if (!note) return;
+    note.hidden = !note.hidden;
+    toggle.setAttribute('aria-expanded',String(!note.hidden));
+  });
+}

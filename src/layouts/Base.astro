@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import {text, type Locale} from '../data/courses';
+interface Props {lang: Locale; title: string; alternate: string;}
+const {lang, title, alternate} = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={text(lang, 'Practice with Viwelta in Safari. Short, independent tutorials with real pages to try.', 'Safari で Viwelta を体験。好きな機能から試せる、操作対象付きのチュートリアル。')} />
+  <title>{title} · Viwelta Playground</title>
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">{text(lang,'Skip to content','本文へ移動')}</a>
+  <header class="site-header">
+    <a class="brand" href={`/${lang}/`} aria-label={text(lang,'Viwelta Playground home','Viwelta Playground トップ')}><span class="brand-mark" aria-hidden="true">V</span><span>Viwelta <span class="brand-sub">Playground</span></span></a>
+    <nav aria-label={text(lang,'Main navigation','メインナビゲーション')}>
+      <a href={`/${lang}/`}>{text(lang,'Courses','コース一覧')}</a>
+      <a href={`https://viwelta.batako.net/${lang === 'ja' ? 'ja/' : ''}docs/intro`} target="_blank" rel="noopener" aria-label={text(lang,'User guide (opens in a new tab)','使い方（別タブで開きます）')}>{text(lang,'User guide','使い方')} ↗</a>
+      <a class="language" href={alternate} data-language={lang === 'ja' ? 'en' : 'ja'} lang={lang === 'ja' ? 'en' : 'ja'}>{lang === 'ja' ? 'English' : '日本語'}</a>
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer"><span>Copyright © {new Date().getFullYear()} Batako Studio</span><span>{text(lang,'A little practice. A more comfortable Safari.','少しの練習で、Safari をもっと自分らしく。')}</span></footer>
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(link => {
+      link.addEventListener('click', () => { try { localStorage.setItem('viwelta-playground-language', link.dataset.language!); } catch {} });
+    });
+  </script>
+</body>
+</html>
