@@ -11,6 +11,12 @@ const {lang, title, alternate} = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={text(lang, 'Practice with Viwelta in Safari. Short, independent tutorials with real pages to try.', 'Safari で Viwelta を体験。好きな機能から試せる、操作対象付きのチュートリアル。')} />
   <title>{title} · Viwelta Playground</title>
+  <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG3CKH6Q"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
