@@ -198,8 +198,8 @@ export const exercises: Record<string, Exercise[]> = {
         "別のボタンの色も変える"
       ],
       "task": [
-        "Change the background color of One screen down, then return to the panel and compare it with Show note.",
-        "「1画面下へ」の背景色を変更し、パネルに戻って「メモを開く」と見比べてみましょう。"
+        "Change the background color of Open favorites, then return to the panel and compare it with One screen down.",
+        "「お気に入りを開く」の背景色を変更し、パネルに戻って「1画面下へ」と見比べてみましょう。"
       ],
       "result": [
         "The two buttons can be distinguished by their colors.",

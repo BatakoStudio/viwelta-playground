@@ -1182,13 +1182,13 @@ export const courses: Course[] = [
             "パネル上部の調整アイコンをタップし、表示されたメニューから「設定」を選びます。"
           ],
           [
-            "Open the Buttons tab. Find the sample Show note button in the list.",
-            "「ボタン」タブを開き、一覧からサンプルの「メモを開く」を探します。"
+            "Open the Buttons tab. Find the sample One screen down button in the list.",
+            "「ボタン」タブを開き、一覧からサンプルの「1画面下へ」を探します。"
           ]
         ],
         "result": [
           "The sample button appears in the settings list.",
-          "設定の一覧に「メモを開く」が表示されれば完了です。"
+          "設定の一覧に「1画面下へ」が表示されれば完了です。"
         ],
         "help": [
           "The adjustment icon opens the management menu. You can close the panel and reopen Viwelta if you lose your place.",
@@ -1213,16 +1213,20 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Tap ⋯ beside the sample Show note button, then choose Edit.",
-            "サンプルの「メモを開く」の横にある「⋯」をタップし、「編集」を選びます。"
+            "Tap ⋯ beside the sample One screen down button, then choose Edit.",
+            "サンプルの「1画面下へ」の横にある「⋯」をタップし、「編集」を選びます。"
           ],
           [
             "In the background-color setting, choose a custom color and select a color you like. Tap Save.",
             "背景色の設定でカスタムの色を選び、好みの色に変更します。その後「保存」をタップします。"
           ],
           [
-            "Saving returns to the button list. Tap the ← control to return to the running shortcut panel and check Show note.",
-            "保存するとボタン一覧に戻ります。「←」で通常のショートカットのパネルへ戻り、「メモを開く」の色を確認します。"
+            "Saving returns to the button list. Tap the ← control to return to the running shortcut panel and check One screen down.",
+            "保存するとボタン一覧に戻ります。「←」で通常のショートカットのパネルへ戻り、「1画面下へ」の色を確認します。"
+          ],
+          [
+            "Buttons that cannot be used on the current page use an inactive style instead of their custom color. One screen down is available here, so you can check its color without pressing it.",
+            "今のページで使えないボタンは、設定した色ではなく非アクティブ用のスタイルで表示されます。「1画面下へ」はこのページでも使えるため、押さずに色を確認できます。"
           ]
         ],
         "result": [
@@ -1230,8 +1234,8 @@ export const courses: Course[] = [
           "選んだ色でボタンが表示されれば完了です。"
         ],
         "help": [
-          "Choose the sample button on this site so you can practice without changing buttons you use elsewhere.",
-          "ほかのサイトで使っているボタンを変更しないよう、このサイトのサンプルを選んで練習してください。"
+          "Use One screen down for this exercise; it is available on this page. Buttons whose targets are missing, such as Show note here, use the inactive style instead of the custom color.",
+          "この練習では、このページでも使える「1画面下へ」を選びます。このページに対象がない「メモを開く」などのボタンは非アクティブになり、設定した色ではなく非アクティブ用のスタイルで表示されます。"
         ],
         "reference": {
           "doc": "shortcuts",
