@@ -188,8 +188,8 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Look for the yellow Practice banner in the practice area beside or below this guide.",
-            "この案内の横、または下にある練習用のページを見ます。黄色い「練習用バナー」を探してください。"
+            "Find the yellow Practice banner in the practice area pinned above these instructions.",
+            "手順の上に固定されている練習欄で、黄色い「練習用バナー」を確認します。"
           ],
           [
             "Keep this banner in mind. It is the part of the page you will hide in this exercise.",

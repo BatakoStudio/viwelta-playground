@@ -53,3 +53,5 @@
 .practice-dock .control-card .revealed-note{margin:12px 0 0}
 .guide-step,.completion{scroll-margin-top:var(--practice-offset,24px)}
 @media(max-width:700px){.practice-dock{top:8px;padding:10px}}
+
+.practice-dock .practice-banner{margin:0;padding:16px}

@@ -143,6 +143,9 @@ test('extra hide practice appears after finishing, survives reload, and hides wh
   dom.window.eval(source);
   const d=dom.window.document;
   const extra=d.querySelector('[data-free-practice]');
+  assert.equal(d.querySelectorAll('#practice-banner').length,1);
+  assert.ok(d.querySelector('[data-practice-dock] #practice-banner'));
+  assert.equal(extra.closest('[data-practice-dock]'),null);
   assert.equal(extra.hidden,true);
   for(let i=0;i<d.querySelectorAll('[data-step]').length;i++){
    assert.equal(extra.hidden,true);

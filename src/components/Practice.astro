@@ -1,17 +1,17 @@
 ---
 import {text, type Locale} from '../data/courses';
 import {paragraphs,storyTitle} from '../data/articles';
-interface Props {lang: Locale; courseId: string; chapter: number;}
-const {lang,courseId,chapter} = Astro.props;
+interface Props {lang: Locale; courseId: string; chapter: number; part?: 'all' | 'target' | 'extra';}
+const {lang,courseId,chapter,part='all'} = Astro.props;
 const paginated = courseId === 'favorites' || courseId === 'chain';
 const reading = ['scroll','speech','favorites','chain'].includes(courseId);
 const route = (n: number) => `/${lang}/courses/${courseId}/${n}/`;
 ---
 <div class="practice-area">
-  <div class="practice-label"><span class="status-dot"></span>{text(lang,'YOUR PRACTICE PAGE','ここから下が練習用のページです')}</div>
+  {part !== 'extra' && <div class="practice-label"><span class="status-dot"></span>{text(lang,'YOUR PRACTICE PAGE','ここから下が練習用のページです')}</div>}
   {courseId === 'hide' && <>
-    <div id="practice-banner" class="practice-banner"><span aria-hidden="true">✦</span><div><strong>{text(lang,'Practice banner','練習用バナー')}</strong><p>{text(lang,'Select this whole yellow box and hide it by following the guide.','案内に沿って、この黄色い枠全体を選んで非表示にしてみましょう。')}</p></div></div>
-    <section id="free-practice" class="free-practice" data-free-practice hidden aria-labelledby="free-practice-title">
+    {part !== 'extra' && <div id="practice-banner" class="practice-banner"><span aria-hidden="true">✦</span><div><strong>{text(lang,'Practice banner','練習用バナー')}</strong><p>{text(lang,'Select this whole yellow box and hide it by following the guide.','案内に沿って、この黄色い枠全体を選んで非表示にしてみましょう。')}</p></div></div>}
+    {part !== 'target' && <section id="free-practice" class="free-practice" data-free-practice hidden aria-labelledby="free-practice-title">
       <p class="eyebrow">{text(lang,'TRY IT YOURSELF','ここからは自分で試してみましょう')}</p>
       <h2 id="free-practice-title">{text(lang,'Choose something else to hide','今度は、隠すものを自分で選ぶ')}</h2>
       <p>{text(lang,'Choose any of the three boxes below. Open Viwelta → Hide elements, select the box, hide it, and save with ✓, just as you did with the yellow banner.','下の3つから、好きなものを選んで隠してみましょう。黄色いバナーと同じように、Viwelta の「要素を非表示」で選び、非表示にして「✓」で保存します。')}</p>
@@ -22,7 +22,7 @@ const route = (n: number) => `/${lang}/courses/${courseId}/${n}/`;
         <section id="hide-extra-tip" class="hide-example tip-example"><span class="example-label">{text(lang,'Tip','ひとこと')}</span><h3>{text(lang,'One more box to practice on','もうひとつ試してみる')}</h3><p>{text(lang,'Choose this box too if you want to practice hiding several parts before saving.','まとめて隠す練習をしたいときは、この枠も選んで、保存前に続けて隠してみてください。')}</p></section>
       </div>
       <p class="muted">{text(lang,'These are fixed practice elements. Use Viwelta to hide or restore them.','どれも練習のために置いた表示です。非表示と元に戻す操作は、Viwelta で行います。')}</p>
-    </section>
+    </section>}
   </>}
   {courseId === 'shortcuts' && <section class="control-card"><div><h2>{text(lang,'Try a page button','ボタンの操作を試す')}</h2><p>{text(lang,'Tap Show note to display a message. Tap it again to close the message.','「メモを開く」を押すと、下にメッセージが表示されます。もう一度押すと閉じます。')}</p></div><button id="practice-toggle" class="button secondary" type="button" aria-expanded="false" aria-controls="practice-note">{text(lang,'Show note','メモを開く')}</button><p id="practice-note" class="revealed-note" hidden>{text(lang,'The note is open. You can also open and close it with the Show note sample shortcut in Viwelta.','メモが開きました。Viwelta に登録された「メモを開く」ボタンからも、同じように開いたり閉じたりできます。')}</p></section>}
   {courseId === 'create-shortcut' && <section class="control-card"><div><h2>{text(lang,'Button to register','このボタンを登録します')}</h2><p>{text(lang,'Use this page button as the target for your new shortcut.','このページ側のボタンを、新しいショートカットの対象に選びます。')}</p></div><button id="practice-create-toggle" class="button secondary" type="button" aria-expanded="false" aria-controls="practice-create-note">{text(lang,'Show answer','答えを開く')}</button><p id="practice-create-note" class="revealed-note" hidden>{text(lang,'It worked! Your shortcut opened this answer.','操作できました。登録したショートカットで、この答えを開けます。')}</p></section>}
