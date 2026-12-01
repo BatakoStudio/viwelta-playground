@@ -3,6 +3,7 @@ if (lesson) {
   const steps = [...lesson.querySelectorAll<HTMLElement>('[data-step]')];
   const links = [...lesson.querySelectorAll<HTMLAnchorElement>('[data-step-link]')];
   const completion = lesson.querySelector<HTMLElement>('.completion')!;
+  const returnLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-guide-return]')];
   const extraPractice = lesson.querySelector<HTMLElement>('[data-free-practice]');
   const counter = lesson.querySelector<HTMLElement>('.step-counter')!;
   const key = `viwelta-playground-step:v3:${lesson.dataset.course}`;
@@ -37,6 +38,8 @@ if (lesson) {
       else link.removeAttribute('aria-current');
     });
     completion.hidden = index !== steps.length;
+    const current = index === steps.length ? completion : steps[index];
+    returnLinks.forEach(link => link.setAttribute('href', `#${current.id}`));
     if (extraPractice) extraPractice.hidden = index !== steps.length;
     counter.textContent = index === steps.length ? (lesson!.dataset.lang === 'ja' ? '完了' : 'Complete') : `${index+1} / ${steps.length}`;
     try { localStorage.setItem(key, String(index)); } catch {}
@@ -56,6 +59,11 @@ if (lesson) {
   lesson.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click',()=>change(index-1)));
   lesson.querySelector('[data-restart]')?.addEventListener('click',()=>change(0));
   links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault(); change(i);}));
+  returnLinks.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    // Scroll explicitly even when the URL already points to this step.
+    render(true);
+  }));
   window.addEventListener('hashchange', () => {
     const target = /^#step-([1-9]\d*)$/.exec(location.hash);
     if (target && Number(target[1]) <= steps.length) change(Number(target[1]) - 1);

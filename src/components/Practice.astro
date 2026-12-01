@@ -32,5 +32,5 @@ const route = (n: number) => `/${lang}/courses/${courseId}/${n}/`;
     <div id="practice-reading" class="reading-body" lang={lang}>{paragraphs(lang,chapter).map((paragraph,i)=><>{i%6===0 && <h3>{text(lang,['Along the water','A moment to pause','A different view'][Math.floor(i/6)],['水辺の道','ひと休み','変わっていく景色'][Math.floor(i/6)])}</h3>}<p>{paragraph}</p>{i===4 && lang==='ja' && <p>朝の<ruby>海辺<rt>うみべ</rt></ruby>には、<ruby>穏<rt>おだ</rt></ruby>やかな時間が流れています。</p>}</>)}</div>
     {paginated && <nav class="story-pagination" aria-label={text(lang,'Story navigation','記事の前後移動')}>{chapter>1 ? <a id="practice-previous" class="button secondary" href={route(chapter-1)}>← {text(lang,'Previous chapter','前の話')}</a> : <span></span>}{chapter<3 ? <a id="practice-next" class="button" rel="next" href={route(chapter+1)}>{text(lang,'Next chapter','次の話')} →</a> : <p class="story-end">{text(lang,'You have reached the end of this story.','この作品はここまでです。')}</p>}</nav>}
   </article>}
-  {reading && <a class="back-link bottom-back" href="#main">↑ {text(lang,'Back to the guide','案内へ戻る')}</a>}
+  {reading && <a class="back-link bottom-back" data-guide-return href="#step-1">↑ {text(lang,'Back to the guide','案内へ戻る')}</a>}
 </div>

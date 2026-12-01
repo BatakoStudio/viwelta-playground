@@ -310,3 +310,31 @@ test('shortcut courses keep one operable target with their steps and replace reg
   dom.window.close();
  }
 });
+
+test('guide return links scroll to the current step, including repeated returns and completion',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/scroll/1/index.html`);
+  const d=dom.window.document;
+  const scrolled=[];
+  dom.window.HTMLElement.prototype.scrollIntoView=function(){scrolled.push(this.id);};
+  dom.window.eval(source);
+  const returns=[...d.querySelectorAll('[data-guide-return]')];
+  assert.equal(returns.length,2);
+  const steps=[...d.querySelectorAll('[data-step]')];
+  for(const step of steps){
+   for(const link of returns){
+    assert.equal(link.hash,`#${step.id}`);
+    link.click();link.click();
+    assert.deepEqual(scrolled.slice(-2),[step.id,step.id]);
+    assert.equal(d.activeElement,step);
+   }
+   step.querySelector('[data-next]').click();
+  }
+  for(const link of returns){
+   assert.equal(link.hash,'#course-complete');
+   link.click();
+   assert.equal(scrolled.at(-1),'course-complete');
+  }
+  dom.window.close();
+ }
+});
