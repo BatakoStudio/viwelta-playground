@@ -1565,13 +1565,13 @@ export const courses: Course[] = [
             "「自動スクロール」の横にある「⋯」をタップし、「編集」を選びます。"
           ],
           [
-            "Look for the setting that chooses what happens after scrolling.",
-            "スクロールが終わった後の動作を選ぶ設定を探します。"
+            "Find the After scrolling setting in the Auto scroll edit screen.",
+            "「自動スクロール」の編集画面で、「終了後の操作」という項目を探します。"
           ]
         ],
         "result": [
-          "You have opened the completion-action setting for Auto scroll.",
-          "「自動スクロール」の完了後の動作を設定する場所が見つかれば完了です。"
+          "You can find After scrolling in the Auto scroll edit screen.",
+          "「自動スクロール」の編集画面で「終了後の操作」が見つかれば完了です。"
         ],
         "help": [
           "Choose the automatic-scrolling sample, not the One screen down button.",
@@ -1596,12 +1596,16 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Choose to run a shortcut after scrolling, and select Next chapter.",
-            "スクロール後にショートカットを実行する設定を選び、実行するボタンに「次の話」を指定します。"
+            "Open the After scrolling menu and change Do nothing to Run a shortcut.",
+            "「終了後の操作」の選択欄を開き、「何もしない」から「ショートカットを実行」に変更します。"
           ],
           [
-            "Set a short wait, such as three seconds. Leave repeat off for this first try.",
-            "待ち時間を、たとえば3秒にします。初回は繰り返しをオフにしておきます。"
+            "Under Shortcut to run, open the shortcut selection list and select Next chapter.",
+            "表示された「実行するショートカット」で、ショートカットの選択一覧を開き、「次の話」を選びます。"
+          ],
+          [
+            "Set Wait before the action to 3 seconds. Leave Resume auto scroll after the action off for this first try.",
+            "「実行までの待ち時間」を3秒にします。初回は「操作後に自動スクロールを再開」をオフにしておきます。"
           ],
           [
             "Tap Save. From the button list, use ← to return to the running shortcut panel.",
