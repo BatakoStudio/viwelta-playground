@@ -70,7 +70,10 @@ test('each language has setup from installation and independent practice courses
    }
    assert.ok(d.querySelector('.more-help a').getAttribute('href').endsWith(`/docs/${course.doc}`));
    if(course.id==='basics'){
-    assert.ok(d.querySelector('.setup-explainer'));
+    assert.equal(d.querySelector('.setup-explainer'),null);
+    assert.ok(d.querySelector('.lesson-layout.panel-only'));
+    assert.equal(d.querySelector('.availability').closest('[data-step]').dataset.step,'0');
+    assert.match(d.querySelector('[data-step="0"] .expected').textContent,lang==='ja'?/下の動作確認欄/:/status panel below/);
     assert.equal(d.querySelector('.practice-area'),null);
     assert.match(d.querySelector('[data-step="0"]').textContent,lang === 'ja' ? /拡張機能/ : /extension/);
     assert.match(d.querySelector('[data-step="0"]').textContent,lang === 'ja' ? /機能拡張を管理/ : /Manage Extensions/);
@@ -159,13 +162,19 @@ test('extra hide practice appears after finishing, survives reload, and hides wh
  }
 });
 
-test('every other course reveals its own two practice tasks only after completion',()=>{
+test('every other course reveals its own two practice tasks only after completion',async()=>{
  for(const lang of ['en','ja']) for(const course of courses.filter(c=>c.id!=='hide')){
   const dom=page(`${lang}/courses/${course.id}/1/index.html`);
   dom.window.eval(source);
   const d=dom.window.document;
   const practice=d.querySelector('[data-free-practice]');
   assert.equal(practice.hidden,true);
+  if(course.id==='basics'){
+   const script=readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0];
+   dom.window.eval(stripTypeScriptTypes(script));
+   d.documentElement.dataset.viweltaDemoStatus='loaded';
+   await Promise.resolve();
+  }
   for(let i=0;i<course.steps.length;i++)d.querySelector(`[data-step="${i}"] [data-next]`).click();
   assert.equal(practice.hidden,false);
   assert.equal(practice.querySelectorAll('.exercise-card').length,2);
@@ -214,4 +223,67 @@ test('sitemap lists both languages, correct alternates and an origin shared with
   sitemap.window.close();
  }
  index.window.close();
+});
+
+test('availability distinguishes a response from timeout and can recover without writing data',()=>{
+ const availability=stripTypeScriptTypes(readFileSync(join(root,'src/scripts/availability.ts'),'utf8'));
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/basics/1/index.html`);
+  const w=dom.window,d=w.document;let pending;
+  w.setTimeout=fn=>{pending=fn;return 1;};w.clearTimeout=()=>{pending=undefined;};
+  w.eval(availability);
+  assert.equal(d.querySelector('[data-check-availability]').disabled,true);
+  pending();
+  assert.match(d.querySelector('[data-availability-status]').textContent,lang==='ja'?/確認できません/:/could not be confirmed/);
+  d.addEventListener('viwelta:check',()=>d.dispatchEvent(new w.CustomEvent('viwelta:ready')));
+  d.querySelector('[data-check-availability]').click();
+  assert.match(d.querySelector('[data-availability-status]').textContent,lang==='ja'?/使用できます/:/is available/);
+  assert.equal(d.querySelector('[data-availability-skip]').hidden,false);
+  assert.equal(w.localStorage.length,0);
+  assert.equal(new URL(w.location.href).searchParams.has('viwelta-demo'),false);
+  dom.window.close();
+ }
+});
+
+test('setup requires approval before completion and demo loading keeps the current course',async()=>{
+ const demoSource=readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0];
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/basics/1/index.html`),w=dom.window,d=w.document;
+  w.history.replaceState(null,'',`/${lang}/courses/basics/1/#step-4`);
+  w.eval(source);w.eval(stripTypeScriptTypes(demoSource));
+  const finish=d.querySelector('[data-demo-complete]');
+  assert.equal(finish.disabled,true);finish.click();assert.equal(d.querySelector('.completion').hidden,true);
+  const url=new URL(d.querySelector('.demo-setup a.button').href);
+  assert.equal(url.pathname,`/${lang}/courses/basics/1/`);assert.equal(url.hash,'#step-4');
+  assert.equal(url.searchParams.get('viwelta-demo'),'1');
+  d.documentElement.dataset.viweltaDemoStatus='loaded';
+  await Promise.resolve();
+  assert.equal(finish.disabled,false);
+  assert.equal(d.querySelector('[data-demo-practice]').hidden,false);
+  assert.match(d.querySelector('[data-demo-practice]').href,/courses\/shortcuts\/1\/#step-1$/);
+  finish.click();assert.equal(d.querySelector('.completion').hidden,false);
+  dom.window.close();
+ }
+});
+
+test('fresh setup entry starts at the page top and consumes the reset flag before demo navigation',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/basics/1/index.html`),w=dom.window,d=w.document;
+  const scrolls=[];w.scrollTo=(...args)=>scrolls.push(args);
+  w.localStorage.setItem('viwelta-playground-step:v3:basics','4');
+  w.history.replaceState(null,'',`/${lang}/courses/basics/1/?start=1#step-3`);
+  w.eval(source);
+  assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+  assert.equal(d.querySelector('.completion').hidden,true);
+  assert.equal(w.location.hash,'');
+  assert.equal(new URL(w.location.href).searchParams.has('start'),false);
+  assert.deepEqual(scrolls,[[0,0]]);
+  w.dispatchEvent(new w.Event('pageshow'));
+  assert.deepEqual(scrolls,[[0,0],[0,0]]);
+  d.querySelector('[data-step-link="3"]').click();
+  assert.equal(d.querySelector('[data-step="3"]').hidden,false);
+  assert.equal(w.location.hash,'#step-4');
+  assert.equal(new URL(w.location.href).searchParams.has('start'),false);
+  dom.window.close();
+ }
 });

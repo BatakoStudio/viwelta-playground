@@ -2,7 +2,7 @@ import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://viwelta-playground.batako.net',
+  site: process.env.SITE_URL ?? 'https://playground.viwelta.batako.net',
   output: 'static',
   trailingSlash: 'always',
   devToolbar: {enabled: false},

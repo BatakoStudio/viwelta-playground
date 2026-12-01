@@ -1,0 +1,15 @@
+---
+import {text,type Locale} from '../data/courses';
+interface Props {lang: Locale;}
+const {lang} = Astro.props;
+---
+<section class="availability" aria-label={text(lang,'Viwelta availability','Viwelta の動作確認')}>
+  <div>
+    <strong data-availability-status role="status">{text(lang,'Checking Viwelta on this page…','このページで Viwelta を使えるか確認しています…')}</strong>
+    <p data-availability-help>{text(lang,'This checks whether Viwelta can respond on this page. It does not add data.','このページで Viwelta から応答があるか確認します。データは追加しません。')}</p>
+    <button class="button secondary" type="button" data-check-availability>{text(lang,'Check again','もう一度確認する')}</button>
+    <details><summary>{text(lang,'If Viwelta cannot be confirmed','動作を確認できない場合')}</summary><p>{text(lang,'Follow this step in Safari to enable Viwelta. The next step explains website access. After changing settings, reload this page if checking again does not help. No response alone does not tell us whether the app is installed or the extension is enabled.','Safari で、このステップの手順に沿って Viwelta を有効にします。このサイトへのアクセス許可は、次のステップで確認できます。設定を変更しても確認できない場合は、このページを再読み込みします。応答がないだけでは、未インストール・無効・アクセス未許可のどれかは判別できません。')}</p><button class="text-button" type="button" data-reload-availability>{text(lang,'Reload this page','このページを再読み込みする')}</button></details>
+    <a class="setup-link" href="#step-2" data-availability-skip hidden>{text(lang,'Already ready? Try opening Viwelta →','準備済みの方は、Viwelta を開いて確認する →')}</a>
+  </div>
+</section>
+<script src="../scripts/availability.ts"></script>

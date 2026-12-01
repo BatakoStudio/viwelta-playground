@@ -30,8 +30,8 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Viwelta works as an extension: an extra tool used on the Safari page you are viewing. Start by turning it on in Safari.",
-            "Viwelta は、今見ている Safari のページ上で使う追加機能です。このような機能を「拡張機能」と呼びます。まず Safari で Viwelta を有効にしましょう。"
+            "Viwelta works as an extension: an extra tool used on the Safari page you are viewing. Opening the Viwelta app alone does not start it on a page. Start by turning it on in Safari.",
+            "Viwelta は、今見ている Safari のページ上で使う追加機能です。このような機能を「拡張機能」と呼びます。Viwelta アプリを開くだけではページ上で使えないため、まず Safari で有効にしましょう。"
           ],
           [
             "Find the address field on this screen, then tap the Page Menu button beside it.",
@@ -47,8 +47,8 @@ export const courses: Course[] = [
           ]
         ],
         "result": [
-          "Viwelta is on, and you are back at this tutorial.",
-          "Viwelta がオンになり、この案内に戻れたら次へ進みます。"
+          "Check the status panel below. If it says Viwelta is available on this page, you are ready to try opening it. If it cannot be confirmed, continue to the next step to check website access.",
+          "下の動作確認欄で表示を確認します。「このページで Viwelta を使用できます」と表示されれば、開く準備はできています。動作を確認できない場合も、次のステップでこのサイトへのアクセス許可を確認しましょう。"
         ],
         "help": [
           "Menu names and icons vary by OS version. You can also open Settings → Apps → Safari → Extensions → Viwelta and enable it there. On older versions, Safari is directly under Settings.",
@@ -62,8 +62,8 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "You are on this tutorial page; Viwelta is installed.",
-          "Viwelta のインストールが済み、この案内を見ているところから始めます。"
+          "This course starts after installation and guides you on iPhone or iPad.",
+          "Viwelta のインストールが済んだところから、iPhone・iPad での操作を案内します。"
         ]
       },
       {
@@ -105,8 +105,8 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "Viwelta is enabled; you are back on this page.",
-          "Viwelta を有効にして、この案内に戻ったところです。"
+          "You are back on this page after enabling Viwelta. Read the actions below before opening it, then close its screen and return here to continue.",
+          "Viwelta を有効にして、この案内に戻ったところです。先に下の手順を読み、Viwelta を開いて操作した後、画面を閉じてここへ戻りましょう。"
         ]
       },
       {
@@ -128,8 +128,8 @@ export const courses: Course[] = [
             "今回は何も選ばず、Viwelta のパネルの「×」で閉じます。ページは変更しません。"
           ],
           [
-            "You can now choose a course from the course list. Whenever you need a feature, open Viwelta from the same Page Menu.",
-            "ここまでできたら、コース一覧から試したい機能を選べます。使うときは、同じページメニューから Viwelta を開きます。"
+            "Next, add the demo data for practice. Whenever you need a feature, open Viwelta from the same Page Menu.",
+            "次は練習用のデモデータを追加します。使うときは、同じページメニューから Viwelta を開きます。"
           ]
         ],
         "result": [
@@ -151,6 +151,18 @@ export const courses: Course[] = [
           "You have closed the Shortcut panel and returned to the guide.",
           "ショートカットのパネルを閉じ、この案内に戻ったところです。"
         ]
+      },
+      {
+        title: ['Add demo data and start practicing', 'デモデータを追加して操作を体験する'],
+        context: ['You have opened Viwelta and returned to this guide. Now prepare the data for practice.', 'Viwelta の画面を開いて、この案内に戻ったところです。次は練習で使うデータを追加します。'],
+        instructions: [
+          ['Choose Load demo data below. Review the confirmation shown by Viwelta.', '下の「デモデータを読み込む」を押し、Viwelta が表示する確認画面を読みます。'],
+          ['Choose Add demo data to add the practice shortcuts and favorite. Existing data is kept; cancelling adds nothing.', '「デモデータを追加」を押すと、練習用のショートカットとお気に入りが追加されます。既存データは残り、キャンセルした場合は追加しません。'],
+          ['When the page says the data is ready, choose Try opening a note. After that first activity, you can choose any course.', '追加完了の表示が出たら「最初の練習：メモを開いてみる」を押します。最初の操作を試した後は、好きなコースを選べます。']
+        ],
+        result: ['Demo data is ready, and you can start the first practice activity.', 'デモデータの追加完了が表示され、最初の練習を始められます。'],
+        help: ['If no confirmation appears, check website access, reload this page, and try again. Cancelling keeps you here so you can try later.', '確認画面が出なければ、このサイトへのアクセス許可を確認して再読み込みし、もう一度試します。キャンセルしてもこの手順に残り、後から追加できます。'],
+        reference: {doc: 'getting-started', label: ['Practicing with demo data', 'デモデータで練習する']}
       }
     ]
   },

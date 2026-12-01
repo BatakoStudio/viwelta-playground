@@ -11,8 +11,18 @@ if (lesson) {
     const saved = Number(localStorage.getItem(key));
     if (Number.isInteger(saved) && saved >= 0 && saved <= steps.length) index = saved;
   } catch {}
+  const entryURL = new URL(location.href);
+  const freshStart = entryURL.searchParams.get('start') === '1';
   const hashStep = /^#step-([1-9]\d*)$/.exec(location.hash);
-  if (hashStep && Number(hashStep[1]) <= steps.length) index = Number(hashStep[1]) - 1;
+  if (freshStart) {
+    index = 0;
+    entryURL.searchParams.delete('start');
+    entryURL.hash = '';
+    history.replaceState(null, '', entryURL.pathname + entryURL.search);
+    // This entry starts at the page introduction, not at a lesson anchor.
+    window.scrollTo(0, 0);
+    window.addEventListener('pageshow', () => window.scrollTo(0, 0), {once: true});
+  } else if (hashStep && Number(hashStep[1]) <= steps.length) index = Number(hashStep[1]) - 1;
   function render(focus = false) {
     steps.forEach((step, i) => { step.hidden = i !== index; });
     links.forEach((link,i) => {
@@ -39,6 +49,10 @@ if (lesson) {
   lesson.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click',()=>change(index-1)));
   lesson.querySelector('[data-restart]')?.addEventListener('click',()=>change(0));
   links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault(); change(i);}));
+  window.addEventListener('hashchange', () => {
+    const target = /^#step-([1-9]\d*)$/.exec(location.hash);
+    if (target && Number(target[1]) <= steps.length) change(Number(target[1]) - 1);
+  });
   render();
 }
 for (const [buttonId,noteId] of [['practice-toggle','practice-note'],['practice-extra-toggle','practice-extra-note']]) {
