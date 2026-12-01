@@ -5,6 +5,7 @@ import Practice from '../../../../components/Practice.astro';
 import Exercises from '../../../../components/Exercises.astro';
 import DemoSetup from '../../../../components/DemoSetup.astro';
 import Availability from '../../../../components/Availability.astro';
+import Permissions from '../../../../components/Permissions.astro';
 export function getStaticPaths() { return locales.flatMap(lang => courses.flatMap(course => (['favorites','chain'].includes(course.id) ? [1,2,3] : [1]).map(chapter => ({params:{lang,course:course.id,chapter:String(chapter)},props:{lang,course,chapter}})))); }
 const {lang,course,chapter} = Astro.props;
 const paginated = ['favorites','chain'].includes(course.id);
@@ -28,6 +29,7 @@ const docs = docURL(course.doc);
         <h2>{pick(step.title,lang)}</h2>
         <p class="step-context">{pick(step.context,lang)}</p>
         <ol class="instructions">{step.instructions.map(instruction => <li>{pick(instruction,lang)}</li>)}</ol>
+        {basics && i === 0 && <Permissions lang={lang} />}
         {step.target && <a class="practice-target-link" href={`#${step.target.id}`}>{pick(step.target.label,lang)} ↓</a>}
         <p class="step-reference"><span>{text(lang,'Learn more: ','補足：')}</span><a href={docURL(step.reference.doc)} target="_blank" rel="noopener" aria-label={`${pick(step.reference.label,lang)}${text(lang,' (opens in a new tab)','（別タブで開きます）')}`}>{pick(step.reference.label,lang)} ↗</a></p>
         <div class="expected"><strong>{text(lang,'What to look for','確認すること')}</strong><p>{pick(step.result,lang)}</p></div>

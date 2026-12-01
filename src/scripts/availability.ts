@@ -22,7 +22,7 @@ if (checkButton) {
     timer = setTimeout(() => {
       checkButton!.disabled = false;
       status.textContent = ja ? 'このページで Viwelta の動作を確認できません' : 'Viwelta could not be confirmed on this page';
-      help.textContent = ja ? '下の手順で有効化とアクセス許可を確認してください。設定が済んだら「もう一度確認する」を押します。' : 'Check activation and website access using the steps below, then choose Check again.';
+      help.textContent = ja ? 'このステップの手順で起動と2つの許可を確認し、設定が済んだら「もう一度確認する」を押してください。' : 'Check the launch and both permissions in this step, then choose Check again.';
     }, 2500);
     document.dispatchEvent(new CustomEvent('viwelta:check'));
   }

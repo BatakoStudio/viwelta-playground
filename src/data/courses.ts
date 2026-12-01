@@ -42,13 +42,13 @@ export const courses: Course[] = [
             "「機能拡張を管理」を開き、Viwelta をオンにします。すでにオンなら、変更する必要はありません。"
           ],
           [
-            "Close the Safari menu to return to these instructions.",
-            "設定できたら Safari のメニューを閉じ、この案内に戻ります。"
+            "Turning on the switch alone does not finish setup. Return to the Page Menu and tap Viwelta to launch the extension. Complete the two permission prompts described below.",
+            "オンにするだけでは準備は完了しません。ページメニューに戻り、「Viwelta」をタップして拡張機能を起動します。続けて、下で説明する2つの許可を選びます。"
           ]
         ],
         "result": [
-          "Check the status panel below. If it says Viwelta is available on this page, you are ready to try opening it. If it cannot be confirmed, continue to the next step to check website access.",
-          "下の動作確認欄で表示を確認します。「このページで Viwelta を使用できます」と表示されれば、開く準備はできています。動作を確認できない場合も、次のステップでこのサイトへのアクセス許可を確認しましょう。"
+          "After choosing Always Allow, then Always Allow on Every Website, choose Check again in the status panel below. Continue when it says Viwelta is available on this page.",
+          "「常に許可」→「すべてのウェブサイトで常に許可」を選んだ後、下の動作確認欄で「もう一度確認する」を押します。「このページで Viwelta を使用できます」と表示されたら次へ進みます。"
         ],
         "help": [
           "Menu names and icons vary by OS version. You can also open Settings → Apps → Safari → Extensions → Viwelta and enable it there. On older versions, Safari is directly under Settings.",
@@ -77,25 +77,21 @@ export const courses: Course[] = [
             "アドレス欄の横のページメニューをもう一度開き、「Viwelta」をタップします。"
           ],
           [
-            "If Safari asks for website access, allow Viwelta to work on this website. If it has already been allowed, continue without changing permissions.",
-            "このサイトへのアクセスを確認する画面が出たら、使用を許可します。すでに許可済みの場合は、そのまま進めます。"
-          ],
-          [
             "When Viwelta’s feature chooser appears over the page, tap Shortcut. The small window that opens is called a panel.",
             "ページの上に Viwelta の機能を選ぶ画面が出たら、「ショートカット」をタップします。開いた小さなウィンドウを「パネル」と呼びます。"
           ],
           [
-            "Check that the panel is visible, then tap its upper-left × to close it and return to this guide.",
-            "パネルが表示されたことを確認し、左上の「×」で閉じて、この案内に戻ります。"
+            "The Shortcut panel automatically becomes less prominent when idle. First tap the panel to make it active and show its controls, then tap the upper-left × to close it and return to this guide.",
+            "ショートカットのパネルは、操作していないと自動で目立たない表示になります。まずパネルをタップしてアクティブにし、操作アイコンが表示された状態で左上の「×」をタップして閉じ、この案内に戻ります。"
           ]
         ],
         "result": [
-          "You opened Viwelta’s panel on this page and closed it again.",
-          "このページで Viwelta のパネルを開き、閉じるところまでできたら次へ進みます。"
+          "You opened the Shortcut panel, tapped it to make its controls visible, and closed it with ×.",
+          "ショートカットのパネルを開き、タップして操作アイコンを表示してから「×」で閉じられたら、次へ進みます。"
         ],
         "help": [
-          "If no chooser appears, close Safari’s menu, reload this page, and try Page Menu → Viwelta again. If access was denied, check the website permission in Safari’s extension settings.",
-          "何も表示されない場合は Safari のメニューを閉じ、このページを再読み込みしてから、ページメニュー →「Viwelta」を試してください。以前に許可しなかった場合は、Safari の拡張機能設定でアクセス許可を確認します。"
+          "If no chooser appears, close Safari’s menu, reload this page, and try Page Menu → Viwelta again. If it still does not open, return to Step 1 to check setup.",
+          "何も表示されない場合は Safari のメニューを閉じ、このページを再読み込みしてから、ページメニュー →「Viwelta」を試してください。それでも開かない場合は、ステップ1に戻って設定を確認します。"
         ],
         "reference": {
           "doc": "troubleshooting",
