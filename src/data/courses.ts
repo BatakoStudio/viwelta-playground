@@ -1,9 +1,10 @@
+import {createShortcutCourse} from './createShortcut.ts';
 export type Locale = 'en' | 'ja';
 export const locales: Locale[] = ['en', 'ja'];
 export const text = (lang: Locale, en: string, ja: string) => lang === 'ja' ? ja : en;
 type Pair = [string, string];
 type Step = {context: Pair; title: Pair; instructions: Pair[]; result: Pair; help: Pair; reference: {doc: string; label: Pair}; target?: {id: string; label: Pair}};
-type Course = {id: string; icon: string; title: Pair; description: Pair; minutes: number; buttons: Pair; doc: string; steps: Step[]};
+export type Course = {id: string; icon: string; title: Pair; description: Pair; minutes: number; buttons: Pair; doc: string; steps: Step[]};
 export const courses: Course[] = [
   {
     "id": "basics",
@@ -497,6 +498,7 @@ export const courses: Course[] = [
       }
     ]
   },
+  createShortcutCourse,
   {
     "id": "scroll",
     "icon": "↓",

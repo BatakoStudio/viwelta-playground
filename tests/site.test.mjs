@@ -24,7 +24,7 @@ test('language negotiation respects explicit choices and browser preference orde
 });
 test('all built internal links and script/style assets exist, and fragments resolve',()=>{
  const pages=files(dist).filter(f=>f.endsWith('.html'));
- assert.equal(pages.length,32);
+ assert.equal(pages.length,34);
  for(const file of pages){
   const dom=new JSDOM(readFileSync(file,'utf8'));
   for(const link of dom.window.document.querySelectorAll('a[href^="https://viwelta.batako.net/"]')) {
@@ -55,7 +55,7 @@ test('each language has setup from installation and independent practice courses
  for(const lang of ['en','ja']){
   const home=page(`${lang}/index.html`);
   const links=[...home.window.document.querySelectorAll('.course-card')];
-  assert.equal(links.length,10);
+  assert.equal(links.length,11);
   for(const link of links){
    const path=link.getAttribute('href').slice(1);
    const dom=page(`${path}index.html`);
@@ -88,7 +88,7 @@ test('each language has setup from installation and independent practice courses
    assert.equal(Boolean(d.querySelector('#practice-reading')),reading);
    assert.equal(Boolean(d.querySelector('.chapter-list')),paginated);
    assert.equal(Boolean(d.querySelector('.story-pagination')),paginated);
-   assert.equal(Boolean(d.querySelector('.practice-area')),['hide','shortcuts','scroll','speech','favorites','chain'].includes(course.id));
+   assert.equal(Boolean(d.querySelector('.practice-area')),['hide','shortcuts','create-shortcut','scroll','speech','favorites','chain'].includes(course.id));
    if(reading) assert.ok(d.querySelector('#practice-reading').textContent.length>400);
    if(paginated){
     assert.ok(d.querySelector('#practice-next[rel="next"]'));
@@ -164,7 +164,7 @@ test('extra hide practice appears after finishing, survives reload, and hides wh
 });
 
 test('every other course reveals its own two practice tasks only after completion',async()=>{
- for(const lang of ['en','ja']) for(const course of courses.filter(c=>c.id!=='hide')){
+ for(const lang of ['en','ja']) for(const course of courses.filter(c=>!['hide','shortcuts','create-shortcut'].includes(c.id))){
   const dom=page(`${lang}/courses/${course.id}/1/index.html`);
   dom.window.eval(source);
   const d=dom.window.document;
@@ -183,13 +183,7 @@ test('every other course reveals its own two practice tasks only after completio
    assert.equal(exercise.querySelectorAll('details').length,2);
    assert.ok([...exercise.querySelectorAll('details')].every(detail=>!detail.open));
   }
-  if(course.id==='shortcuts'){
-   d.querySelector('#practice-extra-toggle').click();
-   assert.equal(d.querySelector('#practice-extra-note').hidden,false);
-   assert.equal(d.querySelector('#practice-note').hidden,true);
-   d.querySelector('#practice-extra-toggle').click();
-   assert.equal(d.querySelector('#practice-extra-note').hidden,true);
-  } else assert.equal(d.querySelector('#practice-extra-toggle'),null);
+  assert.equal(d.querySelector('#practice-extra-toggle'),null);
   d.querySelector('[data-restart]').click();
   assert.equal(practice.hidden,true);
   dom.window.close();
@@ -206,7 +200,7 @@ test('sitemap lists both languages, correct alternates and an origin shared with
   assert.equal(location.origin,indexURL.origin);
   const sitemap=new JSDOM(readFileSync(join(dist,location.pathname),'utf8'),{contentType:'application/xml'});
   const urls=[...sitemap.window.document.getElementsByTagName('url')];
-  assert.equal(urls.length,30);
+  assert.equal(urls.length,32);
   for(const entry of urls){
    const url=new URL(entry.getElementsByTagName('loc')[0].textContent);
    assert.equal(url.origin,indexURL.origin);
@@ -285,6 +279,31 @@ test('fresh setup entry starts at the page top and consumes the reset flag befor
   assert.equal(d.querySelector('[data-step="3"]').hidden,false);
   assert.equal(w.location.hash,'#step-4');
   assert.equal(new URL(w.location.href).searchParams.has('start'),false);
+  dom.window.close();
+ }
+});
+
+test('shortcut courses keep one operable target with their steps and replace registration exercises with a course',()=>{
+ for(const lang of ['en','ja'])for(const course of ['shortcuts','create-shortcut']){
+  const dom=page(`${lang}/courses/${course}/1/index.html`),w=dom.window,d=w.document;
+  const dock=d.querySelector('[data-practice-dock]');
+  assert.ok(dock.closest('.guide'));
+  dock.getBoundingClientRect=()=>({height:210});
+  w.eval(source);
+  assert.equal(d.querySelector('[data-course]').style.getPropertyValue('--practice-offset'),'246px');
+  const id=course==='shortcuts'?'practice-toggle':'practice-create-toggle';
+  const note=course==='shortcuts'?'practice-note':'practice-create-note';
+  assert.equal(d.querySelectorAll(`#${id}`).length,1);
+  assert.equal(d.querySelector('[data-free-practice]'),null);
+  const steps=[...d.querySelectorAll('[data-step]')];
+  for(let i=0;i<steps.length;i++){
+   assert.equal(steps[i].hidden,false);
+   d.getElementById(id).click();assert.equal(d.getElementById(note).hidden,false);
+   d.getElementById(id).click();assert.equal(d.getElementById(note).hidden,true);
+   steps[i].querySelector('[data-next]').click();
+  }
+  assert.equal(d.querySelector('.completion').hidden,false);
+  if(course==='shortcuts')assert.ok(d.querySelector('.completion a[href*="create-shortcut"]'));
   dom.window.close();
  }
 });

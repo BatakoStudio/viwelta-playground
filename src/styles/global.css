@@ -43,3 +43,13 @@
 .permission-card .permission-choice{margin:0;padding:12px 14px;background:#e4eee4;border-radius:9px;color:#244f40}
 .permission-choice strong{display:block;margin-top:4px;line-height:1.7}
 .permission-guide a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+
+/* Keep compact page controls beside the currently visible instructions. */
+.practice-dock{position:sticky;top:16px;z-index:1;margin:0 0 24px;padding:14px;border:1px solid #c7d9cc;border-radius:14px;background:#f5f8f1;box-shadow:0 8px 24px #22372f14}
+.practice-dock .practice-label{margin:0 0 8px}
+.practice-dock .control-card{margin:0;padding:16px;border-color:#d6e1d5}
+.practice-dock .control-card h2{font-size:17px;margin-bottom:8px}
+.practice-dock .control-card p{margin-bottom:12px;font-size:13px}
+.practice-dock .control-card .revealed-note{margin:12px 0 0}
+.guide-step,.completion{scroll-margin-top:var(--practice-offset,24px)}
+@media(max-width:700px){.practice-dock{top:8px;padding:10px}}

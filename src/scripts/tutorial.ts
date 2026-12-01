@@ -23,6 +23,13 @@ if (lesson) {
     window.scrollTo(0, 0);
     window.addEventListener('pageshow', () => window.scrollTo(0, 0), {once: true});
   } else if (hashStep && Number(hashStep[1]) <= steps.length) index = Number(hashStep[1]) - 1;
+  const dock = lesson.querySelector<HTMLElement>('[data-practice-dock]');
+  function measureDock() {
+    if (dock) lesson!.style.setProperty('--practice-offset', `${dock.getBoundingClientRect().height + 36}px`);
+  }
+  measureDock();
+  if (dock && typeof ResizeObserver !== 'undefined') new ResizeObserver(measureDock).observe(dock);
+  window.addEventListener('resize', measureDock);
   function render(focus = false) {
     steps.forEach((step, i) => { step.hidden = i !== index; });
     links.forEach((link,i) => {
@@ -54,8 +61,11 @@ if (lesson) {
     if (target && Number(target[1]) <= steps.length) change(Number(target[1]) - 1);
   });
   render();
+  if (dock && hashStep && !freshStart && typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => { measureDock(); render(true); });
+  }
 }
-for (const [buttonId,noteId] of [['practice-toggle','practice-note'],['practice-extra-toggle','practice-extra-note']]) {
+for (const [buttonId,noteId] of [['practice-toggle','practice-note'],['practice-create-toggle','practice-create-note']]) {
   const toggle = document.getElementById(buttonId) as HTMLButtonElement | null;
   const note = document.getElementById(noteId);
   toggle?.addEventListener('click',()=>{

@@ -39,44 +39,6 @@ export const exercises: Record<string, Exercise[]> = {
       ]
     }
   ],
-  "shortcuts": [
-    {
-      "title": [
-        "Make a shortcut for a new button",
-        "別のボタンを登録してみる"
-      ],
-      "task": [
-        "Create your own Page element shortcut for the Show answer button below. Name it Show answer and run it from Viwelta.",
-        "下の「答えを開く」を対象に、ページ要素のショートカットを自分で作ってみましょう。名前を「答えを開く」にして、Viwelta から押してみてください。"
-      ],
-      "result": [
-        "The answer opens and closes when you use your new shortcut.",
-        "作ったショートカットで、答えを開いたり閉じたりできたら達成です。"
-      ],
-      "hint": [
-        "Open the adjustment icon → Settings → Buttons → Add shortcut. Choose Page element, select the Show answer button on this page, and save. Finish selecting and saving before returning to this guide.",
-        "調整アイコン →「設定」→「ボタン」からショートカットを追加します。動作に「ページ要素」を選び、このページの「答えを開く」を対象にして保存します。対象の選択と保存を終えてから、案内に戻ってください。"
-      ]
-    },
-    {
-      "title": [
-        "Use both buttons",
-        "2つの操作を使い分ける"
-      ],
-      "task": [
-        "Use Show note for the original note and Show answer for the answer. Try opening both from Viwelta.",
-        "元のメモは「メモを開く」、追加した答えは「答えを開く」で、それぞれ開いてみましょう。"
-      ],
-      "result": [
-        "Each shortcut operates its own page button.",
-        "それぞれのボタンで、別々の内容を開けたら達成です。"
-      ],
-      "hint": [
-        "If both shortcuts open the same content, edit the new shortcut and reselect Show answer as its target.",
-        "両方で同じ内容が開く場合は、追加したショートカットの対象を「答えを開く」に選び直してください。"
-      ]
-    }
-  ],
   "scroll": [
     {
       "title": [
