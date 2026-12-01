@@ -947,8 +947,8 @@ export const courses: Course[] = [
             "サンプルの「このページを保存」をタップします。"
           ],
           [
-            "If asked which favorite to update, choose the existing A walk by the sea item and save. Then tap Open favorites to check its saved page. Return with ← after checking.",
-            "更新先を選ぶ画面が出たら、既存の「海辺の散歩」を選んで保存します。その後「お気に入りを開く」で保存ページを確認し、「←」でボタンの画面に戻ります。"
+            "If asked which favorite to update, choose the existing A walk by the sea item and save. Then tap Open favorites and check that the saved page name changed from Chapter 1 to Chapter 2. Return with ← after checking.",
+            "更新先を選ぶ画面が出たら、既存の「海辺の散歩」を選んで保存します。その後「お気に入りを開く」で、保存ページ名が「第1話」から「第2話」に変わったことを確認し、「←」でボタンの画面に戻ります。"
           ]
         ],
         "result": [
@@ -978,16 +978,16 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Close Viwelta with × if it covers the chapter list. Tap Chapter 1 in the article’s chapter list to return there temporarily.",
-            "話数一覧にパネルが重なっていたら「×」で閉じます。記事の話数一覧で、いったん「第1話」に戻ります。"
+            "Use Open Chapter 3 without saving above to leave Chapter 2. If Chapter 3 is already open, stay here. Do not tap Save this page on Chapter 3.",
+            "上の「保存せずに第3話へ移動する」を押して、第2話とは別のページへ移動します。すでに第3話なら、そのまま進めます。第3話では「このページを保存」を押さないでください。"
           ],
           [
             "Reopen Page Menu → Viwelta → Shortcut, tap Open favorites, then tap A walk by the sea.",
             "ページメニュー →「Viwelta」→「ショートカット」を開き直し、「お気に入りを開く」から「海辺の散歩」をタップします。"
           ],
           [
-            "Check the chapter heading on the page that opens.",
-            "開いたページの話数を確認します。"
+            "Check that the page changes from Chapter 3 to Chapter 2, the chapter you saved.",
+            "第3話から、保存しておいた「第2話」に戻ったことを、ページの見出しで確認します。"
           ]
         ],
         "result": [

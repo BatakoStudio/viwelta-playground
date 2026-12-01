@@ -359,3 +359,22 @@ test('article target links explicitly align the body start on every tap',()=>{
   dom.window.close();
  }
 });
+
+test('favorites saves distinct chapter headings and returns from a different unsaved chapter',()=>{
+ for(const lang of ['en','ja']){
+  const headings=[];
+  for(const chapter of [1,2,3]){
+   const dom=page(`${lang}/courses/favorites/${chapter}/index.html`);
+   const d=dom.window.document;
+   const heading=d.querySelector('main h1').textContent;
+   headings.push(heading);
+   assert.ok(heading.includes(lang==='ja'?`第${chapter}話`:`Chapter ${chapter}`));
+   assert.ok(d.title.includes(heading));
+   const move=d.querySelector('[data-step="3"] a.button');
+   if(chapter!==3) assert.equal(move.getAttribute('href'),`/${lang}/courses/favorites/3/#step-4`);
+   else assert.equal(move,null);
+   dom.window.close();
+  }
+  assert.equal(new Set(headings).size,3);
+ }
+});
