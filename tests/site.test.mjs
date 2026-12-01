@@ -395,3 +395,57 @@ test('panel movement is taught during setup and first in layout, with help in ev
   layout.window.close();
  }
 });
+
+const themeSource=readFileSync(join(root,'public/theme.js'),'utf8');
+test('theme follows the system, remembers explicit choices, and updates across tabs and languages',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/index.html`),w=dom.window,d=w.document;
+  const system=new w.EventTarget();system.matches=true;
+  w.matchMedia=()=>system;
+  w.eval(themeSource);
+  assert.equal(d.documentElement.dataset.theme,'dark');
+  d.dispatchEvent(new w.Event('DOMContentLoaded'));
+  const toggle=d.querySelector('[data-theme-toggle]');
+  assert.equal(d.documentElement.dataset.themeChoice,'system');
+  assert.equal(toggle.hidden,false);
+  system.matches=false;system.dispatchEvent(new w.Event('change'));
+  assert.equal(d.documentElement.dataset.theme,'light');
+  toggle.click();toggle.click();
+  assert.equal(w.localStorage.getItem('viwelta-playground-theme'),'dark');
+  system.dispatchEvent(new w.Event('change'));
+  assert.equal(d.documentElement.dataset.theme,'dark');
+  const restored=page(`${lang==='ja'?'en':'ja'}/courses/shortcuts/1/index.html`,other=>{
+   other.matchMedia=()=>({matches:false,addEventListener(){}});
+   other.localStorage.setItem('viwelta-playground-theme','dark');
+  });
+  restored.window.eval(themeSource);
+  assert.equal(restored.window.document.documentElement.dataset.theme,'dark');
+  w.dispatchEvent(new w.StorageEvent('storage',{key:'viwelta-playground-theme',newValue:'light'}));
+  assert.equal(d.documentElement.dataset.themeChoice,'light');
+  assert.equal(d.documentElement.dataset.theme,'light');
+  w.dispatchEvent(new w.StorageEvent('storage',{key:null}));
+  assert.equal(d.documentElement.dataset.themeChoice,'system');
+  system.matches=true;system.dispatchEvent(new w.Event('change'));
+  assert.equal(d.documentElement.dataset.theme,'dark');
+  toggle.click();
+  assert.equal(d.documentElement.dataset.theme,'light');
+  dom.window.close();restored.window.close();
+ }
+});
+test('theme still works with blocked storage and invalid preferences use the system',()=>{
+ for(const blocked of [true,false]){
+  const dom=page('ja/index.html',w=>{
+   w.matchMedia=()=>({matches:true,addEventListener(){}});
+   if(blocked)Object.defineProperty(w,'localStorage',{get(){throw new Error('disabled');}});
+   else w.localStorage.setItem('viwelta-playground-theme','invalid');
+  });
+  const w=dom.window,d=w.document;
+  w.eval(themeSource);d.dispatchEvent(new w.Event('DOMContentLoaded'));
+  assert.equal(d.documentElement.dataset.theme,'dark');
+  const toggle=d.querySelector('[data-theme-toggle]');
+  toggle.click();
+  assert.equal(d.documentElement.dataset.theme,'light');
+  assert.ok(d.querySelector('head script[src="/theme.js"]'));
+  dom.window.close();
+ }
+});

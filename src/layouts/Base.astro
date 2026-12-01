@@ -9,6 +9,8 @@ const {lang, title, alternate} = Astro.props;
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script is:inline src="/theme.js"></script>
   <meta name="description" content={text(lang, 'Practice with Viwelta in Safari. Short, independent tutorials with real pages to try.', 'Safari で Viwelta を体験。好きな機能から試せる、操作対象付きのチュートリアル。')} />
   <title>{title} · Viwelta Playground</title>
   <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG3CKH6Q"></script>
@@ -28,6 +30,11 @@ const {lang, title, alternate} = Astro.props;
       <a href={`/${lang}/`}>{text(lang,'Courses','コース一覧')}</a>
       <a href={`https://viwelta.batako.net/${lang === 'ja' ? 'ja/' : ''}docs/intro`} target="_blank" rel="noopener" aria-label={text(lang,'User guide (opens in a new tab)','使い方（別タブで開きます）')}>{text(lang,'User guide','使い方')} ↗</a>
       <a class="language" href={alternate} data-language={lang === 'ja' ? 'en' : 'ja'} lang={lang === 'ja' ? 'en' : 'ja'}>{lang === 'ja' ? 'English' : '日本語'}</a>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden aria-label={text(lang,'Change color theme','表示テーマを切り替える')}>
+        <svg data-theme-icon="system" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none" /></svg>
+        <svg data-theme-icon="light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+        <svg data-theme-icon="dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+      </button>
     </nav>
   </header>
   <main id="main"><slot /></main>
