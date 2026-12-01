@@ -1,10 +1,10 @@
 ---
-import {text,type Locale} from '../data/courses';
+import {courses,text,type Locale} from '../data/courses';
 interface Props {lang: Locale; compact?: boolean; startPractice?: boolean;}
 const {lang,compact=false,startPractice=false} = Astro.props;
 const demoURL = new URL(Astro.url.pathname, "https://playground.viwelta.batako.net");
 demoURL.searchParams.set("viwelta-demo", "1");
-if (startPractice) demoURL.hash = "step-4";
+if (startPractice) demoURL.hash = `step-${courses.find(course => course.id === 'basics')!.steps.length}`;
 ---
 <section class:list={['demo-setup',{'setup-note':!compact}]} aria-label={text(lang,'Demo data','デモデータ')}>
   <div>

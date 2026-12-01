@@ -80,15 +80,11 @@ export const courses: Course[] = [
           [
             "When Viwelta’s feature chooser appears over the page, tap Shortcut. The small window that opens is called a panel.",
             "ページの上に Viwelta の機能を選ぶ画面が出たら、「ショートカット」をタップします。開いた小さなウィンドウを「パネル」と呼びます。"
-          ],
-          [
-            "The Shortcut panel automatically becomes less prominent when idle. First tap the panel to make it active and show its controls, then tap the upper-left × to close it and return to this guide.",
-            "ショートカットのパネルは、操作していないと自動で目立たない表示になります。まずパネルをタップしてアクティブにし、操作アイコンが表示された状態で左上の「×」をタップして閉じ、この案内に戻ります。"
           ]
         ],
         "result": [
-          "You opened the Shortcut panel, tapped it to make its controls visible, and closed it with ×.",
-          "ショートカットのパネルを開き、タップして操作アイコンを表示してから「×」で閉じられたら、次へ進みます。"
+          "The Shortcut panel is open. Leave it open for the next step.",
+          "ショートカットのパネルが開けば完了です。次の手順で使うので、開いたままにします。"
         ],
         "help": [
           "If no chooser appears, close Safari’s menu, reload this page, and try Page Menu → Viwelta again. If it still does not open, return to Step 1 to check setup.",
@@ -102,9 +98,21 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "You are back on this page after enabling Viwelta. Read the actions below before opening it, then close its screen and return here to continue.",
-          "Viwelta を有効にして、この案内に戻ったところです。先に下の手順を読み、Viwelta を開いて操作した後、画面を閉じてここへ戻りましょう。"
+          "You have enabled Viwelta. Next, open the Shortcut panel on this page.",
+          "Viwelta を有効にして、この案内に戻ったところです。次は、このページでショートカットのパネルを開きます。"
         ]
+      },
+      {
+        title: ['Move the panel out of the way', 'パネルを邪魔にならない場所へ動かす'],
+        context: ['The Shortcut panel is open. Move it so you can read the guide and tap the page buttons.', 'ショートカットのパネルが開いている状態です。説明やページのボタンに重ならない場所へ動かしましょう。'],
+        instructions: [
+          ['Tap the panel to make it active and show its controls. Find the drag handle in the title area at the top.', 'パネルをタップしてアクティブにし、操作アイコンを表示します。上部のタイトル部分にある移動ハンドルを探します。'],
+          ['Keep your finger on the handle, drag toward another corner, and release. Choose a corner that does not cover these instructions or the next-step button. You can move it again whenever it gets in the way.', '移動ハンドルを指で押さえたまま別の隅へ動かし、指を離します。この説明や「できた・次へ」のボタンに重ならない隅を選びます。邪魔になったら、いつでも同じ方法で動かせます。'],
+          ['After moving it, close the panel with the upper-left ×. If it has become less prominent, tap the panel first to show its controls, then tap ×.', '移動できたら、パネル左上の「×」で閉じます。パネルが目立たない表示になっていたら、先にパネルをタップして操作アイコンを表示し、それから「×」を押します。']
+        ],
+        result: ['You moved the panel to another corner and closed it with ×.', 'パネルを別の隅へ動かし、「×」で閉じられたら次へ進みます。'],
+        help: ['If you already closed it, open Page Menu → Viwelta → Shortcut again. Drag the handle at the top, rather than a shortcut button.', 'すでに閉じていたら、ページメニュー →「Viwelta」→「ショートカット」で開き直します。ショートカットのボタンではなく、上部の移動ハンドルを押さえて動かしてください。'],
+        reference: {doc: 'getting-started', label: ['Moving the panel', 'パネルの位置を変える方法']}
       },
       {
         "title": [
@@ -1169,6 +1177,53 @@ export const courses: Course[] = [
     "steps": [
       {
         "title": [
+          "Move the panel",
+          "パネルを別の隅へ動かす"
+        ],
+        "instructions": [
+          [
+            "Open the Page Menu → Viwelta → Shortcut. If the panel is already open, use it as it is.",
+            "ページメニュー →「Viwelta」→「ショートカット」を開きます。すでに開いていれば、そのまま使います。"
+          ],
+          [
+            "Tap the panel to make it active and show its controls.",
+            "パネルをタップしてアクティブにし、操作アイコンを表示します。"
+          ],
+          [
+            "In the running shortcut panel, find the drag handle in the title area at the top.",
+            "通常のショートカットのパネルで、上部のタイトル部分にある移動ハンドルを探します。"
+          ],
+          [
+            "Keep your finger on it, drag toward another corner, and release.",
+            "ハンドルを指で押さえたまま別の隅の近くへ動かし、指を離します。"
+          ],
+          [
+            "Check that the panel is easier to use in its new corner.",
+            "パネルの位置が変わったことを確認します。"
+          ]
+        ],
+        "result": [
+          "The panel moves to one of the four screen corners.",
+          "画面の四隅のいずれかにパネルを移動できれば完了です。"
+        ],
+        "help": [
+          "Choose another corner if the panel covers the part of the page you want to see.",
+          "見たい部分にパネルが重なっている場合は、別の隅へ動かしてみてください。"
+        ],
+        "reference": {
+          "doc": "getting-started",
+          "label": [
+            "Moving the panel",
+            "パネルの位置を変える方法"
+          ]
+        },
+        "context": [
+          "Before changing colors or layout, move the panel out of the way.",
+          "色や配置を変える前に、パネルを操作の邪魔にならない場所へ動かします。"
+        ]
+      },
+      {
+        "title": [
           "Open button settings",
           "ボタンの設定を開く"
         ],
@@ -1286,45 +1341,6 @@ export const courses: Course[] = [
         "context": [
           "You have saved the color and returned to the running panel.",
           "色を保存し、通常のショートカットのパネルに戻ったところです。"
-        ]
-      },
-      {
-        "title": [
-          "Move the panel",
-          "パネルを別の隅へ動かす"
-        ],
-        "instructions": [
-          [
-            "In the running shortcut panel, find the drag handle in the title area at the top.",
-            "通常のショートカットのパネルで、上部のタイトル部分にある移動ハンドルを探します。"
-          ],
-          [
-            "Keep your finger on it, drag toward another corner, and release.",
-            "ハンドルを指で押さえたまま別の隅の近くへ動かし、指を離します。"
-          ],
-          [
-            "Check that the panel is easier to use in its new corner.",
-            "パネルの位置が変わったことを確認します。"
-          ]
-        ],
-        "result": [
-          "The panel moves to one of the four screen corners.",
-          "画面の四隅のいずれかにパネルを移動できれば完了です。"
-        ],
-        "help": [
-          "Choose another corner if the panel covers the part of the page you want to see.",
-          "見たい部分にパネルが重なっている場合は、別の隅へ動かしてみてください。"
-        ],
-        "reference": {
-          "doc": "getting-started",
-          "label": [
-            "Moving the panel",
-            "パネルの位置を変える方法"
-          ]
-        },
-        "context": [
-          "You have saved the layout and returned to the running panel.",
-          "配置を保存し、通常のパネルに戻ったところです。"
         ]
       }
     ]

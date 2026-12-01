@@ -247,12 +247,12 @@ test('setup requires approval before completion and demo loading keeps the curre
  const demoSource=readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0];
  for(const lang of ['en','ja']){
   const dom=page(`${lang}/courses/basics/1/index.html`),w=dom.window,d=w.document;
-  w.history.replaceState(null,'',`/${lang}/courses/basics/1/#step-4`);
+  w.history.replaceState(null,'',`/${lang}/courses/basics/1/#step-5`);
   w.eval(source);w.eval(stripTypeScriptTypes(demoSource));
   const finish=d.querySelector('[data-demo-complete]');
   assert.equal(finish.disabled,true);finish.click();assert.equal(d.querySelector('.completion').hidden,true);
   const url=new URL(d.querySelector('.demo-setup a.button').href);
-  assert.equal(url.pathname,`/${lang}/courses/basics/1/`);assert.equal(url.hash,'#step-4');
+  assert.equal(url.pathname,`/${lang}/courses/basics/1/`);assert.equal(url.hash,'#step-5');
   assert.equal(url.searchParams.get('viwelta-demo'),'1');
   d.documentElement.dataset.viweltaDemoStatus='loaded';
   await Promise.resolve();
@@ -278,9 +278,9 @@ test('fresh setup entry starts at the page top and consumes the reset flag befor
   assert.deepEqual(scrolls,[[0,0]]);
   w.dispatchEvent(new w.Event('pageshow'));
   assert.deepEqual(scrolls,[[0,0],[0,0]]);
-  d.querySelector('[data-step-link="3"]').click();
-  assert.equal(d.querySelector('[data-step="3"]').hidden,false);
-  assert.equal(w.location.hash,'#step-4');
+  d.querySelector('[data-step-link="4"]').click();
+  assert.equal(d.querySelector('[data-step="4"]').hidden,false);
+  assert.equal(w.location.hash,'#step-5');
   assert.equal(new URL(w.location.href).searchParams.has('start'),false);
   dom.window.close();
  }
@@ -376,5 +376,22 @@ test('favorites saves distinct chapter headings and returns from a different uns
    dom.window.close();
   }
   assert.equal(new Set(headings).size,3);
+ }
+});
+
+test('panel movement is taught during setup and first in layout, with help in every course',()=>{
+ for(const lang of ['en','ja']){
+  const basics=page(`${lang}/courses/basics/1/index.html`);
+  assert.match(basics.window.document.querySelector('[data-step="2"] .instructions').textContent,lang==='ja'?/移動ハンドル/:/drag handle/);
+  basics.window.close();
+  const layout=page(`${lang}/courses/layout/1/index.html`,w=>w.localStorage.setItem('viwelta-playground-step:v3:layout','2'));
+  layout.window.eval(source);
+  const d=layout.window.document;
+  assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+  assert.match(d.querySelector('[data-step="0"] h2').textContent,lang==='ja'?/パネルを別の隅/:/Move the panel/);
+  assert.match(d.querySelector('.panel-help').textContent,lang==='ja'?/移動ハンドル/:/drag handle/);
+  d.querySelector('[data-step="0"] [data-next]').click();
+  assert.equal(layout.window.localStorage.getItem('viwelta-playground-step:v4:layout'),'1');
+  layout.window.close();
  }
 });

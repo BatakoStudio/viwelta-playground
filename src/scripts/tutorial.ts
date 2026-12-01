@@ -6,7 +6,9 @@ if (lesson) {
   const returnLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-guide-return]')];
   const extraPractice = lesson.querySelector<HTMLElement>('[data-free-practice]');
   const counter = lesson.querySelector<HTMLElement>('.step-counter')!;
-  const key = `viwelta-playground-step:v3:${lesson.dataset.course}`;
+  // Panel movement changed the step indices in setup and layout.
+  const progressVersion = ['layout', 'basics'].includes(lesson.dataset.course!) ? 'v4' : 'v3';
+  const key = `viwelta-playground-step:${progressVersion}:${lesson.dataset.course}`;
   let index = 0;
   try {
     const saved = Number(localStorage.getItem(key));
