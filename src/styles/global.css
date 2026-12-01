@@ -13,7 +13,7 @@
 
 .exercise-card{background:#fffefa;border:1px solid #d5dfd0;border-radius:12px;padding:20px;margin:20px 0}.exercise-card h3{font-size:19px}.exercise-card>p{font-size:14px}.exercise-card details+details{margin-top:12px}.exercises .extra-target{margin-top:24px}.exercises .extra-target h3{font-size:17px}
 
-.demo-setup{margin-top:20px}.guide .demo-setup{padding-bottom:20px;border-bottom:1px solid #d4dfd3;font-size:13px}.demo-setup .button{margin:12px 0}.demo-setup details{margin-top:10px}.demo-status:empty{display:none}.demo-status{color:var(--green)!important;font-weight:650}
+.demo-setup{margin-top:20px}.guide .demo-setup{padding-bottom:20px;border-bottom:1px solid #d4dfd3;font-size:13px}.demo-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.demo-actions .button{margin:0;max-width:100%}.demo-setup details{margin-top:10px}.demo-status:empty{display:none}.demo-status{color:var(--green)!important;font-weight:650}
 
 /* Place the availability check alongside the first step’s confirmation. */
 .availability{padding:20px;margin:20px 0 28px;border:1px solid #d7e1d8;border-radius:14px;background:#eff3ec;min-width:0}
