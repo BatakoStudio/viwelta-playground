@@ -287,10 +287,6 @@ export const courses: Course[] = [
           [
             "Look where the yellow banner was. Only the banner should be hidden; this guide should remain visible.",
             "黄色いバナーがあった場所を確認します。バナーだけが隠れ、この案内はそのまま表示されているはずです。"
-          ],
-          [
-            "If the tutorial shows a different step, select Check that it stays hidden from the step list.",
-            "案内が別の手順になっていたら、ステップ一覧の「保存できたか確認する」を選んで戻れます。"
           ]
         ],
         "result": [
