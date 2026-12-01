@@ -34,7 +34,7 @@ const docs = docURL(course.doc);
         <p class="step-context">{pick(step.context,lang)}</p>
         <ol class="instructions">{step.instructions.map(instruction => <li>{pick(instruction,lang)}</li>)}</ol>
         {basics && i === 0 && <Permissions lang={lang} />}
-        {step.target && <a class="practice-target-link" href={`#${step.target.id}`}>{pick(step.target.label,lang)} ↓</a>}
+        {step.target && <a class="practice-target-link" href={`#${step.target.id}`}>{pick(step.target.label,lang)}</a>}
         <p class="step-reference"><span>{text(lang,'Learn more: ','補足：')}</span><a href={docURL(step.reference.doc)} target="_blank" rel="noopener" aria-label={`${pick(step.reference.label,lang)}${text(lang,' (opens in a new tab)','（別タブで開きます）')}`}>{pick(step.reference.label,lang)} ↗</a></p>
         <div class="expected"><strong>{text(lang,'What to look for','確認すること')}</strong><p>{pick(step.result,lang)}</p></div>
         {basics && i === 0 && <Availability lang={lang} />}

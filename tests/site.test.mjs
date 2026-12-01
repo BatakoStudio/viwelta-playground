@@ -338,3 +338,24 @@ test('guide return links scroll to the current step, including repeated returns 
   dom.window.close();
  }
 });
+
+test('article target links explicitly align the body start on every tap',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/speech/1/index.html`);
+  const d=dom.window.document;
+  const calls=[];
+  dom.window.HTMLElement.prototype.scrollIntoView=function(options){calls.push({id:this.id,...options});};
+  dom.window.eval(source);
+  const link=d.querySelector('.practice-target-link');
+  assert.equal(link.hash,'#practice-reading');
+  assert.ok(!link.textContent.includes('↓'));
+  link.click();link.click();
+  assert.equal(calls.length,2);
+  for(const call of calls){
+   assert.equal(call.id,'practice-reading');
+   assert.equal(call.block,'start');
+  }
+  assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+  dom.window.close();
+ }
+});

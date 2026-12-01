@@ -59,6 +59,15 @@ if (lesson) {
   lesson.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click',()=>change(index-1)));
   lesson.querySelector('[data-restart]')?.addEventListener('click',()=>change(0));
   links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault(); change(i);}));
+  lesson.querySelectorAll<HTMLAnchorElement>('.practice-target-link').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      // Long reading areas must align at their beginning, even on repeated taps.
+      target.scrollIntoView({block: 'start', behavior: 'instant'});
+    });
+  });
   returnLinks.forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
     // Scroll explicitly even when the URL already points to this step.

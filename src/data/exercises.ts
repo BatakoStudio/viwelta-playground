@@ -110,8 +110,8 @@ export const exercises: Record<string, Exercise[]> = {
         "速度を変えて聴き、停止できたら達成です。"
       ],
       "hint": [
-        "Use the voice/speed controls while reading. Press Read article again when you want to stop.",
-        "読み上げ中の音声・速度の操作から変更します。停止するときは「本文を読む」をもう一度押します。"
+        "Start reading, then tap the settings button at the far right of the playback controls. Change the reading speed there and listen to the difference. Press Read article again when you want to stop.",
+        "読み上げを始めたら、再生コントロールの右端にある設定ボタンをタップします。そこで読み上げ速度を変え、聴こえ方を比べてみましょう。停止するときは「本文を読む」をもう一度押します。"
       ]
     }
   ],
