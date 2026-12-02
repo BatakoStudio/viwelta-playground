@@ -9,7 +9,7 @@ export const exercises: Record<string, Exercise[]> = {
       ],
       "task": [
         "Close Viwelta if it is open. Without looking back at the steps, open its Shortcut panel and close it again.",
-        "Viwelta が開いていたら閉じます。手順を見返さずに、ショートカットのパネルを開いて、もう一度閉じてみましょう。"
+        "ビエルタが開いていたら閉じます。手順を見返さずに、ショートカットのパネルを開いて、もう一度閉じてみましょう。"
       ],
       "result": [
         "You can open and close the panel yourself.",
@@ -35,7 +35,7 @@ export const exercises: Record<string, Exercise[]> = {
       ],
       "hint": [
         "Open Viwelta again from the Page Menu. In this exercise you do not need to change permissions or hide anything.",
-        "ページメニューから Viwelta を開き直して選びます。この問題では、許可の変更や非表示の操作は不要です。"
+        "ページメニューから「Viwelta」を開き直して選びます。この問題では、許可の変更や非表示の操作は不要です。"
       ]
     }
   ],

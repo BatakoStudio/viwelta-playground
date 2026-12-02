@@ -8,8 +8,8 @@ if (checkButton) {
   function ready() {
     clearTimeout(timer);
     checkButton!.disabled = false;
-    status.textContent = ja ? 'このページで Viwelta を使用できます' : 'Viwelta is available on this page';
-    help.textContent = ja ? 'Viwelta から応答がありました。次は Safari のページメニューから実際に開き、画面が表示されることを確認しましょう。' : 'Viwelta responded. Next, open it from Safari’s Page Menu and check that its screen appears.';
+    status.textContent = ja ? 'このページでビエルタを使用できます' : 'Viwelta is available on this page';
+    help.textContent = ja ? 'ビエルタから応答がありました。次は Safari のページメニューから実際に開き、画面が表示されることを確認しましょう。' : 'Viwelta responded. Next, open it from Safari’s Page Menu and check that its screen appears.';
     skip.hidden = false;
   }
   function check() {
@@ -17,11 +17,11 @@ if (checkButton) {
     delete document.documentElement.dataset.viweltaAvailable;
     checkButton!.disabled = true;
     skip.hidden = true;
-    status.textContent = ja ? 'このページで Viwelta を使えるか確認しています…' : 'Checking Viwelta on this page…';
+    status.textContent = ja ? 'このページでビエルタを使えるか確認しています…' : 'Checking Viwelta on this page…';
     help.textContent = ja ? 'データは追加しません。' : 'No data will be added.';
     timer = setTimeout(() => {
       checkButton!.disabled = false;
-      status.textContent = ja ? 'このページで Viwelta の動作を確認できません' : 'Viwelta could not be confirmed on this page';
+      status.textContent = ja ? 'このページでビエルタの動作を確認できません' : 'Viwelta could not be confirmed on this page';
       help.textContent = ja ? 'このステップの手順で起動と2つの許可を確認し、設定が済んだら「もう一度確認する」を押してください。' : 'Check the launch and both permissions in this step, then choose Check again.';
     }, 2500);
     document.dispatchEvent(new CustomEvent('viwelta:check'));

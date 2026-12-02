@@ -11,28 +11,28 @@ export const courses: Course[] = [
     "icon": "◎",
     "title": [
       "Start using Viwelta",
-      "はじめての Viwelta"
+      "はじめてのビエルタ"
     ],
     "description": [
       "Enable Viwelta in Safari, then open it on this page.",
-      "Safari で Viwelta を有効にし、このページで開いてみましょう。"
+      "Safari でビエルタを有効にし、このページで開いてみましょう。"
     ],
     "minutes": 5,
     "buttons": [
       "Enable Viwelta and practice opening and closing it",
-      "Viwelta の有効化と、開く・閉じる操作を試します"
+      "ビエルタの有効化と、開く・閉じる操作を試します"
     ],
     "doc": "getting-started",
     "steps": [
       {
         "title": [
           "Turn on Viwelta",
-          "Viwelta を有効にする"
+          "ビエルタを有効にする"
         ],
         "instructions": [
           [
             "Viwelta works as an extension: an extra tool used on the Safari page you are viewing. Opening the Viwelta app alone does not start it on a page. Start by turning it on in Safari.",
-            "Viwelta は、今見ている Safari のページ上で使う追加機能です。このような機能を「拡張機能」と呼びます。Viwelta アプリを開くだけではページ上で使えないため、まず Safari で有効にしましょう。"
+            "ビエルタは、今見ている Safari のページ上で使う追加機能です。このような機能を「拡張機能」と呼びます。ビエルタアプリを開くだけではページ上で使えないため、まず Safari で有効にしましょう。"
           ],
           [
             "Find the address field on this screen, then tap the Page Menu button beside it.",
@@ -40,7 +40,7 @@ export const courses: Course[] = [
           ],
           [
             "Open Manage Extensions and turn on Viwelta. If it is already on, leave it on.",
-            "「機能拡張を管理」を開き、Viwelta をオンにします。すでにオンなら、変更する必要はありません。"
+            "「機能拡張を管理」を開き、「Viwelta」をオンにします。すでにオンなら、変更する必要はありません。"
           ],
           [
             "Turning on the switch alone does not finish setup. Return to the Page Menu and tap Viwelta to launch the extension. Complete the two permission prompts described below.",
@@ -49,7 +49,7 @@ export const courses: Course[] = [
         ],
         "result": [
           "After choosing Always Allow, then Always Allow on Every Website, choose Check again in the status panel below. Continue when it says Viwelta is available on this page.",
-          "「常に許可」→「すべてのウェブサイトで常に許可」を選んだ後、下の動作確認欄で「もう一度確認する」を押します。「このページで Viwelta を使用できます」と表示されたら次へ進みます。"
+          "「常に許可」→「すべてのウェブサイトで常に許可」を選んだ後、下の動作確認欄で「もう一度確認する」を押します。「このページでビエルタを使用できます」と表示されたら次へ進みます。"
         ],
         "help": [
           "Menu names and icons vary by OS version. You can also open Settings → Apps → Safari → Extensions → Viwelta and enable it there. On older versions, Safari is directly under Settings.",
@@ -64,13 +64,13 @@ export const courses: Course[] = [
         },
         "context": [
           "This course starts after installation and guides you on iPhone or iPad.",
-          "Viwelta のインストールが済んだところから、iPhone・iPad での操作を案内します。"
+          "ビエルタのインストールが済んだところから、iPhone・iPad での操作を案内します。"
         ]
       },
       {
         "title": [
           "Open Viwelta on this page",
-          "このページで Viwelta を開く"
+          "このページでビエルタを開く"
         ],
         "instructions": [
           [
@@ -79,7 +79,7 @@ export const courses: Course[] = [
           ],
           [
             "When Viwelta’s feature chooser appears over the page, tap Shortcut. The small window that opens is called a panel.",
-            "ページの上に Viwelta の機能を選ぶ画面が出たら、「ショートカット」をタップします。開いた小さなウィンドウを「パネル」と呼びます。"
+            "ページの上にビエルタの機能を選ぶ画面が出たら、「ショートカット」をタップします。開いた小さなウィンドウを「パネル」と呼びます。"
           ]
         ],
         "result": [
@@ -94,12 +94,12 @@ export const courses: Course[] = [
           "doc": "troubleshooting",
           "label": [
             "When Viwelta does not open",
-            "Viwelta が開かないとき"
+            "ビエルタが開かないとき"
           ]
         },
         "context": [
           "You have enabled Viwelta. Next, open the Shortcut panel on this page.",
-          "Viwelta を有効にして、この案内に戻ったところです。次は、このページでショートカットのパネルを開きます。"
+          "ビエルタを有効にして、この案内に戻ったところです。次は、このページでショートカットのパネルを開きます。"
         ]
       },
       {
@@ -130,16 +130,16 @@ export const courses: Course[] = [
           ],
           [
             "Do not select anything yet. Tap × in Viwelta’s panel to close without making changes.",
-            "今回は何も選ばず、Viwelta のパネルの「×」で閉じます。ページは変更しません。"
+            "今回は何も選ばず、ビエルタのパネルの「×」で閉じます。ページは変更しません。"
           ],
           [
             "Next, add the demo data for practice. Whenever you need a feature, open Viwelta from the same Page Menu.",
-            "次は練習用のデモデータを追加します。使うときは、同じページメニューから Viwelta を開きます。"
+            "次は練習用のデモデータを追加します。使うときは、同じページメニューから「Viwelta」を開きます。"
           ]
         ],
         "result": [
           "You know where to open Viwelta and how to choose a feature.",
-          "Viwelta の開く場所と、機能の選び方を確認できれば完了です。"
+          "ビエルタの開く場所と、機能の選び方を確認できれば完了です。"
         ],
         "help": [
           "If you selected something by accident, close with × to discard the unsaved selection. You do not need to save anything in this setup course.",
@@ -159,9 +159,9 @@ export const courses: Course[] = [
       },
       {
         title: ['Add demo data and start practicing', 'デモデータを追加して操作を体験する'],
-        context: ['You have opened Viwelta and returned to this guide. Now prepare the data for practice.', 'Viwelta の画面を開いて、この案内に戻ったところです。次は練習で使うデータを追加します。'],
+        context: ['You have opened Viwelta and returned to this guide. Now prepare the data for practice.', 'ビエルタの画面を開いて、この案内に戻ったところです。次は練習で使うデータを追加します。'],
         instructions: [
-          ['Choose Load demo data below. Review the confirmation shown by Viwelta.', '下の「デモデータを読み込む」を押し、Viwelta が表示する確認画面を読みます。'],
+          ['Choose Load demo data below. Review the confirmation shown by Viwelta.', '下の「デモデータを読み込む」を押し、ビエルタが表示する確認画面を読みます。'],
           ['Choose Add demo data to add the practice shortcuts and favorite. Existing data is kept; cancelling adds nothing.', '「デモデータを追加」を押すと、練習用のショートカットとお気に入りが追加されます。既存データは残り、キャンセルした場合は追加しません。'],
           ['When the page says the data is ready, choose Try opening a note. After that first activity, you can choose any course.', '追加完了の表示が出たら「最初の練習：メモを開いてみる」を押します。最初の操作を試した後は、好きなコースを選べます。']
         ],
@@ -210,7 +210,7 @@ export const courses: Course[] = [
         ],
         "help": [
           "If the banner was hidden in an earlier attempt, open Viwelta → Hide elements, show all hidden elements, and save before starting again.",
-          "前の練習で隠した場合は、Viwelta の「要素を非表示」で「すべての項目を表示する」を選び、変更を保存してから始めてください。"
+          "前の練習で隠した場合は、ビエルタの「要素を非表示」で「すべての項目を表示する」を選び、変更を保存してから始めてください。"
         ],
         "reference": {
           "doc": "hide-elements",
@@ -259,12 +259,12 @@ export const courses: Course[] = [
           ],
           [
             "Once Viwelta closes, return to this guide and choose Got it, next.",
-            "Viwelta の画面が閉じてから、この案内の「できた・次へ」を押します。"
+            "ビエルタの画面が閉じてから、この案内の「できた・次へ」を押します。"
           ]
         ],
         "result": [
           "The yellow banner is hidden, and the change has been saved with ✓.",
-          "黄色いバナーが隠れ、「✓」で保存して Viwelta の画面を閉じたら次へ進みます。"
+          "黄色いバナーが隠れ、「✓」で保存してビエルタの画面を閉じたら次へ進みます。"
         ],
         "help": [
           "Read the instructions before selecting. While selecting, page taps are used to choose elements. Hide the banner and save with ✓ before using the tutorial buttons again.",
@@ -290,7 +290,7 @@ export const courses: Course[] = [
         "instructions": [
           [
             "With Viwelta closed, tap Safari’s reload button to reload this page.",
-            "Viwelta の画面を閉じた状態で、Safari の再読み込みボタンをタップして、このページを読み直します。"
+            "ビエルタの画面を閉じた状態で、Safari の再読み込みボタンをタップして、このページを読み直します。"
           ],
           [
             "Look where the yellow banner was. Only the banner should be hidden; this guide should remain visible.",
@@ -314,7 +314,7 @@ export const courses: Course[] = [
         },
         "context": [
           "The banner has been hidden and saved, and Viwelta is closed.",
-          "バナーを隠して保存し、Viwelta の画面を閉じたところです。"
+          "バナーを隠して保存し、ビエルタの画面を閉じたところです。"
         ]
       },
       {
@@ -367,7 +367,7 @@ export const courses: Course[] = [
     ],
     "description": [
       "Open a page’s note from a button in Viwelta.",
-      "ページ内のボタンを、Viwelta から操作してみましょう。"
+      "ページ内のボタンを、ビエルタから操作してみましょう。"
     ],
     "minutes": 4,
     "buttons": [
@@ -384,7 +384,7 @@ export const courses: Course[] = [
         "instructions": [
           [
             "If Viwelta’s panel covers the practice area, close it with its upper-left ×. You will first use the website button directly.",
-            "Viwelta のパネルが練習用のページに重なっていたら、左上の「×」で閉じます。まず Web ページ側のボタンを直接押します。"
+            "ビエルタのパネルが練習用のページに重なっていたら、左上の「×」で閉じます。まず Web ページ側のボタンを直接押します。"
           ],
           [
             "Find the “Try a page button” box in the practice area.",
@@ -405,7 +405,7 @@ export const courses: Course[] = [
         ],
         "help": [
           "This button belongs to the website. Next you will operate the same button through Viwelta.",
-          "今押したのは Web ページ側のボタンです。次は、同じボタンを Viwelta から操作します。"
+          "今押したのは Web ページ側のボタンです。次は、同じボタンをビエルタから操作します。"
         ],
         "reference": {
           "doc": "shortcuts",
@@ -429,7 +429,7 @@ export const courses: Course[] = [
       {
         "title": [
           "Find the sample shortcut",
-          "Viwelta のボタンを見つける"
+          "ビエルタのボタンを見つける"
         ],
         "instructions": [
           [
@@ -438,12 +438,12 @@ export const courses: Course[] = [
           ],
           [
             "Look for the sample button named Show note. In Viwelta, a shortcut is a button that performs a saved action.",
-            "パネルの中から、サンプルの「メモを開く」を探します。Viwelta では、このように登録した操作を実行するボタンを「ショートカット」と呼びます。"
+            "パネルの中から、サンプルの「メモを開く」を探します。ビエルタでは、このように登録した操作を実行するボタンを「ショートカット」と呼びます。"
           ]
         ],
         "result": [
           "You can find Show note inside Viwelta’s panel.",
-          "Viwelta のパネルで「メモを開く」が見つかれば完了です。"
+          "ビエルタのパネルで「メモを開く」が見つかれば完了です。"
         ],
         "help": [
           "If Show note is missing, the Adding a shortcut button link below explains how to register this page’s note button.",
@@ -458,7 +458,7 @@ export const courses: Course[] = [
         },
         "context": [
           "The note is closed. Next use Viwelta’s panel.",
-          "ページのメモを閉じたところです。次は Viwelta を使います。"
+          "ページのメモを閉じたところです。次はビエルタを使います。"
         ]
       },
       {
@@ -469,7 +469,7 @@ export const courses: Course[] = [
         "instructions": [
           [
             "Tap Show note in Viwelta’s panel, rather than the button inside the page.",
-            "Web ページ側ではなく、Viwelta のパネルにある「メモを開く」をタップします。"
+            "Web ページ側ではなく、ビエルタのパネルにある「メモを開く」をタップします。"
           ],
           [
             "Look at the note area on the practice page.",
@@ -497,7 +497,7 @@ export const courses: Course[] = [
         },
         "context": [
           "The Shortcut panel is open and Show note is visible.",
-          "Viwelta のパネルで「メモを開く」を見つけたところです。"
+          "ビエルタのパネルで「メモを開く」を見つけたところです。"
         ]
       }
     ]
@@ -542,7 +542,7 @@ export const courses: Course[] = [
         ],
         "result": [
           "The two sample scroll buttons are visible in Viwelta.",
-          "Viwelta で2つのスクロール用ボタンが見つかれば完了です。"
+          "ビエルタで2つのスクロール用ボタンが見つかれば完了です。"
         ],
         "help": [
           "If a button is missing, check the registered samples. You can learn how to create a Scroll shortcut in the user guide.",
@@ -681,7 +681,7 @@ export const courses: Course[] = [
           ],
           [
             "The reading area is the part of a page Viwelta reads. The sample uses the article body, not this guide.",
-            "Viwelta が読む部分を「読み上げ領域」と呼びます。このサンプルでは、案内文ではなく記事の本文を読みます。"
+            "ビエルタが読む部分を「読み上げ領域」と呼びます。このサンプルでは、案内文ではなく記事の本文を読みます。"
           ]
         ],
         "result": [
@@ -723,7 +723,7 @@ export const courses: Course[] = [
           ],
           [
             "Tap Read article once in Viwelta.",
-            "Viwelta の「本文を読む」を1回タップします。"
+            "ビエルタの「本文を読む」を1回タップします。"
           ],
           [
             "Listen for the voice and look for the highlighted text. The page may scroll to the text being read; you can return with Back to the guide.",
@@ -758,7 +758,7 @@ export const courses: Course[] = [
         "instructions": [
           [
             "In Viwelta’s reading controls, tap the pause button.",
-            "Viwelta の読み上げ操作にある、一時停止のボタンをタップします。"
+            "ビエルタの読み上げ操作にある、一時停止のボタンをタップします。"
           ],
           [
             "Wait a moment, then tap Resume.",
@@ -856,7 +856,7 @@ export const courses: Course[] = [
           ],
           [
             "Open the Page Menu → Viwelta → Shortcut, then tap Save this page. This saves a reading position in Viwelta’s favorites.",
-            "ページメニュー →「Viwelta」→「ショートカット」を開き、「このページを保存」を押します。Viwelta のお気に入りに、今のページを保存する操作です。"
+            "ページメニュー →「Viwelta」→「ショートカット」を開き、「このページを保存」を押します。ビエルタのお気に入りに、今のページを保存する操作です。"
           ],
           [
             "If asked which favorite to update, choose A walk by the sea. If a save form appears, check the title and save. An existing match may update immediately.",
@@ -873,7 +873,7 @@ export const courses: Course[] = [
         ],
         "help": [
           "This resets only this sample’s reading position to Chapter 1, so the exercise works even if you saved a later chapter before. These are Viwelta favorites, not Safari bookmarks.",
-          "以前に第2話以降を保存していても、まず第1話を保存し直すことで同じ手順を試せます。ここで使うのは Safari のブックマークではなく、Viwelta のお気に入りです。"
+          "以前に第2話以降を保存していても、まず第1話を保存し直すことで同じ手順を試せます。ここで使うのは Safari のブックマークではなく、ビエルタのお気に入りです。"
         ],
         "reference": {
           "doc": "favorites",
@@ -948,7 +948,7 @@ export const courses: Course[] = [
         "instructions": [
           [
             "On Chapter 2, open Viwelta’s Shortcut panel again if it is closed.",
-            "第2話で、Viwelta のパネルが閉じていたら、もう一度「ショートカット」を開きます。"
+            "第2話で、ビエルタのパネルが閉じていたら、もう一度「ショートカット」を開きます。"
           ],
           [
             "Tap the sample Save this page button.",
@@ -1074,7 +1074,7 @@ export const courses: Course[] = [
         },
         "context": [
           "Work in Viwelta’s favorites list, without leaving this page.",
-          "このページを開いたまま、Viwelta のお気に入り一覧で操作します。"
+          "このページを開いたまま、ビエルタのお気に入り一覧で操作します。"
         ]
       },
       {
@@ -1247,7 +1247,7 @@ export const courses: Course[] = [
         ],
         "help": [
           "The adjustment icon opens the management menu. You can close the panel and reopen Viwelta if you lose your place.",
-          "調整アイコンは、ショートカットを管理するメニューを開くボタンです。迷ったらパネルを閉じ、Viwelta を開き直して構いません。"
+          "調整アイコンは、ショートカットを管理するメニューを開くボタンです。迷ったらパネルを閉じ、ビエルタを開き直して構いません。"
         ],
         "reference": {
           "doc": "shortcuts",
@@ -1520,7 +1520,7 @@ export const courses: Course[] = [
           ],
           [
             "Check that Chapter 2 opens, then use the chapter list to return to Chapter 1. The panel may close when you move between pages.",
-            "第2話が開くことを確認し、話数一覧から第1話へ戻ります。ページを移動すると、Viwelta のパネルが閉じることがあります。"
+            "第2話が開くことを確認し、話数一覧から第1話へ戻ります。ページを移動すると、ビエルタのパネルが閉じることがあります。"
           ]
         ],
         "result": [

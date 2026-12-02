@@ -11,8 +11,8 @@ const {lang, title, alternate} = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <script is:inline src="/theme.js"></script>
-  <meta name="description" content={text(lang, 'Practice with Viwelta in Safari. Short, independent tutorials with real pages to try.', 'Safari で Viwelta を体験。好きな機能から試せる、操作対象付きのチュートリアル。')} />
-  <title>{title} · Viwelta Playground</title>
+  <meta name="description" content={text(lang, 'Practice with Viwelta in Safari. Short, independent tutorials with real pages to try.', 'Safari でビエルタを体験。好きな機能から試せる、操作対象付きのチュートリアル。')} />
+  <title>{title} · {text(lang,'Viwelta Playground','ビエルタ Playground')}</title>
   <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG3CKH6Q"></script>
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -25,7 +25,7 @@ const {lang, title, alternate} = Astro.props;
 <body>
   <a class="skip" href="#main">{text(lang,'Skip to content','本文へ移動')}</a>
   <header class="site-header">
-    <a class="brand" href={`/${lang}/`} aria-label={text(lang,'Viwelta Playground home','Viwelta Playground トップ')}><span class="brand-mark" aria-hidden="true">V</span><span>Viwelta <span class="brand-sub">Playground</span></span></a>
+    <a class="brand" href={`/${lang}/`} aria-label={text(lang,'Viwelta Playground home','ビエルタ Playground トップ')}><span class="brand-mark" aria-hidden="true">V</span><span>{text(lang,'Viwelta','ビエルタ')} <span class="brand-sub">Playground</span></span></a>
     <nav aria-label={text(lang,'Main navigation','メインナビゲーション')}>
       <a href={`/${lang}/`}>{text(lang,'Courses','コース一覧')}</a>
       <a href={`https://viwelta.batako.net/${lang === 'ja' ? 'ja/' : ''}docs/intro`} target="_blank" rel="noopener" aria-label={text(lang,'User guide (opens in a new tab)','使い方（別タブで開きます）')}>{text(lang,'User guide','使い方')} ↗</a>

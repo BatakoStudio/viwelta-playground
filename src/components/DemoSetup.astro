@@ -9,13 +9,13 @@ if (startPractice) demoURL.hash = `step-${courses.find(course => course.id === '
 <section class:list={['demo-setup',{'setup-note':!compact}]} aria-label={text(lang,'Demo data','デモデータ')}>
   <div>
     <strong>{text(lang,'Prepare the practice buttons','練習用のボタンを追加する')}</strong>
-    <p>{text(lang,'Add the sample favorite and shortcuts used in these courses. Nothing is added until you confirm in Viwelta. Your existing data is kept.','各コースで使うお気に入りとショートカットを追加します。Viwelta の確認画面で確定した場合だけ追加され、既存のデータは上書きしません。')}</p>
+    <p>{text(lang,'Add the sample favorite and shortcuts used in these courses. Nothing is added until you confirm in Viwelta. Your existing data is kept.','各コースで使うお気に入りとショートカットを追加します。ビエルタの確認画面で確定した場合だけ追加され、既存のデータは上書きしません。')}</p>
     <div class="demo-actions">
       <a class="button secondary" href={demoURL.href}>{text(lang,'Load demo data','デモデータを読み込む')}</a>
       <a class="button" data-demo-practice hidden href={`/${lang}/courses/shortcuts/1/#step-1`}>{text(lang,'Try opening a note →','最初の練習：メモを開いてみる →')}</a>
     </div>
     <p class="demo-status" data-demo-status aria-live="polite"></p>
-    <details><summary>{text(lang,'If no confirmation appears','確認画面が表示されない場合')}</summary><p>{text(lang,'Open this site in Safari with Viwelta enabled. From Safari’s Page Menu, choose Viwelta and allow access to this website. If you enabled it just now, reload this page and try again.','Safari で Viwelta を有効にし、ページメニューから「Viwelta」を開いて、このサイトでの使用を許可してください。有効にしたばかりの場合は、このページを再読み込みしてから試します。')}</p><a class="setup-link" href={`/${lang}/courses/basics/1/`}>{text(lang,'How to enable Viwelta →','有効化と開き方を確認する →')}</a></details>
+    <details><summary>{text(lang,'If no confirmation appears','確認画面が表示されない場合')}</summary><p>{text(lang,'Open this site in Safari with Viwelta enabled. From Safari’s Page Menu, choose Viwelta and allow access to this website. If you enabled it just now, reload this page and try again.','Safari でビエルタを有効にし、ページメニューから「Viwelta」を開いて、このサイトでの使用を許可してください。有効にしたばかりの場合は、このページを再読み込みしてから試します。')}</p><a class="setup-link" href={`/${lang}/courses/basics/1/`}>{text(lang,'How to enable Viwelta →','有効化と開き方を確認する →')}</a></details>
   </div>
 </section>
 <script>
@@ -30,7 +30,7 @@ if (startPractice) demoURL.hash = `step-${courses.find(course => course.id === '
         ? (lang === 'ja' ? 'デモデータを追加しました。「最初の練習：メモを開いてみる」から操作を試しましょう。' : 'Demo data is ready. Choose Try opening a note to start practicing.')
         : status === 'cancelled'
           ? (lang === 'ja' ? 'キャンセルしました。データは追加していません。' : 'Cancelled. No data was added.')
-          : pending ? (lang === 'ja' ? 'Viwelta の確認画面で追加する内容を確認し、「デモデータを追加」を押してください。' : 'Review the confirmation in Viwelta and choose Add demo data.') : '';
+          : pending ? (lang === 'ja' ? 'ビエルタの確認画面で追加する内容を確認し、「デモデータを追加」を押してください。' : 'Review the confirmation in Viwelta and choose Add demo data.') : '';
     }
   }
   updateDemoStatus();
