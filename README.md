@@ -46,6 +46,6 @@ iPhone・iPad の Safari で Viwelta を使って操作します。「はじめ�
 
 ## Support / お問い合わせ
 
-[Viwelta Support Form / viwelta サポートフォーム](https://forms.gle/5crU1Fw53kjyHktW6)
+[Viwelta Support Form / Viwelta サポートフォーム](https://forms.gle/5crU1Fw53kjyHktW6)
 
 Copyright © 2026 Batako Studio

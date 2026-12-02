@@ -32,7 +32,7 @@ test('all built internal links and script/style assets exist, and fragments reso
    assert.ok(link.relList.contains('noopener'));
    const url=new URL(link.href);
    const slug=url.pathname.split('/').filter(Boolean).at(-1);
-   const target=url.pathname.includes('/docs/') ? join(root,'../site/versioned_docs/version-1.0',`${slug}.md`) : join(root,'../site/src/pages',`${slug}.md`);
+   const target=url.pathname.includes('/docs/') ? join(root,'../doc/versioned_docs/version-1.0',`${slug}.md`) : join(root,'../doc/src/pages',`${slug}.md`);
    assert.ok(existsSync(target),`Missing documentation: ${link.href}`);
   }
   for(const el of dom.window.document.querySelectorAll('a[href],script[src],link[href]')){

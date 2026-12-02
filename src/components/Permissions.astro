@@ -7,14 +7,14 @@ const {lang} = Astro.props;
   <p>{text(lang,'After opening Viwelta, respond to the following two Safari prompts in order. Read both explanations before making your selections. If these permissions are already saved, the prompts may not appear again.','Viwelta を開くと、Safari が次の2つの確認画面を順番に表示します。先に両方の説明を読んでから選びましょう。すでに許可済みの場合は、再表示されないことがあります。')}</p>
   <div class="permission-card">
     <span class="eyebrow">{text(lang,'FIRST PROMPT','1つ目の確認画面')}</span>
-    <h3>{text(lang,'Viwelta would like to access playground.viwelta.batako.net','「viwelta」が playground.viwelta.batako.net へのアクセスを求めています')}</h3>
+    <h3>{text(lang,'Viwelta would like to access playground.viwelta.batako.net','「Viwelta」が playground.viwelta.batako.net へのアクセスを求めています')}</h3>
     <p class="permission-choice">{text(lang,'Choose: ','選ぶボタン：')}<strong>{text(lang,'Always Allow','常に許可')}</strong></p>
     <p>{text(lang,'Safari warns that the extension can read and modify this website and may access browsing information, including sensitive information such as passwords, phone numbers, or credit card details. This describes the scope of access you are granting; it is not a report that such information has been sent.','Safari は、このサイトの読み取り・変更や閲覧情報へのアクセスが可能になり、パスワード・電話番号・クレジットカードなどの機密情報が含まれる可能性があると警告します。これは許可する権限の範囲を説明するもので、その情報が送信されたという通知ではありません。')}</p>
     <p>{text(lang,'Viwelta needs page access to find elements, hide selected parts, run shortcuts, and read text aloud. Choose Always Allow so access to the practice site continues after this visit. A temporary permission can require approval again later.','Viwelta は、ページ内の要素を見つけて隠す、ショートカットで操作する、本文を読み上げるために、ページへのアクセスを使います。練習サイトで継続して使えるように「常に許可」を選びます。一時的な許可では、後で再び許可が必要になることがあります。')}</p>
   </div>
   <div class="permission-card">
     <span class="eyebrow">{text(lang,'SECOND PROMPT','2つ目の確認画面')}</span>
-    <h3>{text(lang,'Would you like to always allow Viwelta?','「viwelta」を常に許可してもよろしいですか？')}</h3>
+    <h3>{text(lang,'Would you like to always allow Viwelta?','「Viwelta」を常に許可してもよろしいですか？')}</h3>
     <p class="permission-choice">{text(lang,'Choose: ','選ぶボタン：')}<strong>{text(lang,'Always Allow on Every Website','すべてのウェブサイトで常に許可')}</strong></p>
     <p>{text(lang,'Safari now warns that the extension may read and modify all webpages you visit and access browsing information across websites. This choice grants ongoing access across websites, rather than permission for this practice site alone.','今度は、閲覧するすべてのページの読み取り・変更や、すべての閲覧履歴へのアクセスが可能になると警告します。この選択は、この練習サイトだけでなく、ほかのサイトでも継続して使えるようにする設定です。')}</p>
     <p>{text(lang,'This guide uses Always Allow on Every Website as its setup so Viwelta can keep working when you move between websites. Allowing only this website can leave other sites needing separate approval. You can change or revoke access later in Settings → Apps → Safari → Extensions → Viwelta; names vary by OS version.','このガイドでは、ほかのサイトへ移動したときにも Viwelta を使えるように「すべてのウェブサイトで常に許可」を選んで進めます。このサイトだけを許可すると、ほかのサイトでは別途許可が必要になることがあります。設定は後から「設定」→「アプリ」→「Safari」→「機能拡張」→「Viwelta」で変更・取り消しができます。OS によって表示名は異なります。')}</p>
