@@ -41,7 +41,7 @@ export const createShortcutCourse: Course = {
       instructions: [
         ['Use ← in Viwelta to return from Settings to the running Shortcut panel.', 'ビエルタの「←」で、設定画面から通常のショートカットパネルに戻ります。'],
         ['Tap the panel to make it active and find the shortcut named Show answer with the icon you chose.', 'パネルをタップしてアクティブにし、自分で選んだアイコンの「答えを開く」を探します。'],
-        ['Tap Show answer inside Viwelta, rather than the original page button.', 'Web ページ側の元のボタンではなく、ビエルタの「答えを開く」をタップします。'],
+        ['Tap your chosen icon (Show answer) inside Viwelta, rather than the original page button.', 'Web ページ側の元のボタンではなく、ビエルタで自分が選んだアイコン（答えを開く）をタップします。'],
         ['Check that the answer opens in the practice area above. Tap the same shortcut again and check that it closes.', '上の練習欄に答えが表示されることを確認します。同じショートカットをもう一度押し、答えが閉じることも確認します。']
       ],
       result: ['The shortcut you created opens and closes the answer. You have registered and tested a page button.', '自分で登録したショートカットで答えを開閉できれば完了です。ページのボタンを登録し、動作確認までできました。'],

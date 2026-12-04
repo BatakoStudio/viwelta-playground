@@ -473,3 +473,40 @@ test('theme still works with blocked storage and invalid preferences use the sys
   dom.window.close();
  }
 });
+
+test('instruction icons match demo characters and control paths in the extension',async()=>{
+ const {instructionIcons,instructionParts}=await import('../src/data/instructionIcons.ts');
+ const core=readFileSync(join(root,'../../SafariExtension/Sources/picker-core.ts'),'utf8');
+ const controls=['element-picker','favorites'].map(name=>readFileSync(join(root,`../../SafariExtension/Sources/${name}.ts`),'utf8')).join('\n');
+ for(const icon of instructionIcons){
+  if(icon.character && icon.id!=='more'){
+   const samples=[...core.matchAll(/common\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"\)/g)];
+   const sample=samples.find(match=>JSON.parse(`"${match[2]}"`)===icon.label[0]);
+   assert.ok(sample,icon.id);
+   assert.equal(JSON.parse(`"${sample[4]}"`),icon.character);
+  }
+  for(const path of icon.paths||[])assert.ok(controls.includes(path),`${icon.id}: control path differs from app`);
+ }
+ assert.equal(instructionParts('「操作後に自動スクロールを再開」をオフにします。','ja').some(part=>part.icon),false);
+ assert.equal(instructionParts('自分で選んだアイコン（答えを開く）','ja').some(part=>part.icon),false);
+});
+
+test('course instructions and exercise hints render app icons with readable names in both languages',()=>{
+ for(const lang of ['en','ja']){
+  for(const course of courses){
+   const dom=page(`${lang}/courses/${course.id}/1/index.html`);
+   const d=dom.window.document;
+   const references=[...d.querySelectorAll('.guide [data-instruction-icon]')];
+   assert.ok(references.length>0,`${lang}/${course.id}`);
+   for(const reference of references){
+    assert.ok(reference.querySelector('[aria-hidden="true"]'));
+    assert.match(reference.textContent,/[(（].+[)）]/);
+    assert.equal(reference.querySelector('button,a'),null);
+   }
+   if(course.id==='create-shortcut')assert.equal(d.querySelector('[data-instruction-icon="note"]'),null);
+   if(course.id==='scroll')assert.equal(d.querySelector('.sample-note [data-instruction-icon="auto"] .instruction-icon').textContent,'⇣');
+   if(course.id==='tags')assert.ok(d.querySelector('.exercise-card [data-instruction-icon="edit"]'));
+   dom.window.close();
+  }
+ }
+});

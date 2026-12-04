@@ -146,3 +146,8 @@
 .reading-body>h3:first-child{margin-top:var(--space-6)}
 
 .hero>p:not(.eyebrow){margin-bottom:var(--space-4)}
+
+/* Inline app references keep their names readable and never look like clickable controls. */
+.instruction-control{display:inline;overflow-wrap:anywhere}
+.instruction-icon{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;vertical-align:-.25em;color:var(--accent);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:1em;line-height:1}
+.instruction-icon svg{width:1.2em;height:1.2em;flex:none}

@@ -1,4 +1,5 @@
 ---
+import InstructionText from './InstructionText.astro';
 import {text, type Locale} from '../data/courses';
 import {paragraphs,storyTitle} from '../data/articles';
 interface Props {lang: Locale; courseId: string; chapter: number; part?: 'all' | 'target' | 'extra';}
@@ -14,8 +15,8 @@ const route = (n: number) => `/${lang}/courses/${courseId}/${n}/`;
     {part !== 'target' && <section id="free-practice" class="free-practice" data-free-practice hidden aria-labelledby="free-practice-title">
       <p class="eyebrow">{text(lang,'TRY IT YOURSELF','ここからは自分で試してみましょう')}</p>
       <h2 id="free-practice-title">{text(lang,'Choose something else to hide','今度は、隠すものを自分で選ぶ')}</h2>
-      <p>{text(lang,'Choose any of the three boxes below. Open Viwelta → Hide elements, select the box, hide it, and save with ✓, just as you did with the yellow banner.','下の3つから、好きなものを選んで隠してみましょう。黄色いバナーと同じように、ビエルタの「要素を非表示」で選び、非表示にして「✓」で保存します。')}</p>
-      <p>{text(lang,'Try hiding only a heading, or expand the selection to hide its whole box. You can hide several boxes before saving. To start over, use the eye icon to show all hidden elements and save with ✓.','見出しだけを隠したり、選択範囲を広げて枠全体を隠したりしてみてください。いくつかまとめて隠してから保存しても構いません。やり直すときは、目のボタンですべて表示し、「✓」で保存します。')}</p>
+      <p><InstructionText value={text(lang,'Choose any of the three boxes below. Open Viwelta → Hide elements, select the box, hide it, and save with ✓, just as you did with the yellow banner.','下の3つから、好きなものを選んで隠してみましょう。黄色いバナーと同じように、ビエルタの「要素を非表示」で選び、非表示にして「✓」で保存します。')} lang={lang} /></p>
+      <p><InstructionText value={text(lang,'Try hiding only a heading, or expand the selection to hide its whole box. You can hide several boxes before saving. To start over, use the eye icon to show all hidden elements and save with ✓.','見出しだけを隠したり、選択範囲を広げて枠全体を隠したりしてみてください。いくつかまとめて隠してから保存しても構いません。やり直すときは、目のボタンですべて表示し、「✓」で保存します。')} lang={lang} /></p>
       <div class="hide-practice-items">
         <section id="hide-extra-notice" class="hide-example notice-example"><span class="example-label">{text(lang,'Notice','お知らせ')}</span><h3>{text(lang,'A short notice','お知らせの表示')}</h3><p>{text(lang,'This blue notice box is another selection target. Try hiding just this heading first.','青いお知らせ欄です。最初は、この見出しだけを選んで隠してみましょう。')}</p></section>
         <section id="hide-extra-recommendation" class="hide-example recommendation-example"><span class="example-label">{text(lang,'Recommendation','おすすめ')}</span><h3>{text(lang,'A recommendation card','おすすめのカード')}</h3><p>{text(lang,'Try expanding your selection to include the heading and this text, then hide the whole card.','見出しとこの文章の両方を含むように選択範囲を広げて、カード全体を隠してみましょう。')}</p></section>

@@ -1,4 +1,5 @@
 ---
+import InstructionText from '../../../../components/InstructionText.astro';
 import Base from '../../../../layouts/Base.astro';
 import {storyTitle} from '../../../../data/articles';
 import {courses,locales,pick,text} from '../../../../data/courses';
@@ -35,23 +36,23 @@ const favoritePageTitle = `${storyTitle(lang)} — ${text(lang, `Chapter ${chapt
         </video>
       </details>}
       <div class="guide-heading"><span class="eyebrow">{text(lang,'STEP BY STEP','操作の手順')}</span><span class="step-counter" aria-live="polite"></span></div>
-      <p class="sample-note"><strong>{basics ? text(lang,'Before you start','始める前に') : text(lang,'What you will use','このコースで使うもの')}</strong><br />{pick(course.buttons,lang)}</p>
+      <p class="sample-note"><strong>{basics ? text(lang,'Before you start','始める前に') : text(lang,'What you will use','このコースで使うもの')}</strong><br /><InstructionText value={pick(course.buttons,lang)} lang={lang} /></p>
       {!basics && course.id !== 'hide' && course.id !== 'create-shortcut' && <DemoSetup lang={lang} compact />}
-      {!basics && <details class="panel-help"><summary>{text(lang,'How do I open Viwelta?','ビエルタの開き方を確認する')}</summary><ol><li>{text(lang,'In Safari, tap the Page Menu button beside the website address.','Safari のアドレス欄の横にあるページメニューボタンをタップします。')}</li><li>{text(lang,'If the feature chooser is already visible, choose the feature directly. Otherwise tap Viwelta, then choose Shortcut, or Hide elements for the hiding course.','すでに機能を選ぶ画面が出ていれば、そのまま機能を選びます。出ていなければ「Viwelta」を開き、「ショートカット」を選びます。非表示の練習では「要素を非表示」を選びます。')}</li><li>{text(lang,'If the panel covers the guide or a button, tap it to show its controls. Hold the drag handle in the title area at the top, drag toward another corner, and release.','パネルが説明やボタンに重なったら、パネルをタップして操作アイコンを表示します。上部のタイトル部分にある移動ハンドルを押さえたまま別の隅へ動かし、指を離します。')}</li></ol><a href={`/${lang}/courses/basics/1/`}>{text(lang,'Not enabled yet? Follow the setup course →','有効化がまだの方は「はじめてのビエルタ」へ →')}</a></details>}
+      {!basics && <details class="panel-help"><summary>{text(lang,'How do I open Viwelta?','ビエルタの開き方を確認する')}</summary><ol><li>{text(lang,'In Safari, tap the Page Menu button beside the website address.','Safari のアドレス欄の横にあるページメニューボタンをタップします。')}</li><li>{text(lang,'If the feature chooser is already visible, choose the feature directly. Otherwise tap Viwelta, then choose Shortcut, or Hide elements for the hiding course.','すでに機能を選ぶ画面が出ていれば、そのまま機能を選びます。出ていなければ「Viwelta」を開き、「ショートカット」を選びます。非表示の練習では「要素を非表示」を選びます。')}</li><li><InstructionText value={text(lang,'If the panel covers the guide or a button, tap it to show its controls. Hold the drag handle in the title area at the top, drag toward another corner, and release.','パネルが説明やボタンに重なったら、パネルをタップして操作アイコンを表示します。上部のタイトル部分にある移動ハンドルを押さえたまま別の隅へ動かし、指を離します。')} lang={lang} /></li></ol><a href={`/${lang}/courses/basics/1/`}>{text(lang,'Not enabled yet? Follow the setup course →','有効化がまだの方は「はじめてのビエルタ」へ →')}</a></details>}
       <nav class="step-nav" aria-label={text(lang,'Choose a step','ステップを選ぶ')}>{course.steps.map((step,i)=><a href={`#step-${i+1}`} data-step-link={i}><span>{i+1}</span>{pick(step.title,lang)}</a>)}</nav>
       {dockedPractice && <div class="practice-dock" data-practice-dock><Practice lang={lang} courseId={course.id} chapter={chapter} part="target" /></div>}
       {course.steps.map((step,i) => <section class="guide-step" id={`step-${i+1}`} data-step={i} tabindex="-1">
         <p class="eyebrow">{stepWords} {i+1}</p>
         <h2>{pick(step.title,lang)}</h2>
-        <p class="step-context">{pick(step.context,lang)}</p>
+        <p class="step-context"><InstructionText value={pick(step.context,lang)} lang={lang} /></p>
         {course.id === 'favorites' && i === 3 && chapter !== 3 && <a class="button secondary" href={`/${lang}/courses/favorites/3/#step-4`}>{text(lang,'Open Chapter 3 without saving','保存せずに第3話へ移動する')}</a>}
-        <ol class="instructions">{step.instructions.map(instruction => <li>{pick(instruction,lang)}</li>)}</ol>
+        <ol class="instructions">{step.instructions.map(instruction => <li><InstructionText value={pick(instruction,lang)} lang={lang} /></li>)}</ol>
         {basics && i === 0 && <Permissions lang={lang} />}
         {step.target && <a class="practice-target-link" href={`#${step.target.id}`}>{pick(step.target.label,lang)}</a>}
         <p class="step-reference"><span>{text(lang,'Learn more: ','補足：')}</span><a href={docURL(step.reference.doc)} target="_blank" rel="noopener" aria-label={`${pick(step.reference.label,lang)}${text(lang,' (opens in a new tab)','（別タブで開きます）')}`}>{pick(step.reference.label,lang)} ↗</a></p>
-        <div class="expected"><strong>{text(lang,'What to look for','確認すること')}</strong><p>{pick(step.result,lang)}</p></div>
+        <div class="expected"><strong>{text(lang,'What to look for','確認すること')}</strong><p><InstructionText value={pick(step.result,lang)} lang={lang} /></p></div>
         {basics && i === 0 && <Availability lang={lang} />}
-        <details><summary>{text(lang,'Need a hand?','うまくいかないときは')}</summary><p>{pick(step.help,lang)}</p><a class="troubleshooting-link" href={docURL('troubleshooting')} target="_blank" rel="noopener">{text(lang,'More troubleshooting help (new tab) ↗','解決しない場合は「困ったときは」へ（別タブ）↗')}</a></details>
+        <details><summary>{text(lang,'Need a hand?','うまくいかないときは')}</summary><p><InstructionText value={pick(step.help,lang)} lang={lang} /></p><a class="troubleshooting-link" href={docURL('troubleshooting')} target="_blank" rel="noopener">{text(lang,'More troubleshooting help (new tab) ↗','解決しない場合は「困ったときは」へ（別タブ）↗')}</a></details>
         {basics && i === course.steps.length - 1 && <DemoSetup lang={lang} compact startPractice />}
         <div class="step-actions" data-controls hidden><button class="button secondary" type="button" data-back disabled={i===0}>{text(lang,'Back','前へ')}</button><button class="button" type="button" data-next data-demo-complete={basics && i === course.steps.length - 1 ? "true" : undefined} disabled={basics && i === course.steps.length - 1}>{basics && i === 1 ? text(lang,'I opened Viwelta','ビエルタの画面を開けました') : i===course.steps.length-1 ? text(lang,'Done','できた・完了') : text(lang,'Got it, next','できた・次へ')}</button></div>
       </section>)}

@@ -1,0 +1,8 @@
+---
+import {instructionParts} from '../data/instructionIcons';
+import type {Locale} from '../data/courses';
+interface Props {value: string; lang: Locale;}
+const {value,lang} = Astro.props;
+const parts = instructionParts(value,lang);
+---
+{parts.map(part => part.icon ? <span class="instruction-control" data-instruction-icon={part.icon.id}><span class="instruction-icon" aria-hidden="true">{part.icon.character || <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{part.icon.paths?.map(path => <path d={path} />)}{part.icon.magnifier && <circle cx="10.5" cy="10.5" r="6.5" />}{part.icon.circle && <circle cx="12" cy="12" r="2.6" />}</svg>}</span>{lang === 'ja' ? `（${part.text}）` : ` (${part.text})`}</span> : part.text)}
