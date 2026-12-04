@@ -319,7 +319,7 @@ test('guide return links scroll to the current step, including repeated returns 
   dom.window.HTMLElement.prototype.scrollIntoView=function(){scrolled.push(this.id);};
   dom.window.eval(source);
   const returns=[...d.querySelectorAll('[data-guide-return]')];
-  assert.equal(returns.length,2);
+  assert.equal(returns.length,1);
   const steps=[...d.querySelectorAll('[data-step]')];
   for(const step of steps){
    for(const link of returns){
@@ -336,6 +336,30 @@ test('guide return links scroll to the current step, including repeated returns 
    assert.equal(scrolled.at(-1),'course-complete');
   }
   dom.window.close();
+ }
+});
+
+test('content return links go to the story top in every reading course and chapter',()=>{
+ for(const lang of ['en','ja']) for(const course of ['scroll','speech','favorites','chain']) {
+  for(const chapter of (['favorites','chain'].includes(course) ? [1,2,3] : [1])) {
+   const dom=page(`${lang}/courses/${course}/${chapter}/index.html`);
+   const d=dom.window.document;
+   const calls=[];
+   dom.window.HTMLElement.prototype.scrollIntoView=function(options){calls.push({id:this.id,...options});};
+   dom.window.eval(source);
+   const link=d.querySelector('[data-content-return]');
+   const next=d.querySelector('[data-next]');
+   next.click();
+   const current=d.querySelector('[data-step]:not([hidden])');
+   calls.length=0;
+   assert.equal(link.hash,'#practice-story');
+   link.click();link.click();
+   assert.equal(calls.length,2);
+   for(const call of calls){assert.equal(call.id,'practice-story');assert.equal(call.block,'start');}
+   assert.equal(d.activeElement.id,'practice-story');
+   assert.equal(current.hidden,false);
+   dom.window.close();
+  }
  }
 });
 

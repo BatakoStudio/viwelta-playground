@@ -61,12 +61,13 @@ if (lesson) {
   lesson.querySelectorAll('[data-back]').forEach(el=>el.addEventListener('click',()=>change(index-1)));
   lesson.querySelector('[data-restart]')?.addEventListener('click',()=>change(0));
   links.forEach((link,i)=>link.addEventListener('click',event=>{event.preventDefault(); change(i);}));
-  lesson.querySelectorAll<HTMLAnchorElement>('.practice-target-link').forEach(link => {
+  lesson.querySelectorAll<HTMLAnchorElement>('.practice-target-link, [data-content-return]').forEach(link => {
     link.addEventListener('click', event => {
       const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      // Long reading areas must align at their beginning, even on repeated taps.
+      // Content links always align their target at the top, even on repeated taps.
+      if (link.hasAttribute('data-content-return')) target.focus({preventScroll: true});
       target.scrollIntoView({block: 'start', behavior: 'instant'});
     });
   });
