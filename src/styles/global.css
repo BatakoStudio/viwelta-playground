@@ -105,6 +105,7 @@
 .completion>.button:first-child{margin-bottom:24px}
 .completion .text-button{margin-inline:auto}
 
+.sample-note + .panel-help{border-top:0}
 .course-video{margin:0 0 26px;padding:0 0 20px;border-top:0;border-bottom:1px solid var(--line)}
 .course-video summary{display:flex;align-items:center;gap:12px;font-size:15px;list-style:none}
 .course-video summary::-webkit-details-marker{display:none}

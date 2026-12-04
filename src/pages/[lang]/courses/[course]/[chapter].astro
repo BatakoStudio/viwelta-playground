@@ -13,6 +13,7 @@ const paginated = ['favorites','chain'].includes(course.id);
 const hasPractice = ['hide','shortcuts','create-shortcut','scroll','speech','favorites','chain'].includes(course.id);
 const stepWords = text(lang,'Step','ステップ');
 const basics = course.id === 'basics';
+const videoURL = ['basics','hide'].includes(course.id) ? `https://video.playground.viwelta.batako.net/${course.id}-ja-ipad.mp4` : undefined;
 const controlCourse = ['shortcuts','create-shortcut'].includes(course.id);
 const dockedPractice = controlCourse || course.id === 'hide';
 const hasExercises = !['hide','shortcuts','create-shortcut'].includes(course.id);
@@ -24,12 +25,12 @@ const favoritePageTitle = `${storyTitle(lang)} — ${text(lang, `Chapter ${chapt
   <section class="course-intro"><a class="back-link" href={`/${lang}/`}>← {text(lang,'All courses','コース一覧')}</a><p class="eyebrow">{text(lang,'VIWELTA PRACTICE','ビエルタ 操作練習')} / {text(lang,`${course.minutes} MIN`, `約${course.minutes}分`)}</p><h1>{course.id === 'favorites' ? favoritePageTitle : pick(course.title,lang)}</h1><p>{pick(course.description,lang)}</p></section>
   <div class:list={["lesson-layout", {"panel-only": !hasPractice || dockedPractice}]} data-course={course.id} data-lang={lang}>
     <aside class="guide" aria-label={text(lang,'Tutorial steps','チュートリアルの手順')}>
-      {basics && <details class="course-video">
+      {videoURL && <details class="course-video">
         <summary><span class="course-video-icon" aria-hidden="true">▶</span><span>{text(lang,'Watch the walkthrough','動画で操作を見る')} <span class="course-video-optional">{text(lang,'(optional)','（任意）')}</span></span></summary>
         <p>{text(lang,'You can watch the walkthrough instead of reading the steps. This video is in Japanese and demonstrates the iPad version.','手順を読む代わりに、動画でも操作を確認できます。動画は iPad での操作例です。')}</p>
-        <video controls playsinline preload="none" aria-label={text(lang,'Getting started with Viwelta: iPad walkthrough in Japanese','はじめてのビエルタ：iPad での操作例')}>
-          <source src="https://video.playground.viwelta.batako.net/1-ja-ipad.mp4" type="video/mp4" />
-          {text(lang,'Your browser cannot play this video. ','お使いのブラウザでは動画を再生できません。')}<a href="https://video.playground.viwelta.batako.net/1-ja-ipad.mp4">{text(lang,'Open the video','動画を開く')}</a>
+        <video controls playsinline preload="none" aria-label={`${pick(course.title,lang)}${text(lang,': iPad walkthrough in Japanese','：iPad での操作例')}`}>
+          <source src={videoURL} type="video/mp4" />
+          {text(lang,'Your browser cannot play this video. ','お使いのブラウザでは動画を再生できません。')}<a href={videoURL}>{text(lang,'Open the video','動画を開く')}</a>
         </video>
       </details>}
       <div class="guide-heading"><span class="eyebrow">{text(lang,'STEP BY STEP','操作の手順')}</span><span class="step-counter" aria-live="polite"></span></div>
