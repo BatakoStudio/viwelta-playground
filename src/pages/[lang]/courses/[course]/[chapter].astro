@@ -13,7 +13,7 @@ const paginated = ['favorites','chain'].includes(course.id);
 const hasPractice = ['hide','shortcuts','create-shortcut','scroll','speech','favorites','chain'].includes(course.id);
 const stepWords = text(lang,'Step','ステップ');
 const basics = course.id === 'basics';
-const videoURL = ['basics','hide','shortcuts'].includes(course.id) ? `https://video.playground.viwelta.batako.net/${course.id}-ja-ipad.mp4` : undefined;
+const videoURL = ['basics','hide','shortcuts','create-shortcut'].includes(course.id) ? `https://video.playground.viwelta.batako.net/${course.id}-ja-ipad.mp4` : undefined;
 const controlCourse = ['shortcuts','create-shortcut'].includes(course.id);
 const dockedPractice = controlCourse || course.id === 'hide';
 const hasExercises = !['hide','shortcuts','create-shortcut'].includes(course.id);
