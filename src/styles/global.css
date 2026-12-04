@@ -98,3 +98,9 @@
 .step-nav a:hover,.chapter-list a:not([aria-current]):hover{background:var(--accent-surface);color:var(--accent)}
 .site-header nav a:hover,.back-link:hover{color:var(--accent-hover)}
 .theme-toggle:active{background:var(--accent-surface)}
+
+/* Give the completed course its own centered, uncluttered space. */
+.completion{text-align:center}
+.completion .finish-mark{margin:0 auto 20px}
+.completion>.button:first-child{margin-bottom:24px}
+.completion .text-button{margin-inline:auto}
