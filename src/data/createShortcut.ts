@@ -36,25 +36,16 @@ export const createShortcutCourse: Course = {
       reference: {doc: 'shortcuts', label: ['Adding and saving a shortcut', 'ショートカットの追加と保存']}
     },
     {
-      title: ['Return to the running panel', '操作用のパネルに戻る'],
-      context: ['The shortcut is saved. Now find the button you created in the normal panel.', '登録は完了しています。次は、普段の操作用パネルで、作ったボタンを確認します。'],
-      instructions: [
-        ['Use ← in Viwelta to return from Settings to the running Shortcut panel.', 'ビエルタの「←」で、設定画面から通常のショートカットパネルに戻ります。'],
-        ['Tap the panel to make it active and find the shortcut named Show answer with the icon you chose.', 'パネルをタップしてアクティブにし、自分で選んだアイコンの「答えを開く」を探します。']
-      ],
-      result: ['Your saved shortcut is visible in the running panel.', '操作用のパネルに、登録した「答えを開く」が見つかれば次へ進みます。'],
-      help: ['If it is missing, return to Settings → Buttons and check whether you saved it and whether its scope includes this page.', '見つからない場合は「設定」→「ボタン」に戻り、保存されているか、適用範囲がこのページを含むかを確認します。'],
-      reference: {doc: 'shortcuts', label: ['Shortcut names, icons, and scope', '名前・アイコン・適用範囲']}
-    },
-    {
       title: ['Run your new shortcut', '登録したショートカットを試す'],
       context: ['Use the button inside Viwelta this time. The practice area above shows the result.', '今度はビエルタ側のボタンを使います。結果は上の練習欄で確認できます。'],
       instructions: [
+        ['Use ← in Viwelta to return from Settings to the running Shortcut panel.', 'ビエルタの「←」で、設定画面から通常のショートカットパネルに戻ります。'],
+        ['Tap the panel to make it active and find the shortcut named Show answer with the icon you chose.', 'パネルをタップしてアクティブにし、自分で選んだアイコンの「答えを開く」を探します。'],
         ['Tap Show answer inside Viwelta, rather than the original page button.', 'Web ページ側の元のボタンではなく、ビエルタの「答えを開く」をタップします。'],
         ['Check that the answer opens in the practice area above. Tap the same shortcut again and check that it closes.', '上の練習欄に答えが表示されることを確認します。同じショートカットをもう一度押し、答えが閉じることも確認します。']
       ],
       result: ['The shortcut you created opens and closes the answer. You have registered and tested a page button.', '自分で登録したショートカットで答えを開閉できれば完了です。ページのボタンを登録し、動作確認までできました。'],
-      help: ['If another element responds or the shortcut is unavailable, edit it and reselect the Show answer page button. Save before trying again.', '別の要素が反応する場合や押せない場合は、ショートカットを編集し、ページ側の「答えを開く」を対象に選び直します。保存してから再度試します。'],
+      help: ['If the shortcut is missing, check Settings → Buttons to confirm it is saved and its scope includes this page. If another element responds or the shortcut is unavailable, edit it, reselect the Show answer page button, and save before trying again.', '見つからない場合は「設定」→「ボタン」で、保存されているか、適用範囲がこのページを含むかを確認します。別の要素が反応する場合や押せない場合は、ショートカットを編集し、ページ側の「答えを開く」を対象に選び直して保存してから再度試します。'],
       reference: {doc: 'shortcuts', label: ['Editing the target', '対象の選び直し']}
     }
   ]
