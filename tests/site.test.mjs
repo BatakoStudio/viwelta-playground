@@ -513,3 +513,40 @@ test('course instructions and exercise hints render app icons with readable name
   }
  }
 });
+
+test('favorites keep Step 4 when a saved Chapter 2 URL contains Step 3',()=>{
+ for(const lang of ['en','ja']){
+  const dom=page(`${lang}/courses/favorites/2/index.html`,w=>{
+   w.localStorage.setItem('viwelta-playground-step:v3:favorites','3');
+   w.history.replaceState(null,'',`/${lang}/courses/favorites/2/#step-3`);
+  });
+  const w=dom.window,d=w.document;
+  w.eval(source);
+  assert.equal(d.querySelector('[data-step="3"]').hidden,false);
+  assert.equal(w.location.hash,'#step-4');
+  assert.equal(w.localStorage.getItem('viwelta-playground-step:v3:favorites'),'3');
+  // Explicit step navigation remains available, including moving backward.
+  d.querySelector('[data-step-link="1"]').click();
+  assert.equal(d.querySelector('[data-step="1"]').hidden,false);
+  assert.equal(w.localStorage.getItem('viwelta-playground-step:v3:favorites'),'1');
+  dom.window.close();
+ }
+});
+
+test('favorites preserve completion on saved URLs but allow restart and fresh entry',()=>{
+ for(const mode of ['complete','fresh','no-storage']){
+  const dom=page('ja/courses/favorites/2/index.html',w=>{
+   if(mode==='no-storage')Object.defineProperty(w,'localStorage',{get(){throw new Error('disabled');}});
+   else w.localStorage.setItem('viwelta-playground-step:v3:favorites','4');
+   w.history.replaceState(null,'',`/ja/courses/favorites/2/${mode==='fresh'?'?start=1':''}#step-3`);
+  });
+  const d=dom.window.document;
+  dom.window.eval(source);
+  if(mode==='complete'){
+   assert.equal(d.querySelector('.completion').hidden,false);
+   d.querySelector('[data-restart]').click();
+   assert.equal(d.querySelector('[data-step="0"]').hidden,false);
+  } else assert.equal(d.querySelector(`[data-step="${mode==='fresh'?0:2}"]`).hidden,false);
+  dom.window.close();
+ }
+});

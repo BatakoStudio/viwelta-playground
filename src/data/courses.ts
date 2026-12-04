@@ -1042,8 +1042,8 @@ export const courses: Course[] = [
           ]
         ],
         "result": [
-          "Chapter 2 opens. The favorite takes you back to where you saved.",
-          "第2話が開けば完了です。お気に入りから、保存した続きに戻れました。"
+          "Chapter 2 opens. Continue Step 4 here and choose Done to complete the course.",
+          "第2話が開けば、保存した続きに戻れています。そのままステップ4の「できた・完了」でコースを完了します。"
         ],
         "help": [
           "If Chapter 1 opens, return to Chapter 2 and repeat the save step.",
@@ -1057,8 +1057,8 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "The favorite’s saved page is now Chapter 2.",
-          "お気に入りの保存ページを第2話に更新したところです。"
+          "The favorite remembers Chapter 2. Opening it returns to that chapter while keeping your course at Step 4.",
+          "お気に入りの保存ページは第2話です。お気に入りから第2話へ戻っても、操作手順はステップ4のまま続けられます。"
         ]
       }
     ]

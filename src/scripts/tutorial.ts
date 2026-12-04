@@ -25,7 +25,15 @@ if (lesson) {
     // This entry starts at the page introduction, not at a lesson anchor.
     window.scrollTo(0, 0);
     window.addEventListener('pageshow', () => window.scrollTo(0, 0), {once: true});
-  } else if (hashStep && Number(hashStep[1]) <= steps.length) index = Number(hashStep[1]) - 1;
+  } else if (hashStep && Number(hashStep[1]) <= steps.length) {
+    const requested = Number(hashStep[1]) - 1;
+    // Favorites retain the course progress independently of a saved reading URL.
+    index = lesson.dataset.course === 'favorites' ? Math.max(index, requested) : requested;
+    if (index !== requested) {
+      entryURL.hash = index < steps.length ? `step-${index+1}` : '';
+      history.replaceState(null, '', entryURL.pathname + entryURL.search + entryURL.hash);
+    }
+  }
   const dock = lesson.querySelector<HTMLElement>('[data-practice-dock]');
   function measureDock() {
     if (dock) lesson!.style.setProperty('--practice-offset', `${dock.getBoundingClientRect().height + 36}px`);
@@ -78,7 +86,10 @@ if (lesson) {
   }));
   window.addEventListener('hashchange', () => {
     const target = /^#step-([1-9]\d*)$/.exec(location.hash);
-    if (target && Number(target[1]) <= steps.length) change(Number(target[1]) - 1);
+    if (target && Number(target[1]) <= steps.length) {
+      const requested = Number(target[1]) - 1;
+      change(lesson!.dataset.course === 'favorites' ? Math.max(index, requested) : requested);
+    }
   });
   render();
   if (dock && hashStep && !freshStart && typeof requestAnimationFrame === 'function') {
