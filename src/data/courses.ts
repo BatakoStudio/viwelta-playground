@@ -713,8 +713,8 @@ export const courses: Course[] = [
       },
       {
         "title": [
-          "Start listening",
-          "読み上げを始める"
+          "Start and stop reading",
+          "読み上げを始めて止める"
         ],
         "instructions": [
           [
@@ -728,11 +728,23 @@ export const courses: Course[] = [
           [
             "Listen for the voice and look for the highlighted text. The page may scroll to the text being read; you can return with Back to the guide.",
             "音声が聞こえ、記事の読まれている部分が強調表示されるか確認します。読み上げ位置に合わせてページが動いた場合は、「手順へ戻る」で案内に戻れます。"
+          ],
+          [
+            "Tap the Read article shortcut again to stop.",
+            "「本文を読む」のショートカットをもう一度タップし、読み上げを停止します。"
+          ],
+          [
+            "Check that the voice has stopped. You can try the button again whenever you want to read the article.",
+            "音声が止まったことを確認します。もう一度聴きたいときは、同じボタンで開始できます。"
+          ],
+          [
+            "After the voice stops, choose Got it, next to continue these instructions.",
+            "音声が止まったことを確認してから「できた・次へ」で次の手順へ進みます。"
           ]
         ],
         "result": [
-          "The article is read aloud, with the current text highlighted.",
-          "音声が流れ、読まれている部分が強調表示されれば完了です。"
+          "You have heard the article, seen the highlighted text, and stopped the reading.",
+          "音声と読まれている部分の強調表示を確認し、読み上げを停止できれば完了です。"
         ],
         "help": [
           "If nothing is heard, check the volume and whether the reading area is saved. If Safari asks for another tap to play, tap the displayed playback control.",
@@ -746,8 +758,8 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "Read article is visible in the Shortcut panel.",
-          "ショートカットのパネルで「本文を読む」を見つけたところです。"
+          "Read all the actions before starting so you know how to stop before continuing to the next step.",
+          "開始前に停止までの手順を読んでください。読み上げを止めてから次のステップへ進みます。"
         ]
       },
       {
@@ -756,6 +768,10 @@ export const courses: Course[] = [
           "一時停止して続きを聴く"
         ],
         "instructions": [
+          [
+            "Tap Read article again to start a new reading session.",
+            "「本文を読む」をタップし、もう一度読み上げを始めます。"
+          ],
           [
             "In Viwelta’s reading controls, tap the pause button.",
             "ビエルタの読み上げ操作にある、一時停止のボタンをタップします。"
@@ -767,11 +783,19 @@ export const courses: Course[] = [
           [
             "Listen for the reading to continue from where it paused.",
             "止めた位置の続きから、読み上げが再開することを確認します。"
+          ],
+          [
+            "Tap the Read article shortcut again to stop.",
+            "「本文を読む」のショートカットをもう一度タップし、読み上げを停止します。"
+          ],
+          [
+            "Check that the voice has stopped before completing this step.",
+            "音声が止まったことを確認してから、このステップを完了します。"
           ]
         ],
         "result": [
-          "You can pause without losing your place and resume reading.",
-          "一時停止と、その位置からの再開ができれば完了です。"
+          "You have paused, resumed from the same place, and stopped the reading.",
+          "一時停止と同じ位置からの再開を試し、最後に読み上げを停止できれば完了です。"
         ],
         "help": [
           "Tapping Read article itself again stops the session. Use Pause in the playback controls when you want to resume from the same place.",
@@ -785,44 +809,63 @@ export const courses: Course[] = [
           ]
         },
         "context": [
-          "The article is being read aloud.",
-          "記事の読み上げが始まったところです。"
+          "The reading is stopped. This time, try pausing and resuming, then stop before finishing.",
+          "前のステップで読み上げを停止したところです。今度は一時停止と再開を試し、最後に停止します。"
         ]
       },
       {
         "title": [
-          "Stop reading",
-          "読み上げを終える"
+          "Read from a selected position",
+          "選んだ位置から読み上げる"
+        ],
+        "context": [
+          "Reading is stopped. This time, select a passage in the article and start from there instead of the beginning. Read through the stopping instructions before starting.",
+          "読み上げは停止した状態です。今度は記事の途中を選び、そこから読み始めます。開始前に、停止までの手順を読んでください。"
         ],
         "instructions": [
+          [
+            "In the practice story, touch and hold text partway through the article and select the sentence you want to start from. Select within the article body, not this guide.",
+            "練習用の記事の途中にある文字を長押しし、読み始めたい文を選択します。この案内文ではなく、記事の本文を選びます。"
+          ],
+          [
+            "Keep the text selected and tap Read article in Viwelta. If Read from selection appears, choose it.",
+            "文字を選択したまま、ビエルタの「本文を読む」をタップします。「選択位置から再生」が表示されたら、それを選びます。"
+          ],
+          [
+            "Listen and check the highlighted text to confirm that reading starts near your selected position rather than at the beginning of the article.",
+            "音声と強調表示で、記事の先頭ではなく選んだ位置の付近から読み始めることを確認します。"
+          ],
           [
             "Tap the Read article shortcut again to stop.",
             "「本文を読む」のショートカットをもう一度タップし、読み上げを停止します。"
           ],
           [
-            "Check that the voice has stopped. You can try the button again whenever you want to read the article.",
-            "音声が止まったことを確認します。もう一度聴きたいときは、同じボタンで開始できます。"
+            "Check that the voice has stopped before completing the course.",
+            "音声が止まったことを確認してから、コースを完了します。"
           ]
         ],
         "result": [
-          "You know how to start, pause, resume, and stop reading.",
-          "開始・一時停止・再開・停止をひととおり試せれば完了です。"
+          "You have started reading from a selected position in the article and stopped playback.",
+          "記事の途中で選んだ位置から読み上げ、最後に停止できれば完了です。"
         ],
         "help": [
-          "Voice and reading-speed settings are explained in the user guide if you want to adjust them later.",
-          "声や速度を変えたいときは、下の「詳しい使い方」で確認できます。"
+          "Select text inside the configured reading area. If reading starts elsewhere, stop playback, select a sentence in the article body again, and try once more.",
+          "設定した読み上げ領域の中の文字を選んでください。別の位置から始まる場合は、いったん停止し、記事本文の文を選び直してから試します。"
         ],
         "reference": {
           "doc": "read-aloud",
           "label": [
-            "Changing voice and speed",
-            "音声と読み上げ速度の変え方"
+            "Reading from a selected position",
+            "途中の文章から読む"
           ]
         },
-        "context": [
-          "You have resumed reading after a pause.",
-          "一時停止から再開し、読み上げが続いているところです。"
-        ]
+        "target": {
+          "id": "practice-reading",
+          "label": [
+            "Find a passage to select",
+            "読み始める文を選ぶ本文を見る"
+          ]
+        }
       }
     ]
   },
