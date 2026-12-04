@@ -1,7 +1,6 @@
 ---
 import InstructionText from '../../../../components/InstructionText.astro';
 import Base from '../../../../layouts/Base.astro';
-import {storyTitle} from '../../../../data/articles';
 import {courses,locales,pick,text} from '../../../../data/courses';
 import Practice from '../../../../components/Practice.astro';
 import Exercises from '../../../../components/Exercises.astro';
@@ -21,10 +20,9 @@ const dockedPractice = controlCourse || course.id === 'hide';
 const hasExercises = !['hide','shortcuts','create-shortcut'].includes(course.id);
 const docURL = (slug: string) => `https://viwelta.batako.net/${lang === 'ja' ? 'ja/' : ''}docs/${slug}`;
 const docs = docURL(course.doc);
-const favoritePageTitle = `${storyTitle(lang)} — ${text(lang, `Chapter ${chapter}`, `第${chapter}話`)}`;
 ---
-<Base lang={lang} title={course.id === 'favorites' ? favoritePageTitle : !paginated ? pick(course.title,lang) : `${pick(course.title,lang)} — ${text(lang,'Chapter','第')}${chapter}${lang === 'ja' ? '話' : ''}`} alternate={`/${lang === 'ja' ? 'en' : 'ja'}/courses/${course.id}/${chapter}/`}>
-  <section class="course-intro"><a class="back-link" href={`/${lang}/`}>← {text(lang,'All courses','コース一覧')}</a><p class="eyebrow">{text(lang,'VIWELTA PRACTICE','ビエルタ 操作練習')} / {text(lang,`${course.minutes} MIN`, `約${course.minutes}分`)}</p><h1>{course.id === 'favorites' ? favoritePageTitle : pick(course.title,lang)}</h1><p>{pick(course.description,lang)}</p></section>
+<Base lang={lang} title={!paginated ? pick(course.title,lang) : `${pick(course.title,lang)} — ${text(lang,'Chapter','第')}${chapter}${lang === 'ja' ? '話' : ''}`} alternate={`/${lang === 'ja' ? 'en' : 'ja'}/courses/${course.id}/${chapter}/`}>
+  <section class="course-intro"><a class="back-link" href={`/${lang}/`}>← {text(lang,'All courses','コース一覧')}</a><p class="eyebrow">{text(lang,'VIWELTA PRACTICE','ビエルタ 操作練習')} / {text(lang,`${course.minutes} MIN`, `約${course.minutes}分`)}</p><h1>{pick(course.title,lang)}</h1><p>{pick(course.description,lang)}</p></section>
   <div class:list={["lesson-layout", {"panel-only": !hasPractice || dockedPractice}]} data-course={course.id} data-lang={lang}>
     <aside class="guide" aria-label={text(lang,'Tutorial steps','チュートリアルの手順')}>
       {videoURL && <details class="course-video">

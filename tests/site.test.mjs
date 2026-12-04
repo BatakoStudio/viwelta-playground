@@ -384,15 +384,18 @@ test('article target links explicitly align the body start on every tap',()=>{
  }
 });
 
-test('favorites saves distinct chapter headings and returns from a different unsaved chapter',()=>{
+test('favorites uses the course heading and distinct story chapter titles for saved pages',()=>{
  for(const lang of ['en','ja']){
   const headings=[];
   for(const chapter of [1,2,3]){
    const dom=page(`${lang}/courses/favorites/${chapter}/index.html`);
    const d=dom.window.document;
    const heading=d.querySelector('main h1').textContent;
-   headings.push(heading);
-   assert.ok(heading.includes(lang==='ja'?`第${chapter}話`:`Chapter ${chapter}`));
+   assert.equal(heading,lang==='ja'?'お気に入りを使う':'Save your reading position');
+   const chapterTitle=d.querySelector('#practice-chapter-title').textContent;
+   headings.push(chapterTitle);
+   assert.ok(chapterTitle.includes(lang==='ja'?`第${chapter}話`:`Chapter ${chapter}`));
+   assert.ok(d.querySelector('#practice-chapter-title + .chapter-list'));
    assert.ok(d.title.includes(heading));
    const move=d.querySelector('[data-step="3"] a.button');
    if(chapter!==3) assert.equal(move.getAttribute('href'),`/${lang}/courses/favorites/3/#step-4`);
