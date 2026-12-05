@@ -232,38 +232,38 @@ export const exercises: Record<string, Exercise[]> = {
   "templates": [
     {
       "title": [
-        "Give the template your own name",
-        "分かりやすい名前を付ける"
+        "Rename the reusable template",
+        "保存したテンプレートの名前を変える"
       ],
       "task": [
-        "Rename Practice template to My buttons, then leave the template list and reopen it.",
-        "「練習用テンプレート」の名前を「自分用のボタン」に変え、いったん一覧を閉じてから開き直してみましょう。"
+        "Rename Practice template to My template. Check that the site button One screen down keeps its name and still works.",
+        "「練習用テンプレート」を「自分用テンプレート」に名前変更し、サイト側の「1画面下へ」の名前と動作が変わらないことを確認しましょう。"
       ],
       "result": [
-        "The new name remains in the template list.",
-        "開き直しても新しい名前が残っていれば達成です。"
+        "The template name changes, while the already-loaded button is unchanged.",
+        "保存したテンプレート名だけが変わり、読み込み済みのボタンが変わらなければ達成です。"
       ],
       "hint": [
-        "In Templates, use the rename icon beside the item, enter the new name, and save with ✓. This changes the template name, not your site buttons.",
-        "テンプレート一覧で項目の名前変更アイコンから新しい名前を入力し、「✓」で保存します。変わるのはテンプレート名で、サイトのボタン名ではありません。"
+        "Use the rename icon in the template list. Do not rename the site button.",
+        "テンプレート一覧の名前変更アイコンを使います。サイト側のボタン名は変更しません。"
       ]
     },
     {
       "title": [
-        "Compare the saved contents",
-        "保存した内容を確かめる"
+        "Check that template edits are separate",
+        "編集が自動反映されないことを確かめる"
       ],
       "task": [
-        "Open the renamed template with its Edit icon and check that the sample buttons are still there. Return without changing them.",
-        "名前を変えたテンプレートを編集アイコンで開き、サンプルのボタンが残っていることを確認しましょう。変更せずに戻ります。"
+        "Edit the saved template and change its One screen down button color. Save, then check that the site’s already-loaded button keeps its previous color.",
+        "保存したテンプレートを編集し、中の「1画面下へ」の色を変えて保存します。サイトに読み込み済みのボタンの色は変わらないことを確認しましょう。"
       ],
       "result": [
-        "Renaming the template has kept its saved buttons.",
-        "名前を変えても、保存したボタンが残っていれば達成です。"
+        "The template holds the new color, while the site’s copy keeps its earlier color.",
+        "テンプレート内だけ色が変わり、サイト側は元の色のままなら達成です。"
       ],
       "hint": [
-        "Use the pencil-shaped Edit icon to inspect the contents. Use ← to return to the template list.",
-        "鉛筆の形の編集アイコンで内容を確認します。「←」でテンプレート一覧へ戻れます。"
+        "Use the pencil-shaped Edit icon in Templates, then the button’s ⋯ → Edit. Save and return to the site panel with ←. Do not load again: that would add another copy.",
+        "「テンプレート」の鉛筆の形の編集アイコン → ボタンの「⋯」→「編集」で色を変えます。保存して「←」でサイトのパネルへ戻ります。再度読み込むとボタンが増えるため、この問題では読み込みません。"
       ]
     }
   ],

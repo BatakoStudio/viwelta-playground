@@ -7,7 +7,7 @@ if (lesson) {
   const extraPractice = lesson.querySelector<HTMLElement>('[data-free-practice]');
   const counter = lesson.querySelector<HTMLElement>('.step-counter')!;
   // Reset saved indices for courses whose step structure has changed.
-  const progressVersion = ['layout', 'basics', 'speech', 'tags'].includes(lesson.dataset.course!) ? 'v4' : 'v3';
+  const progressVersion = ['layout', 'basics', 'speech', 'tags', 'templates'].includes(lesson.dataset.course!) ? 'v4' : 'v3';
   const key = `viwelta-playground-step:${progressVersion}:${lesson.dataset.course}`;
   let index = 0;
   try {

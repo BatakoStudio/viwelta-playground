@@ -1431,140 +1431,171 @@ export const courses: Course[] = [
     "id": "templates",
     "icon": "▤",
     "title": [
-      "Save a button template",
-      "テンプレートに保存する"
+      "Use a template",
+      "テンプレートを使う"
     ],
     "description": [
-      "Save this site’s button set and inspect the saved copy.",
-      "今のボタン構成を保存して、保存した内容を確認しましょう。"
+      "Save your current buttons, change the saved template, and load it to see the difference.",
+      "今の構成を保存し、テンプレートを変更してから読み込み、反映を確かめましょう。"
     ],
-    "minutes": 4,
+    "minutes": 5,
     "buttons": [
-      "Use the sample shortcuts on this site",
+      "The sample buttons already on this site",
       "このサイトに登録済みのサンプルボタン"
     ],
     "doc": "layouts-templates",
     "steps": [
       {
         "title": [
-          "Open templates",
-          "テンプレートの画面を開く"
+          "Save the current configuration",
+          "今の構成を保存する"
+        ],
+        "context": [
+          "A template is a saved copy of buttons and their layout that you can load later. First save this site’s current configuration.",
+          "テンプレートは、ボタンと配置を保存し、後から読み込んで再利用するためのものです。まず、このサイトで使っている構成を保存します。"
         ],
         "instructions": [
           [
-            "A template is a saved set of buttons. It helps you reuse a layout and actions later.",
-            "テンプレートは、ボタンの組み合わせを保存したものです。配置や操作をまとめて再利用したいときに使います。"
+            "Open the Shortcut panel, tap the adjustment icon, and choose Templates.",
+            "ショートカットのパネルを開き、調整アイコン →「テンプレート」を開きます。"
           ],
           [
-            "Open Safari’s Page Menu → Viwelta → Shortcut.",
-            "Safari のページメニュー →「Viwelta」→「ショートカット」を開きます。"
+            "Choose Create template and select this site’s configuration as the source, not Empty template.",
+            "「テンプレートを作成」を押し、作成元には「空のテンプレート」ではなく、このサイトの構成を選びます。"
           ],
           [
-            "Tap the adjustment icon at the top of the panel, then choose Templates.",
-            "パネル上部の調整アイコンをタップし、「テンプレート」を選びます。"
+            "Name it Practice template and tap Save. If you already saved that template from this site, use it without making another copy.",
+            "名前を「練習用テンプレート」にして「保存」します。すでにこのサイトから保存した同名のテンプレートがあれば、それを使います。"
           ]
         ],
         "result": [
-          "The Templates screen is open.",
-          "テンプレートの画面が開けば完了です。"
+          "Practice template is saved. The site’s current panel has not changed.",
+          "「練習用テンプレート」が保存されれば完了です。使用中のパネルは、この操作では変わりません。"
         ],
         "help": [
-          "You do not need an existing template. You will create one from this site’s sample buttons.",
-          "テンプレートがまだなくても大丈夫です。このサイトのサンプルボタンを使って、ひとつ作成します。"
+          "If there are no sample buttons to save, load the demo data on this page first.",
+          "保存するサンプルボタンがなければ、先にこのページからデモデータを読み込んでください。"
         ],
         "reference": {
           "doc": "layouts-templates",
           "label": [
-            "What a template saves",
-            "テンプレートに保存される内容"
+            "Saving, editing, and loading templates",
+            "テンプレートの保存・編集・読み込み"
           ]
-        },
-        "context": [
-          "Save the current button set without changing the site’s active buttons.",
-          "このサイトで使っているボタン構成を、テンプレートとして保存します。"
-        ]
+        }
       },
       {
         "title": [
-          "Save this set of buttons",
-          "今のボタンを保存する"
+          "Change the saved template",
+          "保存したテンプレートを変更する"
         ],
-        "instructions": [
-          [
-            "If Practice template is already in the list, use that item in the next step. Otherwise choose Create template and follow the remaining instructions here.",
-            "一覧に「練習用テンプレート」がすでにあれば、その項目を使って次のステップへ進めます。なければ「テンプレートを作成」を押し、この後の手順で保存します。"
-          ],
-          [
-            "For Create from, choose this site’s configuration rather than an empty template.",
-            "作成元には、空のテンプレートではなく、このサイトの構成を選びます。"
-          ],
-          [
-            "Name it Practice template and tap ✓ to save.",
-            "名前を「練習用テンプレート」にして、「✓」で保存します。"
-          ]
-        ],
-        "result": [
-          "Practice template appears in the template list.",
-          "一覧に「練習用テンプレート」が表示されれば完了です。"
-        ],
-        "help": [
-          "The saved template is a copy. Editing it later does not automatically change the buttons already on this site.",
-          "保存したテンプレートはコピーです。後からテンプレートを編集しても、このサイトの既存ボタンが自動で変更されることはありません。"
-        ],
-        "reference": {
-          "doc": "layouts-templates",
-          "label": [
-            "Creating a template",
-            "テンプレートの作り方"
-          ]
-        },
         "context": [
-          "The Templates screen is open.",
-          "テンプレートの画面を開いたところです。"
-        ]
-      },
-      {
-        "title": [
-          "Inspect the saved template",
-          "保存した内容を確認する"
+          "Change one button’s color to make the saved copy recognizable. This edits the template, not the panel currently in use.",
+          "保存したコピーを見分けられるよう、ボタンの色を1つ変えます。変更するのはテンプレートであり、使用中のパネルではありません。"
         ],
         "instructions": [
           [
             "In the Practice template row, tap the pencil-shaped Edit button.",
-            "一覧の「練習用テンプレート」の行で、鉛筆の形の編集ボタンをタップします。"
+            "「練習用テンプレート」の行で、鉛筆の形の編集ボタンをタップします。"
           ],
           [
-            "Check that the sample buttons are listed. This is the saved template, rather than the live buttons for this page. Do not change any settings yet.",
-            "サンプルのボタンが一覧に入っていることを確認します。ここで表示しているのは、このページで使用中のボタンではなく、保存したテンプレートの内容です。今回は設定を変更しません。"
+            "Open One screen down with ⋯ → Edit, choose a clearly different button color, and tap Save. Keep its name and action unchanged.",
+            "「1画面下へ」の「⋯」→「編集」を開き、ボタンの色を今と明らかに違う色にして「保存」します。名前や動作は変えません。"
           ],
           [
-            "Tap ← to return to the template list, then ← again to return to the shortcut panel.",
-            "「←」でテンプレート一覧に戻り、もう一度「←」で通常のショートカットのパネルへ戻ります。"
-          ],
-          [
-            "The saved template stays in the list for later use. The user guide explains how to load it when you need it.",
-            "保存したテンプレートは一覧に残ります。後で使うときの読み込み方法は、下の補足リンクから確認できます。"
+            "Use ← to return to the template list, then ← to the normal panel. Check that the original One screen down still has its old color.",
+            "「←」でテンプレート一覧へ戻り、もう一度「←」で通常のパネルへ戻ります。元の「1画面下へ」の色は変わっていないことを確認します。"
           ]
         ],
         "result": [
-          "Your button set is saved, and you can find the saved template again.",
-          "ボタン構成を保存し、その内容を確認できれば完了です。"
+          "The template holds the changed color, while the current panel keeps the original color.",
+          "テンプレート側だけ色が変わり、使用中のパネルにはまだ反映されていなければ完了です。"
         ],
         "help": [
-          "If you are still viewing a template, use ← to return to the template list. You do not need to add or replace any site buttons in this course.",
-          "テンプレートの編集画面にいる場合は「←」で一覧へ戻れます。このコースでは、サイトのボタンを追加したり置き換えたりする必要はありません。"
+          "If the current panel’s color changed immediately, you may have edited the site’s button. Reopen Templates and use the Edit button in the saved template’s row.",
+          "使用中のパネルの色がすぐ変わった場合は、サイト側のボタンを編集した可能性があります。「テンプレート」を開き、保存したテンプレートの行の編集ボタンから操作してください。"
         ],
         "reference": {
           "doc": "layouts-templates",
           "label": [
-            "Loading a saved template",
-            "保存したテンプレートを読み込む方法"
+            "Saving, editing, and loading templates",
+            "テンプレートの保存・編集・読み込み"
           ]
-        },
+        }
+      },
+      {
+        "title": [
+          "Load the changed template",
+          "変更したテンプレートを読み込む"
+        ],
         "context": [
-          "Practice template is listed after saving.",
-          "保存した「練習用テンプレート」が一覧に表示されているところです。"
-        ]
+          "Loading applies a saved copy to the site. Add keeps existing buttons and adds a set; Replace replaces the site’s buttons and layout. Use Add for this exercise.",
+          "読み込みで、保存した構成をサイトへ反映します。「追加」は元のボタンを残して一式を追加し、「置き換え」はサイトのボタンと配置を置き換えます。今回は「追加」を使います。"
+        ],
+        "instructions": [
+          [
+            "Reopen Templates and tap Load template in the Practice template row.",
+            "再び「テンプレート」を開き、「練習用テンプレート」の「テンプレートを読み込む」を押します。"
+          ],
+          [
+            "Choose Add and tap Load template to confirm. The saved set is added alongside the original buttons.",
+            "「追加」を選び、「テンプレートを読み込む」で確定します。元のボタンを残したまま、保存したボタン一式が追加されます。"
+          ],
+          [
+            "Load only once, then use ← to return to the normal panel. If the changed-color copy is already there from a previous attempt, skip loading again.",
+            "読み込みは1回だけ行い、「←」で通常のパネルへ戻ります。以前の練習で変更後の色のボタンがすでにあれば、再度読み込まず次へ進みます。"
+          ]
+        ],
+        "result": [
+          "The saved set has been added to the site. Next compare the two colors.",
+          "保存した構成をサイトに追加できれば完了です。次に色の違いで反映を確認します。"
+        ],
+        "help": [
+          "Each load creates another copy. Editing a template does not automatically update previously loaded copies. Page-element shortcuts in a loaded set need their targets configured again; keep the original buttons for other courses.",
+          "読み込むたびに別のコピーが増えます。テンプレートを編集しても、以前読み込んだコピーは自動では変わりません。読み込んだページ要素のボタンは対象の再設定が必要なので、ほかのコースでは元のボタンを使ってください。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "Saving, editing, and loading templates",
+            "テンプレートの保存・編集・読み込み"
+          ]
+        }
+      },
+      {
+        "title": [
+          "Check the applied change",
+          "読み込みによる変化を確認する"
+        ],
+        "context": [
+          "Compare the original button with the copy loaded from the template. You do not need to run either button in this course.",
+          "元のボタンと、テンプレートから読み込んだボタンを見比べます。このコースでは、ボタンを実行する必要はありません。"
+        ],
+        "instructions": [
+          [
+            "Find the One screen down buttons in the normal panel. The original keeps its old color; the loaded copy has the color you saved in the template.",
+            "通常のパネルで「1画面下へ」を見比べます。元のボタンは以前の色のままで、読み込んだコピーはテンプレートで保存した色になっています。"
+          ],
+          [
+            "Check that the color changed only after loading. The saved template and loaded buttons are separate copies.",
+            "保存・変更だけでは反映されず、読み込みによって変更後の色のボタンが追加されたことを確認します。テンプレートと読み込み済みのボタンは、別々のコピーです。"
+          ]
+        ],
+        "result": [
+          "You have saved a configuration, changed the template, and confirmed the change by loading it.",
+          "構成の保存、テンプレートの変更、読み込みによる反映を確認できれば完了です。"
+        ],
+        "help": [
+          "If the color is unchanged, check that you saved the change inside the template and loaded that template. You can reuse it on another site through the same loading steps.",
+          "色が変わらない場合は、テンプレート内で変更を保存したか、そのテンプレートを読み込んだか確認します。別のサイトでも、同じ読み込み操作で保存した構成を再利用できます。"
+        ],
+        "reference": {
+          "doc": "layouts-templates",
+          "label": [
+            "Saving, editing, and loading templates",
+            "テンプレートの保存・編集・読み込み"
+          ]
+        }
       }
     ]
   },
