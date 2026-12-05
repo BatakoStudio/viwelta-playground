@@ -33,6 +33,7 @@ const docs = docURL(course.doc);
           <source src={videoURL} type="video/mp4" />
           {text(lang,'Your browser cannot play this video. ','お使いのブラウザでは動画を再生できません。')}<a href={videoURL}>{text(lang,'Open the video','動画を開く')}</a>
         </video>
+        <p class="video-note"><small>{text(lang,'Recorded in an iPad simulator. App updates and real-device behavior may differ, including whether links or shortcuts open a new tab.','※ iPad シミュレータで撮影しています。撮影時のアプリと最新版・実機では、別タブの開き方など、画面や動作が一部異なる場合があります。')}</small></p>
       </details>}
       <div class="guide-heading"><span class="eyebrow">{text(lang,'STEP BY STEP','操作の手順')}</span><span class="step-counter" aria-live="polite"></span></div>
       <p class="sample-note"><strong>{basics ? text(lang,'Before you start','始める前に') : text(lang,'What you will use','このコースで使うもの')}</strong><br /><InstructionText value={pick(course.buttons,lang)} lang={lang} /></p>
