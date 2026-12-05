@@ -575,3 +575,23 @@ test('course suggestions stay available during steps and completion without rese
   dom.window.close();
  }
 });
+
+test('connected-actions Steps 1 and 4 scroll to the same story heading on every chapter',()=>{
+ for(const lang of ['en','ja'])for(const chapter of [1,2,3]){
+  const dom=page(`${lang}/courses/chain/${chapter}/index.html`);
+  const d=dom.window.document,calls=[];
+  dom.window.HTMLElement.prototype.scrollIntoView=function(options){calls.push({id:this.id,...options});};
+  dom.window.eval(source);
+  d.querySelector('[data-step-link="3"]').click();
+  calls.length=0;
+  const link=d.querySelector('[data-step="3"] .practice-target-link');
+  assert.equal(link.hash,d.querySelector('[data-step="0"] .practice-target-link').hash);
+  assert.equal(link.hash,'#story-title');
+  assert.equal(d.querySelectorAll('.chapter-list a').length,3);
+  link.click();link.click();
+  assert.equal(calls.length,2);
+  for(const call of calls){assert.equal(call.id,'story-title');assert.equal(call.block,'start');}
+  assert.equal(d.querySelector('[data-step="3"]').hidden,false);
+  dom.window.close();
+ }
+});

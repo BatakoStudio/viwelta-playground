@@ -1756,8 +1756,8 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "On Chapter 1, tap Auto scroll and leave the screen untouched.",
-            "第1話で「自動スクロール」を押し、画面を触らずに待ちます。"
+            "Use the chapter-list link below to return to the story. If needed, select Chapter 1, then tap Auto scroll and leave the screen untouched.",
+            "下の「記事の話数一覧へ」で読み物に戻ります。必要に応じて話数一覧で「第1話」を選び、「自動スクロール」を押して、画面を触らずに待ちます。"
           ],
           [
             "Wait until the page reaches the bottom and the short countdown finishes.",
@@ -1782,6 +1782,10 @@ export const courses: Course[] = [
             "Stopping and repeating a sequence",
             "連続した操作の停止と繰り返し"
           ]
+        },
+        "target": {
+          "id": "story-title",
+          "label": ["Go to the story’s chapter list", "記事の話数一覧へ"]
         },
         "context": [
           "The settings are saved and the running panel is open on Chapter 1.",
