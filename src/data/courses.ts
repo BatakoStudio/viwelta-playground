@@ -1756,21 +1756,25 @@ export const courses: Course[] = [
         ],
         "instructions": [
           [
-            "Use the chapter-list link below to return to the story. If needed, select Chapter 1, then tap Auto scroll and leave the screen untouched.",
-            "下の「記事の話数一覧へ」で読み物に戻ります。必要に応じて話数一覧で「第1話」を選び、「自動スクロール」を押して、画面を触らずに待ちます。"
+            "Use the chapter-list link below to return to the story and check its current chapter. If it is Chapter 1 or Chapter 2, stay on that chapter. Chapter 3 has no next chapter, so choose Chapter 1 or Chapter 2 only if you are on Chapter 3.",
+            "下の「記事の話数一覧へ」で読み物に戻り、現在の話数を確認します。第1話・第2話なら、そのまま試せます。第3話には次の話がないため、第3話の場合だけ話数一覧で第1話か第2話に戻ります。"
           ],
           [
-            "Wait until the page reaches the bottom and the short countdown finishes.",
+            "Open the Shortcut panel if needed, tap Auto scroll, and leave the screen untouched.",
+            "必要に応じてショートカットのパネルを開き、「自動スクロール」を押して、画面を触らずに待ちます。"
+          ],
+          [
+            "Wait until the page reaches the bottom and the configured countdown finishes.",
             "ページの末尾まで進み、設定した待ち時間が終わるのを待ちます。"
           ],
           [
-            "Check that Chapter 2 opens. The next-page action is complete even if the panel closes. Return to this guide with Back to the guide.",
-            "第2話が開けば、次の話へ進む操作は完了です。パネルが閉じても問題ありません。「手順へ戻る」で、この案内に戻ります。"
+            "Check that Chapter 1 advances to Chapter 2, or Chapter 2 advances to Chapter 3. The action is complete even if the panel closes. Use Back to the guide to return to these instructions.",
+            "第1話から始めた場合は第2話へ、第2話から始めた場合は第3話へ、自動で進むことを確認します。パネルが閉じても問題ありません。「手順へ戻る」で、この案内に戻ります。"
           ]
         ],
         "result": [
-          "Scrolling finishes, then the next chapter opens automatically.",
-          "スクロールが終わった後に、自動で第2話へ進めれば完了です。"
+          "After scrolling and the countdown finish, the chapter after the one you started from opens automatically.",
+          "スクロールと待ち時間が終わった後に、開始した話の次の話へ自動で進めれば完了です。"
         ],
         "help": [
           "Touching the page or switching tabs can stop the sequence. To stop deliberately, press the auto-scroll button again.",
@@ -1785,11 +1789,14 @@ export const courses: Course[] = [
         },
         "target": {
           "id": "story-title",
-          "label": ["Go to the story’s chapter list", "記事の話数一覧へ"]
+          "label": [
+            "Go to the story’s chapter list",
+            "記事の話数一覧へ"
+          ]
         },
         "context": [
-          "The settings are saved and the running panel is open on Chapter 1.",
-          "設定を保存し、第1話で通常のパネルに戻ったところです。"
+          "After saving the settings, check the story’s current chapter before testing. You can start from Chapter 1 or Chapter 2.",
+          "設定を保存したら、動作確認の前に記事の現在の話数を確認します。第1話・第2話のどちらからでも試せます。"
         ]
       }
     ]
