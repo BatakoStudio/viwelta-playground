@@ -232,38 +232,38 @@ export const exercises: Record<string, Exercise[]> = {
   "templates": [
     {
       "title": [
-        "Rename the reusable template",
-        "保存したテンプレートの名前を変える"
+        "Restore a layout change",
+        "配置の変更を元に戻す"
       ],
       "task": [
-        "Rename Practice template to My template. Check that the site button One screen down keeps its name and still works.",
-        "「練習用テンプレート」を「自分用テンプレート」に名前変更し、サイト側の「1画面下へ」の名前と動作が変わらないことを確認しましょう。"
+        "Save the current configuration in a new template, change a button’s position in the live panel, then load that template with Replace to restore the saved position.",
+        "現在の構成を新しいテンプレートに保存し、使用中のパネルのボタンの位置を変えてから、「置き換え」で読み込み、保存時の位置に戻してみましょう。"
       ],
       "result": [
-        "The template name changes, while the already-loaded button is unchanged.",
-        "保存したテンプレート名だけが変わり、読み込み済みのボタンが変わらなければ達成です。"
+        "The moved button returns to its saved position.",
+        "変更したボタンの位置が、保存時の位置に戻れば達成です。"
       ],
       "hint": [
-        "Use the rename icon in the template list. Do not rename the site button.",
-        "テンプレート一覧の名前変更アイコンを使います。サイト側のボタン名は変更しません。"
+        "Save before moving the button. Change the site’s layout, not the template. Replace discards changes made after saving.",
+        "移動する前に保存します。変更するのはテンプレートではなく、サイトの配置です。置き換えでは保存後の変更が破棄されます。"
       ]
     },
     {
       "title": [
-        "Check that template edits are separate",
-        "編集が自動反映されないことを確かめる"
+        "Keep a configuration you customized",
+        "気に入った構成を保存し直す"
       ],
       "task": [
-        "Edit the saved template and change its One screen down button color. Save, then check that the site’s already-loaded button keeps its previous color.",
-        "保存したテンプレートを編集し、中の「1画面下へ」の色を変えて保存します。サイトに読み込み済みのボタンの色は変わらないことを確認しましょう。"
+        "Change the live panel’s color to one you like, save that configuration in a new template, then change the live color again. Use Replace to load the new template and check that your preferred color returns.",
+        "使用中のパネルを好みの色に変え、その構成を新しいテンプレートに保存します。その後もう一度サイト側の色を変え、今保存したテンプレートで置き換えると好みの色に戻ることを確認しましょう。"
       ],
       "result": [
-        "The template holds the new color, while the site’s copy keeps its earlier color.",
-        "テンプレート内だけ色が変わり、サイト側は元の色のままなら達成です。"
+        "The loaded panel reflects the state saved in the new template.",
+        "新しく保存した時点の状態が、読み込み後のパネルに反映されれば達成です。"
       ],
       "hint": [
-        "Use the pencil-shaped Edit icon in Templates, then the button’s ⋯ → Edit. Save and return to the site panel with ←. Do not load again: that would add another copy.",
-        "「テンプレート」の鉛筆の形の編集アイコン → ボタンの「⋯」→「編集」で色を変えます。保存して「←」でサイトのパネルへ戻ります。再度読み込むとボタンが増えるため、この問題では読み込みません。"
+        "Give the new template a recognizable name and choose it when loading. The existing older template is a separate saved configuration.",
+        "新しいテンプレートには見分けやすい名前を付け、読み込み時にそれを選びます。以前保存したテンプレートとは別の構成として保存されます。"
       ]
     }
   ],
