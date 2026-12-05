@@ -1,0 +1,16 @@
+---
+import {courses,pick,text,type Locale} from '../data/courses';
+import {courseRecommendations} from '../data/courseRecommendations';
+interface Props {lang: Locale; courseId: string;}
+const {lang,courseId} = Astro.props;
+const next = courses[courses.findIndex(course => course.id === courseId)+1];
+const suggestion = next ? courseRecommendations[next.id] : undefined;
+---
+<nav class="course-recommendation" aria-label={text(lang,'More to try','ほかの使い方のおすすめ')}>
+  <p class="eyebrow">{text(lang,'MORE TO TRY','こんな使い方もできます')}</p>
+  <a class="recommendation-card" href={next ? `/${lang}/courses/${next.id}/1/` : `/${lang}/`}>
+    <h2>{suggestion ? pick(suggestion.heading,lang) : text(lang,'What else would you like to try?','ほかの使い方も試してみませんか？')}</h2>
+    <p>{suggestion ? pick(suggestion.description,lang) : text(lang,'Choose a course to explore another way to use Viwelta.','コース一覧から、気になる機能や使い方を選べます。')}</p>
+    <span class="recommendation-destination">{next ? pick(next.title,lang) : text(lang,'All courses','コース一覧')} <span aria-hidden="true">→</span></span>
+  </a>
+</nav>

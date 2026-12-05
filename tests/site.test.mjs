@@ -306,7 +306,7 @@ test('shortcut courses keep one operable target with their steps and replace reg
    steps[i].querySelector('[data-next]').click();
   }
   assert.equal(d.querySelector('.completion').hidden,false);
-  if(course==='shortcuts')assert.ok(d.querySelector('.completion a[href*="create-shortcut"]'));
+  if(course==='shortcuts')assert.ok(d.querySelector('.course-recommendation a[href*="create-shortcut"]'));
   dom.window.close();
  }
 });
@@ -547,6 +547,31 @@ test('favorites preserve completion on saved URLs but allow restart and fresh en
    d.querySelector('[data-restart]').click();
    assert.equal(d.querySelector('[data-step="0"]').hidden,false);
   } else assert.equal(d.querySelector(`[data-step="${mode==='fresh'?0:2}"]`).hidden,false);
+  dom.window.close();
+ }
+});
+
+test('course suggestions stay available during steps and completion without resetting progress',()=>{
+ for(const lang of ['en','ja'])for(const [index,course] of courses.entries()){
+  const dom=page(`${lang}/courses/${course.id}/1/index.html`);
+  const w=dom.window,d=w.document;
+  w.eval(source);
+  const card=d.querySelector('.guide .course-recommendation a');
+  assert.ok(card);
+  assert.equal(card.closest('[hidden],[data-step],.completion'),null);
+  assert.equal(card.getAttribute('href'),index+1<courses.length?`/${lang}/courses/${courses[index+1].id}/1/`:`/${lang}/`);
+  assert.ok(card.querySelector('h2').textContent.trim());
+  assert.ok(card.querySelector('p').textContent.trim());
+  const key=`viwelta-playground-step:${course.id==='templates'?'v5':['layout','basics','speech','tags'].includes(course.id)?'v4':'v3'}:${course.id}`;
+  d.querySelector('[data-step-link="1"]').click();
+  assert.equal(w.localStorage.getItem(key),'1');
+  assert.equal(card.closest('[hidden]'),null);
+  // Complete via step navigation rather than requiring demo approval in setup.
+  d.querySelector(`[data-step-link="${course.steps.length-1}"]`).click();
+  const done=d.querySelector(`[data-step="${course.steps.length-1}"] [data-next]`);
+  done.disabled=false;done.click();
+  assert.equal(d.querySelector('.completion').hidden,false);
+  assert.equal(card.closest('[hidden]'),null);
   dom.window.close();
  }
 });
