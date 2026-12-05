@@ -595,3 +595,73 @@ test('connected-actions Steps 1 and 4 scroll to the same story heading on every 
   dom.window.close();
  }
 });
+
+test('demo controls distinguish legacy, reset, unknown and failed operations without resetting course progress',async()=>{
+ const demoSource=stripTypeScriptTypes(readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0]);
+ for(const lang of ['ja','en'])for(const capability of ['add','reset','unknown']){
+  const dom=page(`${lang}/courses/basics/1/index.html`),w=dom.window,d=w.document;
+  w.localStorage.setItem('viwelta-playground-step:v4:basics','4');
+  w.eval(source);w.eval(demoSource);
+  const action=d.querySelector('[data-demo-action]');
+  assert.equal(action.getAttribute('aria-disabled'),'true');
+  if(capability!=='unknown'){
+   if(capability==='reset')d.documentElement.dataset.viweltaDemoMode='reset';
+   d.documentElement.dataset.viweltaAvailable='ready';
+   d.dispatchEvent(new w.CustomEvent('viwelta:ready'));
+   await Promise.resolve();
+   assert.equal(action.getAttribute('aria-disabled'),'false');
+   assert.equal(new URL(action.href).searchParams.get('viwelta-demo'),capability==='reset'?'reset':'1');
+   assert.equal(d.querySelector('[data-demo-reset-warning]').hidden,capability!=='reset');
+   const copy=d.querySelector('[data-demo-legacy-text]').textContent;
+   assert.match(copy,capability==='reset'?(lang==='ja'?/置き換わり/:/replace/):(lang==='ja'?/既存データは残り/:/Existing data is kept/));
+   d.documentElement.dataset.viweltaDemoStatus='error';await Promise.resolve();
+   assert.match(d.querySelector('[data-demo-status]').textContent,lang==='ja'?/完了できません/:/did not finish/);
+   assert.equal(d.querySelector('[data-demo-complete]').disabled,true);
+   d.documentElement.dataset.viweltaDemoStatus='loaded';await Promise.resolve();
+   assert.equal(d.querySelector('[data-demo-complete]').disabled,false);
+   assert.match(d.querySelector('[data-demo-status]').textContent,capability==='reset'?(lang==='ja'?/初期状態に戻しました/:/has been reset/):(lang==='ja'?/追加しました/:/has been added/));
+  }else{
+   action.click();assert.equal(action.getAttribute('aria-disabled'),'true');
+  }
+  assert.equal(w.localStorage.getItem('viwelta-playground-step:v4:basics'),'4');
+  dom.window.close();
+ }
+});
+
+test('local demo actions stay on the current host and preserve the lesson path',()=>{
+ const demoSource=stripTypeScriptTypes(readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0]);
+ for(const origin of ['http://localhost:4321','http://127.0.0.1:4321']){
+  const dom=new JSDOM(readFileSync(join(dist,'ja/courses/favorites/2/index.html'),'utf8'),{url:`${origin}/ja/courses/favorites/2/`,runScripts:'outside-only'});
+  const d=dom.window.document;
+  d.documentElement.dataset.viweltaAvailable='ready';
+  d.documentElement.dataset.viweltaDemoMode='reset';
+  dom.window.eval(demoSource);
+  const url=new URL(d.querySelector('[data-demo-action]').href);
+  assert.equal(url.origin,origin);
+  assert.equal(url.pathname,'/ja/courses/favorites/2/');
+  assert.equal(url.searchParams.get('viwelta-demo'),'reset');
+  dom.window.close();
+ }
+});
+
+test('an unanswered app check offers an enabled retry button, not a disabled action link',()=>{
+ const demoSource=stripTypeScriptTypes(readFileSync(join(root,'src/components/DemoSetup.astro'),'utf8').split('<script>')[1].split('</script>')[0]);
+ for(const lang of ['ja','en']){
+  const dom=page(`${lang}/index.html`),w=dom.window,d=w.document,timers=[];
+  w.setTimeout=callback=>{timers.push(callback);return timers.length;};
+  w.clearTimeout=()=>{};
+  let checks=0;
+  d.addEventListener('viwelta:check',()=>{checks++;});
+  w.eval(demoSource);
+  timers.at(-1)();
+  const retry=d.querySelector('[data-demo-recheck]'),action=d.querySelector('[data-demo-action]');
+  assert.equal(retry.tagName,'BUTTON');assert.equal(retry.hidden,false);assert.equal(retry.disabled,false);
+  assert.notEqual(retry.getAttribute('aria-disabled'),'true');assert.equal(action.hidden,true);
+  retry.click();assert.equal(checks,2);
+  d.documentElement.dataset.viweltaDemoMode='reset';
+  d.documentElement.dataset.viweltaAvailable='ready';
+  d.dispatchEvent(new w.CustomEvent('viwelta:ready'));
+  assert.equal(retry.hidden,true);assert.equal(action.hidden,false);assert.equal(action.getAttribute('aria-disabled'),'false');
+  dom.window.close();
+ }
+});

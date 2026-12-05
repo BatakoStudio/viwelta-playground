@@ -133,8 +133,8 @@ export const courses: Course[] = [
             "今回は何も選ばず、ビエルタのパネルの「×」で閉じます。ページは変更しません。"
           ],
           [
-            "Next, add the demo data for practice. Whenever you need a feature, open Viwelta from the same Page Menu.",
-            "次は練習用のデモデータを追加します。使うときは、同じページメニューから「Viwelta」を開きます。"
+            "Next, prepare the demo data for practice. Whenever you need a feature, open Viwelta from the same Page Menu.",
+            "次は練習用のデモデータを準備します。使うときは、同じページメニューから「Viwelta」を開きます。"
           ]
         ],
         "result": [
@@ -158,15 +158,15 @@ export const courses: Course[] = [
         ]
       },
       {
-        title: ['Add demo data and start practicing', 'デモデータを追加して操作を体験する'],
-        context: ['You have opened Viwelta and returned to this guide. Now prepare the data for practice.', 'ビエルタの画面を開いて、この案内に戻ったところです。次は練習で使うデータを追加します。'],
+        title: ['Prepare demo data and start practicing', '練習用データを準備して操作を体験する'],
+        context: ['You have opened Viwelta and returned to this guide. Now prepare the data for practice.', 'ビエルタの画面を開いて、この案内に戻ったところです。次は練習で使うデータを準備します。'],
         instructions: [
-          ['Choose Load demo data below. Review the confirmation shown by Viwelta.', '下の「デモデータを読み込む」を押し、ビエルタが表示する確認画面を読みます。'],
+          ['Use the practice-data section below. Review the supported operation and the confirmation shown by Viwelta.', '下の練習用データの案内で対応する操作を確認し、ビエルタが表示する確認画面を読みます。'],
           ['Choose Add demo data to add the practice shortcuts and favorite. Existing data is kept; cancelling adds nothing.', '「デモデータを追加」を押すと、練習用のショートカットとお気に入りが追加されます。既存データは残り、キャンセルした場合は追加しません。'],
-          ['When the page says the data is ready, choose Try opening a note. After that first activity, you can choose any course.', '追加完了の表示が出たら「最初の練習：メモを開いてみる」を押します。最初の操作を試した後は、好きなコースを選べます。']
+          ['When the page says the data is ready, choose Try opening a note. After that first activity, you can choose any course.', '準備完了の表示が出たら「最初の練習：メモを開いてみる」を押します。最初の操作を試した後は、好きなコースを選べます。']
         ],
-        result: ['Demo data is ready, and you can start the first practice activity.', 'デモデータの追加完了が表示され、最初の練習を始められます。'],
-        help: ['If no confirmation appears, check website access, reload this page, and try again. Cancelling keeps you here so you can try later.', '確認画面が出なければ、このサイトへのアクセス許可を確認して再読み込みし、もう一度試します。キャンセルしてもこの手順に残り、後から追加できます。'],
+        result: ['Demo data is ready, and you can start the first practice activity.', '練習用データの準備完了が表示され、最初の練習を始められます。'],
+        help: ['If no confirmation appears, check website access, reload this page, and try again. Cancelling keeps you here so you can try later.', '確認画面が出なければ、このサイトへのアクセス許可を確認して再読み込みし、もう一度試します。キャンセルしてもこの手順に残り、後からもう一度試せます。'],
         reference: {doc: 'getting-started', label: ['Practicing with demo data', 'デモデータで練習する']}
       }
     ]
@@ -1109,8 +1109,8 @@ export const courses: Course[] = [
           "作品の詳細を開き、今付いているタグを確認できれば完了です。"
         ],
         "help": [
-          "If the sample is missing, use Load demo data on this page and confirm in Viwelta. If Practice is missing, you can add it along with your new tag in the next step.",
-          "サンプルがなければ、このページの「デモデータを読み込む」から追加し、ビエルタで確定してください。「練習」タグがない場合は、次のステップで新しいタグと一緒に追加できます。"
+          "If the sample is missing, use the practice-data section on this page and confirm the operation in Viwelta. If Practice is missing, you can add it along with your new tag in the next step.",
+          "サンプルがなければ、このページの練習用データの案内で操作内容を確認し、ビエルタで確定してください。「練習」タグがない場合は、次のステップで新しいタグと一緒に追加できます。"
         ],
         "reference": {
           "doc": "favorites",

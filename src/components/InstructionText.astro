@@ -3,6 +3,10 @@ import {instructionParts} from '../data/instructionIcons';
 import type {Locale} from '../data/courses';
 interface Props {value: string; lang: Locale;}
 const {value,lang} = Astro.props;
-const parts = instructionParts(value,lang);
+// LEGACY_DEMO_V100: remove the additive instruction variant with old-app support.
+const demoInstruction = value.startsWith('Choose Add demo data') || value.startsWith('「デモデータを追加」を');
+const neutral = lang === 'ja' ? 'アプリに表示されたデータ操作と対象を確認して確定します。キャンセルした場合は変更しません。' : 'Review the operation and affected data shown by the app, then confirm. Cancelling changes nothing.';
+const resetCopy = lang === 'ja' ? '「初期状態に戻す」で確定すると、この練習サイトで登録・編集したデータも標準デモに置き換わります。他サイト・全体設定・保存したテンプレートは保持します。' : 'Confirm Reset to initial state to replace this practice site’s registered and edited data with the standard demo. Other sites, global preferences, and saved templates are kept.';
+const parts = instructionParts(demoInstruction ? neutral : value,lang);
 ---
-{parts.map(part => part.icon ? <span class="instruction-control" data-instruction-icon={part.icon.id}><span class="instruction-icon" aria-hidden="true">{part.icon.character || <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{part.icon.paths?.map(path => <path d={path} />)}{part.icon.magnifier && <circle cx="10.5" cy="10.5" r="6.5" />}{part.icon.circle && <circle cx="12" cy="12" r="2.6" />}</svg>}</span>{lang === 'ja' ? `（${part.text}）` : ` (${part.text})`}</span> : part.text)}
+<span data-demo-legacy-text={demoInstruction ? value : undefined} data-demo-reset-text={demoInstruction ? resetCopy : undefined} data-demo-neutral-text={demoInstruction ? neutral : undefined}>{parts.map(part => part.icon ? <span class="instruction-control" data-instruction-icon={part.icon.id}><span class="instruction-icon" aria-hidden="true">{part.icon.character || <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{part.icon.paths?.map(path => <path d={path} />)}{part.icon.magnifier && <circle cx="10.5" cy="10.5" r="6.5" />}{part.icon.circle && <circle cx="12" cy="12" r="2.6" />}</svg>}</span>{lang === 'ja' ? `（${part.text}）` : ` (${part.text})`}</span> : part.text)}</span>

@@ -2,16 +2,18 @@
 import {courses,text,type Locale} from '../data/courses';
 interface Props {lang: Locale; compact?: boolean; startPractice?: boolean;}
 const {lang,compact=false,startPractice=false} = Astro.props;
-const demoURL = new URL(Astro.url.pathname, "https://playground.viwelta.batako.net");
+const demoURL = new URL(Astro.url);
 demoURL.searchParams.set("viwelta-demo", "1");
 if (startPractice) demoURL.hash = `step-${courses.find(course => course.id === 'basics')!.steps.length}`;
 ---
 <section class:list={['demo-setup',{'setup-note':!compact}]} aria-label={text(lang,'Demo data','デモデータ')}>
   <div>
-    <strong>{text(lang,'Prepare the practice buttons','練習用のボタンを追加する')}</strong>
-    <p>{text(lang,'Add the sample favorite and shortcuts used in these courses. Nothing is added until you confirm in Viwelta. Your existing data is kept.','各コースで使うお気に入りとショートカットを追加します。ビエルタの確認画面で確定した場合だけ追加され、既存のデータは上書きしません。')}</p>
+    <strong data-demo-heading>{text(lang,'Prepare the practice data','練習用データを準備する')}</strong>
+    <p data-demo-description>{text(lang,'Checking which data operation your app supports. Nothing changes until you confirm in Viwelta.','アプリが対応するデータ操作を確認します。ビエルタで確定するまで変更しません。')}</p>
+    <p data-demo-reset-warning hidden>{text(lang,'This resets shortcuts and favorites you registered or edited on this practice site, along with its layout and site settings. Other sites, global preferences, and saved templates are kept. Synced devices are affected too.','この練習サイトで登録・編集したショートカットやお気に入り、配置、サイト設定も初期化されます。他サイト・全体設定・保存したテンプレートは変更しません。同期先の端末にも反映されます。')}</p>
     <div class="demo-actions">
-      <a class="button secondary" href={demoURL.href}>{text(lang,'Load demo data','デモデータを読み込む')}</a>
+      <a class="button secondary" data-demo-action aria-disabled="true" href={demoURL.pathname + demoURL.search + demoURL.hash}>{text(lang,'Checking app…','アプリを確認中…')}</a>
+      <button class="button secondary" type="button" data-demo-recheck hidden>{text(lang,'Check app again','アプリを再確認する')}</button>
       <a class="button" data-demo-practice hidden href={`/${lang}/courses/shortcuts/1/#step-1`}>{text(lang,'Try opening a note →','最初の練習：メモを開いてみる →')}</a>
     </div>
     <p class="demo-status" data-demo-status aria-live="polite"></p>
@@ -19,20 +21,69 @@ if (startPractice) demoURL.hash = `step-${courses.find(course => course.id === '
   </div>
 </section>
 <script>
+  const root = document.documentElement;
+  const ja = root.lang === 'ja';
+  let mode: 'checking' | 'unavailable' | 'add' | 'reset' = 'checking';
+  let timeout: ReturnType<typeof setTimeout>;
   function updateDemoStatus() {
-    const lang = document.documentElement.lang;
-    const status = document.documentElement.dataset.viweltaDemoStatus;
-    const pending = new URL(location.href).searchParams.get('viwelta-demo') === '1';
+    const reset = mode === 'reset';
+    const supported = mode === 'add' || reset;
+    for (const element of document.querySelectorAll<HTMLElement>('[data-demo-heading]')) element.textContent = reset
+      ? (ja ? '練習用データを初期状態に戻す' : 'Reset practice data')
+      : (ja ? '練習用データを準備する' : 'Prepare the practice data');
+    for (const element of document.querySelectorAll<HTMLElement>('[data-demo-description]')) element.textContent = reset
+      ? (ja ? '練習サイトのデータを標準のデモ一式に置き換えます。ビエルタで内容を確認し、確定してから初期化します。' : 'Replace this practice site’s data with the standard demo set. Review and confirm in Viwelta before anything is reset.')
+      // LEGACY_DEMO_V100: remove additive copy/mode when v1.1.0+ is the minimum.
+      : mode === 'add'
+        ? (ja ? '各コースのサンプルを追加します。既存のデータと追加済みのデモ項目はそのままです。ビエルタで確認して確定してください。' : 'Add the course samples while keeping existing data and demo edits. Review and confirm in Viwelta.')
+        : (ja ? 'ビエルタを有効にした Safari で開いてください。データ操作はアプリからの応答を確認してから利用できます。' : 'Open in Safari with Viwelta enabled. Data operations are available after the app responds.');
+    for (const element of document.querySelectorAll<HTMLElement>('[data-demo-reset-warning]')) element.hidden = !reset;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-demo-action]')) {
+      const url = new URL(link.href); url.searchParams.set('viwelta-demo', reset ? 'reset' : '1');
+      link.href = url.href;
+      link.setAttribute('aria-disabled', String(!supported));
+      link.hidden = mode === 'unavailable';
+      link.textContent = reset ? (ja ? '練習用データを初期状態に戻す' : 'Reset practice data')
+        : mode === 'add' ? (ja ? 'デモデータを追加する' : 'Add demo data')
+        : (ja ? 'アプリを確認中…' : 'Checking app…');
+    }
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-demo-recheck]')) button.hidden = mode !== 'unavailable';
+    for (const element of document.querySelectorAll<HTMLElement>('[data-demo-legacy-text]')) element.textContent = reset ? element.dataset.demoResetText! : mode === 'add' ? element.dataset.demoLegacyText! : element.dataset.demoNeutralText!;
+    const status = root.dataset.viweltaDemoStatus;
+    const operation = root.dataset.viweltaDemoOperation || mode;
+    const pending = new URL(location.href).searchParams.get('viwelta-demo');
     for (const button of document.querySelectorAll<HTMLButtonElement>('[data-demo-complete]')) button.disabled = status !== 'loaded';
     for (const link of document.querySelectorAll<HTMLElement>('[data-demo-practice]')) link.hidden = status !== 'loaded';
     for (const element of document.querySelectorAll<HTMLElement>('[data-demo-status]')) {
       element.textContent = status === 'loaded'
-        ? (lang === 'ja' ? 'デモデータを追加しました。「最初の練習：メモを開いてみる」から操作を試しましょう。' : 'Demo data is ready. Choose Try opening a note to start practicing.')
-        : status === 'cancelled'
-          ? (lang === 'ja' ? 'キャンセルしました。データは追加していません。' : 'Cancelled. No data was added.')
-          : pending ? (lang === 'ja' ? 'ビエルタの確認画面で追加する内容を確認し、「デモデータを追加」を押してください。' : 'Review the confirmation in Viwelta and choose Add demo data.') : '';
+        ? operation === 'reset' ? (ja ? '練習用データを初期状態に戻しました。今のステップから練習を続けられます。' : 'Practice data has been reset. Continue from your current step.')
+          : (ja ? 'デモデータを追加しました。練習を続けられます。' : 'Demo data has been added. You can continue practicing.')
+        : status === 'cancelled' ? (ja ? 'キャンセルしました。データは変更していません。' : 'Cancelled. No data was changed.')
+        : status === 'error' ? (ja ? '処理を完了できませんでした。ビエルタの表示を確認して、もう一度試してください。' : 'The operation did not finish. Check Viwelta and try again.')
+        : pending ? (ja ? 'ビエルタの確認画面で内容を確認してください。確定するまでデータは変更しません。' : 'Review the confirmation in Viwelta. Nothing changes until you confirm.') : '';
     }
   }
-  updateDemoStatus();
-  new MutationObserver(updateDemoStatus).observe(document.documentElement, {attributes:true,attributeFilter:['data-viwelta-demo-status']});
+  function ready() {
+    clearTimeout(timeout);
+    // LEGACY_DEMO_V100: old apps report ready without a mode/capability attribute.
+    mode = root.dataset.viweltaDemoMode === 'reset' ? 'reset' : 'add';
+    updateDemoStatus();
+  }
+  function check() {
+    mode = 'checking';
+    delete root.dataset.viweltaAvailable;
+    delete root.dataset.viweltaDemoMode;
+    updateDemoStatus(); clearTimeout(timeout);
+    timeout = setTimeout(() => {mode = 'unavailable'; updateDemoStatus();}, 2500);
+    document.dispatchEvent(new CustomEvent('viwelta:check'));
+  }
+  document.addEventListener('viwelta:ready', ready);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-demo-action]')) link.addEventListener('click', event => {
+    if (mode !== 'reset' && mode !== 'add') { event.preventDefault(); check(); }
+  });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-demo-recheck]')) button.addEventListener('click', check);
+  new MutationObserver(() => {
+    if (root.dataset.viweltaAvailable === 'ready') ready(); else updateDemoStatus();
+  }).observe(root, {attributes:true,attributeFilter:['data-viwelta-demo-status','data-viwelta-demo-operation','data-viwelta-demo-mode','data-viwelta-available']});
+  if (root.dataset.viweltaAvailable === 'ready') ready(); else check();
 </script>

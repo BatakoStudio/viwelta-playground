@@ -162,3 +162,5 @@
 .recommendation-card h2{font-size:18px;margin:0 0 var(--space-3)}
 .recommendation-card p{font-size:13px;color:var(--muted);margin:0 0 var(--space-4)}
 .recommendation-destination{font-size:13px;font-weight:650;color:var(--accent)}
+
+.demo-actions [aria-disabled="true"]{opacity:.55;cursor:default}
