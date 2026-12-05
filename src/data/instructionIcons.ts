@@ -15,6 +15,9 @@ export const instructionIcons: Icon[] = [
         ['next', 'Next chapter', '次の話', '→'],
         ['home', 'Course list', 'コース一覧', '⌂']
     ].map(([id, en, ja, character]) => ({id, label: [en, ja], aliases: [[en], [`「${ja}」`]], character})) as Icon[]),
+    {id:'tag-filter', label:['Filter by tag','タグで絞り込み'], aliases:[['tag-shaped filter button'],['タグの形の絞り込みボタン']], paths:['M3 3h8l10 10-8 8L3 11ZM7 7h.01']},
+    {id:'search', label:['Search','検索'], aliases:[['magnifying-glass search button','search button'],['虫眼鏡の検索ボタン','検索ボタン']], paths:['M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5']},
+    {id:'add-tag', label:['Add tag','タグを追加'], aliases:[['add button'],['追加ボタン']], paths:['M12 5v14M5 12h14']},
     {id:'edit', label:['Edit','編集'], aliases:[['pencil-shaped Edit button','pencil-shaped Edit icon','pencil icon','Edit icon'],['鉛筆の形の編集ボタン','鉛筆の形の編集アイコン','鉛筆アイコン','編集アイコン']], paths:['m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z']},
     {id:'rename', label:['Rename','名前変更'], aliases:[['rename icon'],['名前変更アイコン']], paths:['M4 20h16M7 16l1-4L18 2l4 4-10 10Z']},
     {id:'site-tab', label:['This site','このサイト'], aliases:[['house tab'],['家のアイコンのタブ']], paths:['M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9']},

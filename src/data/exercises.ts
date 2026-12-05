@@ -156,38 +156,38 @@ export const exercises: Record<string, Exercise[]> = {
   "tags": [
     {
       "title": [
-        "Add your own tag",
-        "自分でタグを付ける"
+        "Group it with another tag",
+        "別のタグでも分類する"
       ],
       "task": [
-        "Add a tag named Read later to A walk by the sea, keeping the existing Practice tag.",
-        "「海辺の散歩」に「あとで読む」というタグを追加してみましょう。元の「練習」タグも残します。"
+        "Add a tag of your choice, such as Weekend reading, to A walk by the sea. Keep Practice and Read later. Filter by your new tag to find the story.",
+        "「海辺の散歩」に「週末に読む」など自分で決めたタグを追加し、そのタグで絞り込んでみましょう。「練習」と「あとで読む」は残します。"
       ],
       "result": [
-        "The favorite has both tags.",
-        "1つのお気に入りに、両方のタグが付いていれば達成です。"
+        "Your chosen tag is saved, and filtering by it shows the story.",
+        "自分で決めたタグが保存され、そのタグで作品を表示できれば達成です。"
       ],
       "hint": [
-        "Open the favorite’s downward arrow → pencil icon. Add the new tag in the tag field and save.",
-        "お気に入りの下向きの矢印 → 鉛筆アイコンから編集します。タグの欄で新しいタグを追加し、保存してください。"
+        "Use the downward arrow → pencil icon, add or select your tag, and tap Save. Then use the search button and tag-shaped filter button.",
+        "下向きの矢印 → 鉛筆アイコンからタグを追加・選択し、「保存」します。その後、検索ボタン → タグの形の絞り込みボタンで探します。"
       ]
     },
     {
       "title": [
-        "Find it by your new tag",
-        "追加したタグで探す"
+        "Remove only your extra tag",
+        "追加したタグだけ外す"
       ],
       "task": [
-        "Clear the text search and any old filters. Filter by Read later and find the story again.",
-        "文字検索と以前の絞り込みを消し、「あとで読む」タグで作品を探してみましょう。"
+        "Clear the filter, then remove only the extra tag you added in the previous exercise from A walk by the sea and save. Keep Practice and Read later.",
+        "絞り込みを解除し、前の問題で追加したタグだけを「海辺の散歩」から外して保存してみましょう。「練習」と「あとで読む」は残します。"
       ],
       "result": [
-        "The story appears when you select your new tag.",
-        "追加したタグで作品が見つかれば達成です。"
+        "The extra tag is no longer assigned to this story; the other tags and saved page remain unchanged.",
+        "追加したタグだけが作品から外れ、ほかのタグと保存ページが変わらなければ達成です。"
       ],
       "hint": [
-        "Open search, tap the tag-shaped button, and choose Read later. Remove the selected filter with × when finished.",
-        "検索を開き、タグの形のボタンから「あとで読む」を選びます。終わったら、選んだ条件の「×」で絞り込みを外します。"
+        "Edit the favorite with the pencil icon, deselect the extra tag in its tag field, then tap Save. Do not delete the tag globally in tag settings.",
+        "鉛筆アイコンからお気に入りを編集し、タグの欄で追加したタグの選択を外して「保存」します。全体のタグ設定からタグ自体を削除する操作ではありません。"
       ]
     }
   ],

@@ -1067,12 +1067,12 @@ export const courses: Course[] = [
     "id": "tags",
     "icon": "#",
     "title": [
-      "Find favorites with tags",
+      "Organize favorites with tags",
       "タグで整理する"
     ],
     "description": [
-      "Use a label to find a saved story more easily.",
-      "お気に入りに付いたタグを使って、作品を探しましょう。"
+      "Add a tag to a favorite, then use it to filter your reading list.",
+      "お気に入りにタグを付けて、そのタグで作品を絞り込んでみましょう。"
     ],
     "minutes": 4,
     "buttons": [
@@ -1083,120 +1083,159 @@ export const courses: Course[] = [
     "steps": [
       {
         "title": [
-          "Look at a favorite’s tags",
-          "お気に入りのタグを見る"
+          "Find the favorite to organize",
+          "タグを付けるお気に入りを確認する"
+        ],
+        "context": [
+          "Tags are labels you add to group favorites. Use the sample story without opening its saved page.",
+          "タグは、お気に入りを分類するために付ける目印です。保存先のページは開かず、サンプルの作品にタグを付けます。"
         ],
         "instructions": [
           [
-            "Open the Page Menu → Viwelta → Shortcut and tap Open favorites. If you already see the favorites list, stay there.",
-            "ページメニュー →「Viwelta」→「ショートカット」から「お気に入りを開く」を押します。すでにお気に入り一覧を表示していれば、そのままで大丈夫です。"
+            "Open Viwelta’s Shortcut panel and tap Open favorites. If the list is already open, keep it open.",
+            "ビエルタのショートカットパネルから「お気に入りを開く」をタップします。すでに一覧が開いていれば、そのまま使います。"
           ],
           [
-            "In the A walk by the sea row, tap the downward arrow beside the favorite to open its details.",
-            "「海辺の散歩」の行にある下向きの矢印をタップして、詳細を開きます。"
+            "Find A walk by the sea and tap its downward arrow to open the details.",
+            "「海辺の散歩」を探し、下向きの矢印をタップして詳細を開きます。"
           ],
           [
-            "Look for Practice beside the favorite name. Tags are labels for grouping favorites. After checking, tap the same downward arrow to close the details.",
-            "作品名のそばにある「練習」タグを確認します。タグは、お気に入りをまとめて探すための目印です。確認したら、同じ下向きの矢印で詳細を閉じます。"
+            "Find its existing Practice tag. Keep this tag when adding another one in the next step.",
+            "すでに付いている「練習」タグを確認します。次のステップで新しいタグを付けるときも、このタグは残します。"
           ]
         ],
         "result": [
-          "You can see the Practice tag on a sample favorite.",
-          "サンプルのお気に入りに「練習」タグが付いていることを確認できれば完了です。"
+          "The story details are open and you have checked its existing tags.",
+          "作品の詳細を開き、今付いているタグを確認できれば完了です。"
         ],
         "help": [
-          "If the tag is missing, tap the pencil icon in the favorite’s details to edit it, add a Practice tag, and save.",
-          "タグがなければ、詳細の鉛筆アイコンから編集画面を開き、「練習」というタグを付けて保存してください。"
+          "If the sample is missing, use Load demo data on this page and confirm in Viwelta. If Practice is missing, you can add it along with your new tag in the next step.",
+          "サンプルがなければ、このページの「デモデータを読み込む」から追加し、ビエルタで確定してください。「練習」タグがない場合は、次のステップで新しいタグと一緒に追加できます。"
         ],
         "reference": {
           "doc": "favorites",
           "label": [
-            "Adding and editing tags",
-            "タグの追加と編集"
+            "Tags on favorites",
+            "お気に入りのタグ"
           ]
-        },
-        "context": [
-          "Work in Viwelta’s favorites list, without leaving this page.",
-          "このページを開いたまま、ビエルタのお気に入り一覧で操作します。"
-        ]
+        }
       },
       {
         "title": [
-          "Search for the story",
-          "名前で作品を探す"
+          "Add and save a tag",
+          "タグを付けて保存する"
+        ],
+        "context": [
+          "Add Read later to the sample story. A favorite can have more than one tag.",
+          "サンプルの作品に「あとで読む」を付けます。1つのお気に入りには、複数のタグを付けられます。"
         ],
         "instructions": [
           [
-            "Stay in the favorites list. If details are still expanded, close them with the same downward arrow.",
-            "お気に入りの一覧で操作を続けます。詳細が開いたままなら、同じ下向きの矢印で閉じます。"
+            "In the story details, tap the pencil icon to edit the favorite.",
+            "作品の詳細にある鉛筆アイコンから、お気に入りの編集画面を開きます。"
           ],
           [
-            "Tap the magnifying-glass search button and type part of the story name, such as sea.",
-            "虫眼鏡の検索ボタンをタップし、作品名の一部、たとえば「海辺」と入力します。"
+            "In the tag field, enter Read later and use the add button. If that tag already exists, select it instead. Keep Practice selected too.",
+            "タグの欄で「あとで読む」と入力し、追加ボタンを押します。すでに同じタグがあれば、それを選びます。「練習」も選んだままにします。"
           ],
           [
-            "Look at the remaining items, then clear the search text.",
-            "一致する作品が表示されることを確認し、入力した文字を消します。"
+            "Tap Save to save the favorite. Adding a tag in the field alone does not save its assignment.",
+            "「保存」でお気に入りを保存します。タグの欄に追加しただけでは、作品への割り当ては保存されません。"
+          ],
+          [
+            "In the list, open the story details again if needed and check that both Practice and Read later are shown.",
+            "一覧に戻ったら、必要に応じて作品の詳細を開き、「練習」と「あとで読む」の両方が付いていることを確認します。"
           ]
         ],
         "result": [
-          "Searching makes it easier to find the sample favorite.",
-          "名前の一部を入力して、サンプルを探せれば完了です。"
+          "Read later is saved on the story alongside Practice.",
+          "「練習」を残したまま、「あとで読む」を付けて保存できれば完了です。"
         ],
         "help": [
-          "The search only looks within the currently selected tab. Start from this site’s list if needed.",
-          "検索は現在開いているタブの中が対象です。見つからない場合は、このサイトのお気に入り一覧に戻って試してください。"
+          "If Read later is already assigned, keep it; there is no need to create a duplicate. Leave the favorite name, memo, and saved page unchanged.",
+          "すでに「あとで読む」が付いていれば、そのままで大丈夫です。同じタグを重複して作る必要はありません。作品名・メモ・保存ページは変更しません。"
         ],
         "reference": {
           "doc": "favorites",
           "label": [
-            "Searching favorites",
-            "お気に入りの検索方法"
+            "Adding and saving tags",
+            "タグの追加と保存"
           ]
-        },
-        "context": [
-          "You have checked the favorite’s tag and closed its details.",
-          "タグを確認し、お気に入りの詳細を閉じたところです。"
-        ]
+        }
       },
       {
         "title": [
-          "Filter by a tag",
-          "タグで絞り込む"
+          "Filter by your tag",
+          "付けたタグで絞り込む"
+        ],
+        "context": [
+          "The demo contains one favorite. Check the selected tag filter, rather than a change in the number of stories.",
+          "デモのお気に入りは「海辺の散歩」1件です。件数の変化ではなく、「あとで読む」が絞り込み条件に選ばれたことを確認します。"
         ],
         "instructions": [
           [
-            "With the search field still open and empty, tap the tag-shaped filter button, then choose Practice. If Practice is already a pinned tab, open that tab instead.",
-            "検索欄を開いたまま、文字が消えていることを確認します。タグの形の絞り込みボタンから「練習」を選びます。すでに「練習」タブがある場合は、そのタブを開きます。"
+            "Close the story details with the downward arrow, then tap the search button in the favorites list.",
+            "下向きの矢印で作品の詳細を閉じ、お気に入り一覧の検索ボタンをタップします。"
           ],
           [
-            "Check that favorites carrying that tag are shown.",
-            "そのタグが付いたお気に入りが表示されることを確認します。"
+            "Leave the search text empty. Open the tag-shaped filter button and choose Read later. If Read later is already a pinned tab, you can open that tab instead.",
+            "検索欄の文字は空にします。タグの形の絞り込みボタンから「あとで読む」を選びます。すでに「あとで読む」タブがある場合は、そのタブを開いても構いません。"
           ],
           [
-            "Tap × on the selected Practice filter to remove it. If you used the Practice tab, select the house tab to return to this site’s list.",
-            "選んだ「練習」の条件に付いている「×」で絞り込みを外します。「練習」タブを使った場合は、家のアイコンのタブでこのサイトの一覧へ戻ります。"
+            "Check that Read later is shown as the selected filter and A walk by the sea remains visible. If you used the pinned tab, check that the Read later tab is selected. With one favorite, the displayed story count stays the same.",
+            "「あとで読む」が選択中の条件として表示され、「海辺の散歩」が表示されていることを確認します。タブを使った場合は「あとで読む」タブが選択されていることを確認します。お気に入りが1件なので、表示件数は変わりません。"
           ]
         ],
         "result": [
-          "You can narrow the list by tag and clear the filter again.",
-          "タグで絞り込み、元の一覧へ戻せれば完了です。"
+          "Read later is selected as the filter or active tab, and the tagged story is visible.",
+          "「あとで読む」が条件またはタブとして選択され、タグを付けた作品が表示されていれば完了です。"
         ],
         "help": [
-          "A pinned tag may appear as its own tab. In that case, open the Practice tab instead.",
-          "ピン留め済みのタグは、専用のタブになっている場合があります。その場合は「練習」タブを開いてください。"
+          "If the tag or story is missing, clear any typed search text and check that you saved the tag in the previous step. A tag can be used for filtering without pinning it as a tab.",
+          "タグや作品が見つからない場合は、検索欄に文字が残っていないか、前のステップでタグを付けて保存したか確認します。タブにピン留めしなくても、タグで絞り込めます。"
         ],
         "reference": {
           "doc": "favorites",
           "label": [
-            "Filtering and pinning tags",
-            "タグによる絞り込みとピン留め"
+            "Filtering favorites by tag",
+            "タグによる絞り込み"
           ]
-        },
+        }
+      },
+      {
+        "title": [
+          "Clear the filter and keep the tag",
+          "絞り込みを解除する"
+        ],
         "context": [
-          "The search field is open and its text has been cleared.",
-          "検索欄を開き、入力した文字を消したところです。"
-        ]
+          "Clearing a filter removes the selected condition, not the tag assigned to the favorite. With one favorite, the same story remains visible.",
+          "絞り込みの解除は、選択中の条件を外す操作です。作品に付けたタグは削除しません。お気に入りが1件なので、解除後も同じ作品が表示されます。"
+        ],
+        "instructions": [
+          [
+            "Tap × on the selected Read later filter to remove the filter. If you used the Read later tab, use the house tab to return to this site’s list.",
+            "選んだ「あとで読む」の条件にある「×」で絞り込みを解除します。「あとで読む」タブを使った場合は、家のアイコンのタブでこのサイトの一覧へ戻ります。"
+          ],
+          [
+            "Open the story details and check that Read later is still assigned, then close the details.",
+            "作品の詳細を開き、「あとで読む」が残っていることを確認してから、詳細を閉じます。"
+          ]
+        ],
+        "result": [
+          "You have added a tag, used it to filter the list, and cleared the filter without removing the tag.",
+          "タグの追加・保存、タグでの絞り込み、絞り込みの解除を試せれば完了です。"
+        ],
+        "help": [
+          "If the list is still narrowed down, clear any remaining search text or tag filters. You do not need to delete the tag itself.",
+          "まだ一覧が絞られている場合は、検索文字やほかのタグの条件が残っていないか確認します。タグ自体を削除する必要はありません。"
+        ],
+        "reference": {
+          "doc": "favorites",
+          "label": [
+            "Using tag filters",
+            "タグの絞り込み条件"
+          ]
+        }
       }
     ]
   },
